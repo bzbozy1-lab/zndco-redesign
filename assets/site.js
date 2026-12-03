@@ -1,0 +1,25 @@
+(() => {
+  'use strict';
+  const stage = document.querySelector('[data-entrance]');
+  if (!stage || typeof window.matchMedia !== 'function') return;
+  const media = matchMedia('(prefers-reduced-motion: reduce)');
+  const pieces = ['.a','.b','.slit','.axis'].map(selector => stage.querySelector(selector));
+  if (media.matches || pieces.some(piece => !piece?.animate)) return;
+  try {
+    if (sessionStorage.getItem('zndco-entrance-v1')) return;
+    sessionStorage.setItem('zndco-entrance-v1', '1');
+  } catch { return; } // The authored final frame stays visible.
+  const [a,b,slit,axis] = pieces;
+  const ease = 'cubic-bezier(.16,1,.3,1)';
+  const tracks = [
+    a.animate([{transform:'translate(42px,-42px)',opacity:0},{transform:'translate(0,0)',opacity:1}],{duration:710,easing:ease}),
+    b.animate([{transform:'translate(-42px,42px)',opacity:0},{transform:'translate(0,0)',opacity:1}],{duration:690,delay:80,fill:'backwards',easing:ease}),
+    slit.animate([{transform:'translate(34%,34%)',opacity:0},{transform:'translate(12%,12%)',opacity:.8,offset:.24},{transform:'translate(-34%,-34%)',opacity:0}],{duration:730,delay:25,easing:ease}),
+    axis.animate([{opacity:.20},{opacity:.65}],{duration:770,easing:'ease-out'})
+  ];
+  const stop = () => tracks.forEach(track => track.cancel());
+  const preference = () => { if (media.matches) stop(); };
+  media.addEventListener('change', preference);
+  window.addEventListener('pagehide', stop, {once:true});
+  Promise.allSettled(tracks.map(track => track.finished)).then(() => media.removeEventListener('change', preference));
+})();
