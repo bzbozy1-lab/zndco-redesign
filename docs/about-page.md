@@ -1,0 +1,5 @@
+# About ZNDCO: scroll story
+- Structure: introduction, profile figures, three service chapters, catering vision/mission/values, and contact.
+- Editorial references: [Skanska in brief](https://www.skanska.com/group/en/about-us/skanska-in-brief) places key facts early; [DHL Group](https://group.dhl.com/en/about-us.html) separates company identity from service divisions; [Apple Environment](https://www.apple.com/environment/) provides a reference for chapter-based editorial pacing.
+- Desktop keeps one image panel beside the three chapters. Scroll updates the active chapter, image, progress rail, and local navigation. On phones, photos sit inline. Native anchors, static figures and content work without JavaScript. The reduced-motion path also uses inline photos.
+- No scroll locking, animation framework, new asset request, or change to the general site transitions. [MDN accessibility guidance](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion).
