@@ -79,13 +79,8 @@ def row_html(rows):
   result.append(f'<li{rowid}><b aria-hidden="true">{i:02}</b><div><h3>{escape(row)}</h3><p>{escape(detail)}</p></div>{link}</li>')
  return ''.join(result)
 
-CARD_ART={
- 'catering':'M120 97a42 42 0 1 1 0-84 42 42 0 1 1 0 84m0-10a32 32 0 1 1 0-64 32 32 0 1 1 0 64M45 15v74m-9-74v24q9 9 18 0V15m146 0v74m0-74q-14 14-12 32h12',
- 'construction':'M24 85h190M41 84l48-44 43 18 55-45 28 19M89 40v44m43-26v26m55-71v71',
- 'logistics':'M26 78h61V54h65V28h57M26 78m0 5a5 5 0 1 0 0-10 5 5 0 1 0 0 10m183-55m0 5a5 5 0 1 0 0-10 5 5 0 1 0 0 10M26 90h73V66h65V40h45',
- 'fleet':'M34 77V58l25-9 25-29h73l34 32h16v24H34m47 0a14 14 0 1 1-28 0 14 14 0 1 1 28 0m99 0a14 14 0 1 1-28 0 14 14 0 1 1 28 0M118 20v33H56',
- 'hospitality':'M40 91V65a80 80 0 0 1 160 0v26M63 91V66a57 57 0 0 1 114 0v25M86 91V67a34 34 0 0 1 68 0v24'
-}
+# Original 64-unit industrial pictograms, optical alignment for light/dark surfaces.
+CARD_ART={'catering': ('M26 9H38L41 12V15H23V12ZM9 38C9 26 19 18 32 18S55 26 55 38L58 41V44H6V41ZM8 48H56L51 54H13Z', 'M18 36C19 30 24 26 30 25V29C26 30 23 32 22 36Z'), 'construction': ('M5 14H55L59 18V24H5ZM9 28H19V51H25V55H5V51H9ZM45 28H55V51H59V55H39V51H45Z', 'M23 29H41V34H25ZM24 49L40 33V40L30 50ZM33 49H40V54H28Z'), 'logistics': ('M7 24L31 35V57L7 46ZM33 35L57 24V46L33 57ZM9 20L33 8L55 19L31 31Z', 'M21 14L25 12L47 23L43 25ZM41 42L52 37V42L41 47Z'), 'fleet': ('M6 23H32L39 27H46L56 37H59V49H51C50 45 47 42 42 42S34 45 33 49H25C24 45 21 42 16 42S8 45 7 49H5V26ZM11 49A5 5 0 1 1 21 49A5 5 0 0 1 11 49ZM37 49A5 5 0 1 1 47 49A5 5 0 0 1 37 49Z', 'M36 31H45L51 37H36ZM10 28H29V32H10Z'), 'hospitality': ('M11 12H53L59 24V30H5V24ZM10 34H54V54H37V42H28V54H10ZM16 39V46H24V39ZM41 39V46H48V39Z', 'M16 16H22L19 26H13ZM29 16H35V26H29ZM42 16H48L51 26H45Z')}
 CARD_COPY={
 'ar':{
  'catering':('وجبات فردية، وعقود إعاشة، وضيافة للجهات والفعاليات.','استكشف التموين'),
@@ -107,7 +102,7 @@ def sector_cards(lang,rows):
   brief,action=CARD_COPY[lang][key]
   featured=' sector-card--lead' if key=='catering' else ''
   ident='card-'+key
-  cards.append(f'<li class="sector-card{featured}"><a href="{escape(href)}" aria-labelledby="{ident}"><div class="sector-card__art" aria-hidden="true"><svg viewBox="0 0 240 110" focusable="false"><path d="{CARD_ART[key]}"/></svg></div><div class="sector-card__copy"><h3 id="{ident}">{escape(title)}</h3><p>{escape(brief)}</p><span class="sector-card__action" aria-hidden="true">{escape(action)}</span></div></a></li>')
+  cards.append(f'<li class="sector-card{featured}"><a href="{escape(href)}" aria-labelledby="{ident}"><div class="sector-card__art" aria-hidden="true"><svg viewBox="0 0 64 64" data-pictogram="{key}" focusable="false"><path fill-rule="evenodd" d="{CARD_ART[key][0]}"/><path class="pictogram-accent" d="{CARD_ART[key][1]}"/></svg></div><div class="sector-card__copy"><h3 id="{ident}">{escape(title)}</h3><p>{escape(brief)}</p><span class="sector-card__action" aria-hidden="true">{escape(action)}</span></div></a></li>')
  return '<ul class="sector-cards">'+''.join(cards)+'</ul>'
 
 def render(lang,key,records):
