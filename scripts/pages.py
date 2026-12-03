@@ -75,3 +75,49 @@ AR['logistics']['rows']+= (('التخزين ومناولة المواد','خدم
 EN['logistics']['rows']+= (('Warehousing and material handling','Warehousing and material handling within the logistics service scope.',None,None),)
 AR['about']['desc']='شركة زند الهنا للتجارة تعمل في التموين والإعاشة والمقاولات والخدمات اللوجستية وتأجير المركبات والمعدات والضيافة والتجزئة.'
 EN['about']['desc']='ZND Alhana Trading Company works in catering, construction, logistics, vehicle and equipment leasing, and hospitality and retail.'
+
+# Expanded from the two company profiles; no client names, sensitive sites or dated counts.
+AR['about']['desc']='تأسست شركة زند الهنا للتجارة عام 2019، ومقرها الرياض. تشمل أعمالها التموين والإعاشة والمقاولات والخدمات اللوجستية وتأجير المركبات والمعدات والضيافة والتجزئة.'
+EN['about']['desc']='Founded in 2019 and based in Riyadh, ZND Alhana Trading Company works in catering, construction, logistics, fleet and equipment rental, and hospitality and retail.'
+AR['about']['rows'] += (
+ ('المركبات والمعدات','تأجير مركبات ومعدات ودعم للصيانة والتشغيل.','fleet.html','استكشف خدمات الأسطول'),
+ ('الضيافة والتجزئة','تشغيل منافذ الضيافة والأنشطة التجارية.','hospitality.html','استكشف أنشطة الضيافة'))
+EN['about']['rows'] += (
+ ('Fleet and equipment','Vehicle and equipment rental, maintenance and operational support.','fleet.html','Explore fleet services'),
+ ('Hospitality and retail','Operations for hospitality outlets and commercial activities.','hospitality.html','Explore hospitality'))
+AR['logistics']['rows']=(
+ ('التوريد والإمداد','تنسيق توريد المواد بحسب مواصفاتها وكمياتها ونطاق الطلب.',None,None),
+ ('النقل والشحن','تنسيق النقل والاستلام والتسليم ضمن المسار والجدول المتفق عليهما.',None,None),
+ ('إدارة سلسلة الإمداد','ربط التوريد والتخزين والمناولة والنقل ضمن نطاق عمل واحد.',None,None),
+ ('التخزين ومناولة المواد','دعم المستودعات ومناولة المواد، مع ربط التخزين بترتيبات النقل عند الحاجة.',None,None))
+EN['logistics']['rows']=(
+ ('Supply','Materials supply coordination based on specifications, quantities and the scope of the request.',None,None),
+ ('Transport and shipping','Transport, collection and delivery coordinated within the agreed route and schedule.',None,None),
+ ('Supply chain management','Coordination across procurement, storage, handling and transport.',None,None),
+ ('Warehousing and material handling','Warehouse and material handling support, coordinated with transport where required.',None,None))
+AR['fleet']['rows']=(
+ ('تأجير المركبات وإدارة الأسطول','فانات ركاب، ومركبات بيك أب، وحافلات، ومركبات خدمية متخصصة، مع خيارات لدعم إدارة الأسطول.',None,None),
+ ('تأجير المعدات','رافعات ورافعات شوكية وحفارات ولوادر ومعدات تسوية ومناولة مواد.',None,None),
+ ('الصيانة ودعم الأسطول','صيانة وقائية وإصلاح مركبات وخدمات ورش لدعم تشغيل الأسطول.',None,None))
+EN['fleet']['rows']=(
+ ('Vehicle leasing and fleet management','Passenger vans, pickup trucks, buses and specialised utility vehicles, with fleet management support options.',None,None),
+ ('Equipment rental','Cranes, forklifts, excavators, loaders, graders and material handling machinery.',None,None),
+ ('Fleet maintenance and support','Preventive servicing, repairs and workshop support for fleet operations.',None,None))
+AR['catering']['rows']=(
+ ('الوجبات الفردية','تجهيز وتوريد وجبات الإفطار والغداء حسب الكمية ومواعيد التسليم.',None,None),
+ ('عقود الإعاشة','توريد دوري شهري أو سنوي للشركات والمؤسسات والجهات الحكومية والخاصة بحسب نطاق العقد.',None,None),
+ ('ضيافة الاجتماعات والفعاليات','ضيافة الاجتماعات والمؤتمرات والفعاليات، بما فيها خيارات البوفيه حسب الطلب.',None,None),
+ ('المخبوزات والحلويات','خيارات من المخبوزات والحلويات ضمن تجهيزات الضيافة والبوفيه.',None,None))
+EN['catering']['rows']=(
+ ('Individual meals','Preparation and supply of breakfast and lunch meals based on volumes and delivery schedules.',None,None),
+ ('Recurring meal supply','Monthly or annual meal supply for companies, institutions and public and private organisations, depending on contract scope.',None,None),
+ ('Meeting and event hospitality','Hospitality for meetings, conferences and events, with buffet service by arrangement.',None,None),
+ ('Bakery and desserts','Bakery and dessert options as part of hospitality and buffet orders.',None,None))
+AR['projects']['intro']='يعرض الملف التعريفي خبرات في تشغيل الضيافة وصيانة المركبات والمقاولات والإمداد. نفرّق هنا بين أمثلة التشغيل ونطاق الخدمات الممكنة.'
+EN['projects']['intro']='The company profile describes experience in hospitality operations, fleet maintenance, construction and logistics. This page distinguishes operating examples from service categories.'
+AR['projects']['rows'] += (('المركبات والورش','تأجير المركبات وإدارة الأسطول وخدمات الصيانة الوقائية والإصلاح.','fleet.html#workshop','دعم الأسطول'),)
+EN['projects']['rows'] += (('Fleet and workshops','Vehicle leasing, fleet management, scheduled servicing and repairs.','fleet.html#workshop','Fleet support'),)
+AR['contact']['desc']='يقع مقر زند الهنا للتجارة في الرياض. تواصل معنا بشأن التموين، المقاولات، الإمداد، تأجير المركبات والمعدات، أو الضيافة.'
+EN['contact']['desc']='ZND Alhana Trading is based in Riyadh. Contact us about catering, construction, logistics, vehicle and equipment rentals, or hospitality.'
+AR['contact']['rows'] += (('استفسارات المركبات والمعدات','اذكر نوع المركبة أو المعدة، والعدد، والمدينة، ومدة التأجير المطلوبة.',None,None),)
+EN['contact']['rows'] += (('Fleet and equipment enquiries','Include the vehicle or equipment type, quantity, city and requested rental period.',None,None),)

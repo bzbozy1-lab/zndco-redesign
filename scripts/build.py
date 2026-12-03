@@ -3,6 +3,7 @@ from pathlib import Path
 from pages import NAV, SECTORS, DATA
 from sector_details import sector_document
 import re
+from visual_content import editorial
 
 ROOT=Path(__file__).resolve().parents[1]
 MARK=re.search(r' d="([^"]+)"',(ROOT/'assets/mark.svg').read_text())[1]
@@ -65,7 +66,8 @@ def get_records(lang):
  n=NAV[lang]
  records=dict(DATA[lang])
  facilities={'ar':('دعم المرافق','خدمات دعم المرافق والأعمال التشغيلية المرتبطة بها، بحسب نطاق العمل.',None,None),'en':('Facility support','Support services for facilities and associated operations within the agreed scope.',None,None)}
- records['construction']=dict(title=l['cTitle'],desc=l['cDesc'],section=l['cAbout'],intro=l['cIntro'],rows=(*l['cRows'],facilities[lang]))
+ siteworks={'ar':('الأعمال المدنية وتطوير المواقع','تشمل تطوير المواقع، وأعمال التجديد، وتجهيز المرافق وفق نطاق المشروع.',None,None),'en':('Civil works and site development','Includes site development, renovation and facility works to the project scope.',None,None)}
+ records['construction']=dict(title=l['cTitle'],desc=l['cDesc'],section=l['cAbout'],intro=l['cIntro'],rows=(*l['cRows'],facilities[lang],siteworks[lang]))
  sectorrows=tuple((sectitle(records[s]),records[s]['desc'],s+'.html',n['more']) for s in SECTORS)
  about_intro=('تعرّف على خدمات زند الهنا في التموين الغذائي والمقاولات والإمداد وتأجير المركبات والمعدات والضيافة.' if lang=='ar' else 'Explore ZNDCO’s work in catering, construction, logistics, vehicle and equipment leasing, and hospitality.')
  records['sectors']=dict(title=(n['sectors'],),desc=about_intro,section=n['all'],intro=l['intro'],rows=sectorrows)
@@ -162,6 +164,7 @@ def render(lang,key,records):
 <script src="{asset}/appearance.js?v=route4"></script>
 <link rel="stylesheet" href="{asset}/site.css">{f'<link rel="stylesheet" href="{asset}/sector-details.css">' if sector else ""}{f'<link rel="stylesheet" href="{asset}/catering.css">' if key=="catering" else ""}
 <link rel="stylesheet" href="{asset}/experience.css?v=route4">
+<link rel="stylesheet" href="{asset}/visual-content.css?v=media1">
 <script src="{asset}/site.js?v=route4" defer></script>
 </head>
 <body>
@@ -180,6 +183,7 @@ def render(lang,key,records):
 <div><h1>{headline}</h1><p>{escape(desc)}</p><div class="actions">{actions}</div></div>{stage}
 </section></div>
 <section class="wrap band{section_style}" id="{scope}"><h2>{record['section']}</h2><p class="section-intro">{record['intro']}</p>{section_list}</section>
+{editorial(key,lang)}
 {flow}
 </main>
 <footer class="dark site-foot"><div class="wrap">{footer}</div></footer>

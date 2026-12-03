@@ -1,0 +1,25 @@
+/* Documentary imagery and explicit attribution, integrated with both themes. */
+.sd-figure--photo img{display:block;width:100%;height:auto;aspect-ratio:1.64;object-fit:cover}
+.sd-fleet .sd-figure--photo img{aspect-ratio:2.15}
+.sd-hospitality .sd-figure--photo img{object-position:center 55%}
+.v-editorial{background:var(--mist);color:var(--text);border-block:1px solid var(--line)}
+.v-editorial .wrap{padding-block:clamp(34px,6vw,76px)}
+.v-editorial__intro{max-width:62ch;margin-block-end:clamp(20px,4vw,36px)}
+.v-editorial__intro>span{display:block;margin-block-end:7px;color:var(--signal);font-size:.76rem;font-weight:800}
+.v-editorial__intro>p{margin:0;color:var(--muted)}
+.v-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.v-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v-grid--1{grid-template-columns:1fr}
+.v-card{display:flex;flex-direction:column;min-width:0;background:var(--surface);border:1px solid var(--line)}
+.v-card figure{margin:0}
+.v-card figure img{display:block;width:100%;height:auto;aspect-ratio:1.9;object-fit:cover}
+.v-card--oasis-frontage figure img{object-position:53% center;background:var(--hero-bg)}
+.v-card--brochure-buffet figure img{object-position:center 58%}
+.v-grid--1 .v-card{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(0,1fr);align-items:center}
+.v-grid--1 .v-card img{aspect-ratio:3;object-fit:contain;padding-block:4px}
+.v-card figcaption{color:var(--muted);font-size:.72rem;padding:6px 15px;border-block-end:1px solid var(--line)}
+.v-card__copy{padding:clamp(14px,2.2vw,24px);display:flex;flex-direction:column;flex:1}
+.v-card h3{margin:0;font-size:clamp(1.05rem,2vw,1.43rem);line-height:1.45}
+.v-card p{margin:6px 0 0;color:var(--muted);font-size:.92rem;line-height:1.7}
+.v-card a{display:inline-flex;min-height:44px;align-items:center;width:fit-content;font-weight:800;color:var(--signal);margin-block-start:auto;padding-block-start:6px}
+@media(max-width:700px){.v-grid,.v-grid--1 .v-card{grid-template-columns:minmax(0,1fr)}}
