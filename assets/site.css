@@ -48,6 +48,54 @@ h2{font-size:clamp(1.65rem,3.3vw,2.8rem);line-height:1.3;margin:0 0 14px;font-we
 .site-foot{padding:24px 0}.site-foot .wrap{display:flex;gap:13px;justify-content:space-between;flex-wrap:wrap;font-size:.78rem}.site-foot small{color:var(--dark-muted)}
 .breadcrumb{display:flex;gap:10px;flex-wrap:wrap;font-size:.8rem;color:var(--dark-muted);padding-top:20px}.breadcrumb a{color:var(--white)}
 .sub-hero{padding-top:38px}.stage--construction .symbol{width:min(34%,140px)}.stage--construction .axis{opacity:1}
-@media(max-width:760px){.top>.wrap{min-height:70px}.brand svg{width:31px;height:31px}.nav{gap:0 11px;font-size:.72rem}.nav .lang{padding-inline:6px}.hero{grid-template-columns:1fr;gap:25px;padding-block:40px 30px}.hero p{margin:11px 0 17px}.stage{aspect-ratio:1.5}.hero h1{font-size:clamp(2.1rem,8vw,3.5rem)}.service-list li{grid-template-columns:35px minmax(0,1fr);gap:7px 12px}.service-list a{grid-column:2;padding:0}.contact{grid-template-columns:1fr}.site-foot .wrap{display:block}}
-@media(max-width:385px){.top>.wrap{align-items:start;flex-direction:column;gap:2px}.nav{width:100%;justify-content:space-between}}
+/* Phone layout: compact masthead, visible actions, deliberate reading rhythm. */
+@media(max-width:760px){
+  .wrap{width:calc(100% - 2 * clamp(16px,4.65vw,34px))}
+  .top>.wrap{min-height:64px;gap:8px;padding-block:5px}
+  .brand{min-height:44px;gap:7px;font-size:clamp(.78rem,3.35vw,.96rem)}
+  .brand svg{width:30px;height:30px;flex:none}
+  .brand small{font-size:.49rem;letter-spacing:.125em}
+  .nav{gap:clamp(3px,1vw,8px);font-size:clamp(.69rem,2.85vw,.82rem);flex-wrap:nowrap}
+  .nav a{min-width:44px;justify-content:center;white-space:nowrap;padding-inline:2px}
+  .nav .lang{padding-inline:5px}
+  .hero{grid-template-columns:minmax(0,1fr);gap:clamp(18px,5vw,32px);min-height:0;padding-block:clamp(27px,7vw,48px) clamp(23px,5.6vw,36px)}
+  .hero h1{font-size:clamp(2rem,8.5vw,3.8rem);line-height:1.21;letter-spacing:-.022em;margin-block-end:0}
+  [lang=en] .hero h1{font-size:clamp(2.05rem,8.8vw,3.85rem);line-height:1.09}
+  .hero p{font-size:1rem;line-height:1.72;margin-block:12px 17px}
+  .hero .actions,.contact .actions{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:9px;max-width:440px;align-items:stretch}
+  .actions .button,.actions .text-link{min-height:48px;justify-content:center;text-align:center;padding:8px clamp(5px,2.3vw,13px);font-size:clamp(.74rem,3.2vw,.87rem);line-height:1.45}
+  .actions .text-link{border:1px solid var(--dark-line);text-decoration:none}
+  .contact .actions .text-link{border-color:var(--line)}
+  .stage{aspect-ratio:auto;min-height:0;height:clamp(145px,49vw,285px)}
+  .stage .symbol{width:clamp(102px,34vw,188px)}
+  .stage--construction .symbol{width:clamp(76px,25vw,132px)}
+  .stage .meta{bottom:11px;inset-inline:13px;font-size:.56rem}
+  .band{padding-block:clamp(32px,8.2vw,54px)}
+  h2{font-size:clamp(1.5rem,6.5vw,2.3rem)}
+  .section-intro,.service-list p,.contact p{font-size:.9375rem;line-height:1.75}
+  .section-intro{margin-block-end:19px}
+  .service-list li{grid-template-columns:25px minmax(0,1fr);gap:4px 9px;padding-block:15px}
+  .service-list b{font-size:.74rem;margin-top:.48em}
+  .service-list h3{font-size:clamp(1.04rem,4.35vw,1.32rem);line-height:1.45;margin-block-end:5px}
+  .service-list a{grid-column:2;width:fit-content;min-width:44px;padding:3px 0;text-decoration-thickness:1px}
+  .contact{grid-template-columns:minmax(0,1fr);gap:17px}
+  .site-foot{padding-block:16px}
+  .site-foot .wrap{display:flex;gap:5px 12px;align-items:baseline}
+  .breadcrumb{padding-top:12px;gap:7px;font-size:.76rem}
+  .breadcrumb a{display:inline-flex;min-width:44px;min-height:44px;align-items:center}
+  .breadcrumb span{align-self:center}
+  .sub-hero{padding-top:19px}
+}
+@media(max-width:340px){
+  .top>.wrap{gap:4px}
+  .brand{gap:5px}
+  .brand svg{width:26px;height:26px}
+  .nav{gap:2px}
+}
+@media(max-width:760px) and (orientation:landscape) and (max-height:480px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(170px,.7fr);gap:20px;padding-block:24px}
+  .hero h1,[lang=en] .hero h1{font-size:clamp(1.85rem,5.6vw,2.7rem)}
+  .stage{height:clamp(148px,45vh,220px)}
+  .hero .actions{max-width:none}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
