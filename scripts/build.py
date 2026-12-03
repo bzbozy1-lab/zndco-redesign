@@ -162,9 +162,9 @@ def render(lang,key,records):
 <title>{escape(title)}</title>
 <link rel="icon" href="{asset}/mark.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="{altlang}" href="{other}">
-<script src="{asset}/appearance.js?v=route4"></script>
+<script src="{asset}/appearance.js?v=route5"></script>
 <link rel="stylesheet" href="{asset}/site.css">{f'<link rel="stylesheet" href="{asset}/sector-details.css">' if sector else ""}{f'<link rel="stylesheet" href="{asset}/catering.css">' if key=="catering" else ""}
-<link rel="stylesheet" href="{asset}/experience.css?v=route4">
+<link rel="stylesheet" href="{asset}/experience.css?v=route5">
 <link rel="stylesheet" href="{asset}/visual-content.css?v=media2">
 <script src="{asset}/site.js?v=route4" defer></script>
 </head>

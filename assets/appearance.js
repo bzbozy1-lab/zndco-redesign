@@ -115,7 +115,13 @@
   'use strict';
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const key = 'zndco-motion-v4';
+  const key = 'zndco-motion-v5';
+  const roundTrip = value => {
+    try {
+      const url=new URL(value);
+      return url.origin+url.pathname.replace(/\/index\.html$/, '/')+url.search+url.hash;
+    } catch { return null; }
+  };
   const pathLang = url => /\/en\/[^/]*$/.test(url.pathname) ? 'en' : 'ar';
   const current = new URL(location.href);
   const kinds = new Set(['page','language-ar','language-en']);
@@ -123,7 +129,7 @@
   try {
     const pending = JSON.parse(sessionStorage.getItem(key));
     sessionStorage.removeItem(key);
-    const isArrival = pending?.to === current.href &&
+    const isArrival = roundTrip(pending?.to) === roundTrip(current.href) &&
       Date.now() - pending.time < 45000 && kinds.has(pending.kind);
     const nav = performance.getEntriesByType('navigation')[0];
     const firstView = !sessionStorage.getItem('zndco-welcome-seen-v2');
@@ -145,6 +151,7 @@
   const clearOut = () => {
     source?.removeAttribute('data-motion-source');
     delete root.dataset.motionOut;
+    root.style.removeProperty('--nav-exit-x');
   };
   const go = () => {
     if (!destination) return;
@@ -178,17 +185,27 @@
     ink.append(path);
     document.body.append(ink);
     const travel = path.animate([
-      {strokeDasharray:'0 100',strokeDashoffset:'0',opacity:0},
-      {strokeDasharray:'36 100',strokeDashoffset:'0',opacity:.84,offset:.21},
-      {strokeDasharray:'40 100',strokeDashoffset:'-59',opacity:.79,offset:.76},
+      {strokeDasharray:'1 100',strokeDashoffset:'0',opacity:.36},
+      {strokeDasharray:'56 100',strokeDashoffset:'0',opacity:1,offset:.35},
+      {strokeDasharray:'42 100',strokeDashoffset:'-54',opacity:.88,offset:.72},
       {strokeDasharray:'2 100',strokeDashoffset:'-98',opacity:0}
-    ], {duration:555,easing:'cubic-bezier(.18,.68,.25,1)',fill:'both'});
+    ], {duration:785,easing:'cubic-bezier(.22,.62,.31,1)',fill:'both'});
+    const spark=svgNode('circle');
+    spark.setAttribute('r','4.5');
+    spark.classList.add('route-spark');
+    ink.append(spark);
+    const length=path.getTotalLength();
+    const trace=Array.from({length:19},(_,i)=>{
+      const t=i/18, point=path.getPointAtLength(length*t);
+      return {transform:'translate('+point.x+'px,'+point.y+'px)',opacity:i===18?0:1};
+    });
+    const sweep=spark.animate(trace,{duration:660,easing:'cubic-bezier(.22,.62,.31,1)',fill:'both'});
     let badge, flight;
     if (seal) {
       const mark = seal.querySelector('svg');
       if(mark) {
         const square = Math.max(25, Math.min(target.width, target.height));
-        const scale = Math.max(.66,Math.min(1.75,size/square));
+        const scale = Math.max(.88,Math.min(1.42,size/square));
         const start = 'translate('+ (x-finalX)+'px,'+(y-finalY)+'px) scale('+scale+')';
         const mid = 'translate('+ ((x-finalX)*.24)+'px,'+((y-finalY)*.27-13)+'px) scale(1.03)';
         badge = document.createElement('span');
@@ -202,9 +219,9 @@
         badge.append(icon);
         document.body.append(badge);
         seal.classList.add('route-target-hidden');
-        flight=badge.animate([{transform:start,opacity:.74},{transform:mid,opacity:1,offset:.62},
+        flight=badge.animate([{transform:start,opacity:.94},{transform:mid,opacity:1,offset:.62},
           {transform:'translate(0,0) scale(1)',opacity:1,offset:.88},{transform:'none',opacity:0}],
-          {duration:510,easing:'cubic-bezier(.22,.7,.3,1)',fill:'both'});
+          {duration:720,easing:'cubic-bezier(.22,.7,.3,1)',fill:'both'});
         flight.finished.then(()=>seal.classList.remove('route-target-hidden'),()=>{});
       }
     }
@@ -212,6 +229,7 @@
       seal?.classList.remove('route-target-hidden');
       flight?.cancel();
       travel.cancel();
+      sweep.cancel();
       badge?.remove();
       ink.remove();
       cleanupBridge=undefined;
@@ -227,19 +245,35 @@
     screen.addEventListener('animationend', event => {
       if (event.target === screen && event.animationName.startsWith('motion-clear')) clearIn();
     });
-    const activeSection = current.hash && document.getElementById(current.hash.slice(1));
-    const heading = activeSection
-      ? (activeSection.matches('h1,h2,h3') ? activeSection : activeSection.querySelector('h2,h3'))
-      : document.querySelector('main h1');
-    if (arrival && heading) {
-      heading.dataset.routeHeading='';
-      heading.addEventListener('animationend',event=>{
-        if(event.target===heading && /^locale-unfold/.test(event.animationName)) clearIn();
+    const markTargets = () => {
+      const hash=location.hash;
+      const activeSection = hash && document.getElementById(hash.slice(1));
+      const heading = (activeSection
+        ? (activeSection.matches('h1,h2,h3') ? activeSection : activeSection.querySelector('h2,h3'))
+        : null) ?? document.querySelector('main h1');
+      if (!heading) return;
+      document.querySelectorAll('[data-route-heading],[data-route-copy],[data-route-actions],[data-route-media]').forEach(el=>{
+        ['data-route-heading','data-route-copy','data-route-actions','data-route-media'].forEach(name=>el.removeAttribute(name));
       });
+      heading.dataset.routeHeading='';
+      const copy=heading.nextElementSibling;
+      const detail=copy?.matches('p') ? copy : null;
+      if(detail) detail.dataset.routeCopy='';
+      const extras=detail?.nextElementSibling ?? copy;
+      if(extras?.matches('.actions,.sd-actions,.ct-actions')) extras.dataset.routeActions='';
+      const hero=heading.closest('.hero,.sd-hero,.ct-hero');
+      const media=hero?.querySelector('.stage,.sd-figure,.ct-photo');
+      if(media) media.dataset.routeMedia='';
+      return heading;
+    };
+
+    const heading=markTargets();
+    addEventListener('hashchange',markTargets);
+    if (arrival && heading) {
       if(arrival.kind==='page') requestAnimationFrame(()=>{
         if(root.dataset.motionIn==='page') bridge(arrival.origin,heading);
       });
-      setTimeout(clearIn, 690);
+      setTimeout(clearIn, 1040);
     } else setTimeout(clearIn, 1550);
 
     document.addEventListener('click', event => {
@@ -266,10 +300,13 @@
       clearIn();
       destination = to.href;
       root.dataset.motionOut = kind;
+      if (kind.startsWith('language-')) {
+        root.style.setProperty('--nav-exit-x',kind==='language-en'?'26px':'-26px');
+      }
       source=kind==='page' ? link : null;
       if(source) source.dataset.motionSource='';
-      timer=setTimeout(go,kind==='page' ? 175 : 248);
-    });
+      timer=setTimeout(go,kind==='page' ? 155 : 225);
+    }, {capture:true});
 
     reduce.addEventListener('change', event => {
       if(event.matches){ clearIn(); clearOut(); go(); }
