@@ -29,6 +29,7 @@ for path,page in pages.items():
  paired=(path.parent/page.alt).resolve()
  assert (paired.parent/pages[paired].alt).resolve()==path
  assert pages[paired].lang != page.lang
+ assert page.ids==pages[paired].ids,(path,'mismatched translation anchors')
  for ref in page.refs:
   u=urlsplit(ref)
   if u.scheme in ('tel','mailto'): continue
@@ -37,3 +38,14 @@ for path,page in pages.items():
   assert root in target.parents and target.is_file(), (path,ref)
   if u.fragment: assert target in pages and u.fragment in pages[target].ids,(path,ref)
 print(f'Verified {len(pages)} pages, language/reading direction, reciprocal links, local assets and target anchors.')
+
+from csv import DictReader
+redirects=list(DictReader((root/'docs/legacy-redirects.csv').open(encoding='utf-8')))
+assert len(redirects)==26 and len({r['current_path'] for r in redirects})==26
+for r in redirects:
+ u=urlsplit(r['proposed_path'])
+ target=(root/(u.path.strip('/') or 'index.html')).resolve()
+ assert target in pages,(r,target)
+ if u.fragment: assert u.fragment in pages[target].ids,r
+ assert r['action'] in ('keep','redirect')
+print(f'Checked all {len(redirects)} proposed migration entries and destination anchors.')
