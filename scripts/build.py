@@ -134,9 +134,10 @@ def render(lang,key,records):
  crumb='' if home else f'<div class="wrap breadcrumb" aria-label="{l["nav"]}"><a href="index.html">{l["home"]}</a><span aria-hidden="true">/</span>'+(
  f'<a href="sectors.html">{n["sectors"]}</a><span aria-hidden="true">/</span>' if sector else '')+f'<span aria-current="page">{escape(sectitle(record))}</span></div>'
  scope='sectors' if home else 'scope'
+ secondary_target='past-performance' if key=='projects' else scope
  cta=l['talk'] if home else n['enquire'] if sector else n['career'] if key=='careers' else n['project'] if key=='projects' else n['talk']
  primary_href='#contact' if key=='contact' else 'contact.html'
- subcta=l['view'] if home else n['go'] if sector else n['areas']
+ subcta=l['view'] if home else n['go'] if sector else ('سجل الأعمال السابقة' if rtl else 'Past performance') if key=='projects' else n['areas']
  label='ALHANA TRADING' if home else {'construction':'CONSTRUCTION','catering':'FOOD CATERING','logistics':'SUPPLY & LOGISTICS','fleet':'VEHICLES & EQUIPMENT','hospitality':'HOSPITALITY & RETAIL'}.get(key,'')
  art=ART.get(key)
  stage=f'<div class="stage{" stage--construction" if sector else ""}" aria-hidden="true"><svg class="axis" viewBox="0 0 560 454" preserveAspectRatio="none"><path d="{art}" stroke="#3e7e8e" stroke-width="1.3" fill="none"/></svg>{mark("symbol")}<div class="meta" lang="en" dir="ltr">ZNDCO / {escape(label)}</div></div>' if art else ''
@@ -148,7 +149,7 @@ def render(lang,key,records):
   actions=f'<a class="button" href="{email}">{l["email"]}{ARROW}</a><a class="text-link" href="tel:+966534000400">{l["call"]}</a>'
  else:
   flow=f'<section class="mist" id="contact"><div class="wrap band contact"><div><h2>{l["outreach"]}</h2><p>{l["question"] if key!="careers" else records["careers"]["intro"]}</p></div>{contacts}</div></section>'
-  actions=f'<a class="button" href="{primary_href}">{cta}{ARROW}</a><a class="text-link" href="#{scope}">{subcta}</a>'
+  actions=f'<a class="button" href="{primary_href}">{cta}{ARROW}</a><a class="text-link" href="#{secondary_target}">{subcta}</a>'
  section_list=sector_cards(lang,record['rows']) if key in ('index','sectors') else '<ul class="service-list">'+row_html(record['rows'])+'</ul>'
  section_style=' sector-directory' if key in ('index','sectors') else ''
  footer=f'<a href="index.html">{escape(l["brand"])}</a><span>{n["status"]}</span>'
@@ -164,7 +165,7 @@ def render(lang,key,records):
 <script src="{asset}/appearance.js?v=route4"></script>
 <link rel="stylesheet" href="{asset}/site.css">{f'<link rel="stylesheet" href="{asset}/sector-details.css">' if sector else ""}{f'<link rel="stylesheet" href="{asset}/catering.css">' if key=="catering" else ""}
 <link rel="stylesheet" href="{asset}/experience.css?v=route4">
-<link rel="stylesheet" href="{asset}/visual-content.css?v=media1">
+<link rel="stylesheet" href="{asset}/visual-content.css?v=media2">
 <script src="{asset}/site.js?v=route4" defer></script>
 </head>
 <body>

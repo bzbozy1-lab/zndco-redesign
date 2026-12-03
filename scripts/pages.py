@@ -77,8 +77,8 @@ AR['about']['desc']='شركة زند الهنا للتجارة تعمل في ا�
 EN['about']['desc']='ZND Alhana Trading Company works in catering, construction, logistics, vehicle and equipment leasing, and hospitality and retail.'
 
 # Expanded from the two company profiles; no client names, sensitive sites or dated counts.
-AR['about']['desc']='تأسست شركة زند الهنا للتجارة عام 2019، ومقرها الرياض. تشمل أعمالها التموين والإعاشة والمقاولات والخدمات اللوجستية وتأجير المركبات والمعدات والضيافة والتجزئة.'
-EN['about']['desc']='Founded in 2019 and based in Riyadh, ZND Alhana Trading Company works in catering, construction, logistics, fleet and equipment rental, and hospitality and retail.'
+AR['about']['desc']='تأسست شركة زند الهنا للتجارة عام 2019 في المملكة العربية السعودية. تشمل أعمالها التموين والإعاشة والمقاولات والخدمات اللوجستية وتأجير المركبات والمعدات والضيافة والتجزئة.'
+EN['about']['desc']='Founded in 2019 in Saudi Arabia, ZND Alhana Trading Company works in catering, construction, logistics, fleet and equipment rental, and hospitality and retail.'
 AR['about']['rows'] += (
  ('المركبات والمعدات','تأجير مركبات ومعدات ودعم للصيانة والتشغيل.','fleet.html','استكشف خدمات الأسطول'),
  ('الضيافة والتجزئة','تشغيل منافذ الضيافة والأنشطة التجارية.','hospitality.html','استكشف أنشطة الضيافة'))
@@ -113,11 +113,11 @@ EN['catering']['rows']=(
  ('Recurring meal supply','Monthly or annual meal supply for companies, institutions and public and private organisations, depending on contract scope.',None,None),
  ('Meeting and event hospitality','Hospitality for meetings, conferences and events, with buffet service by arrangement.',None,None),
  ('Bakery and desserts','Bakery and dessert options as part of hospitality and buffet orders.',None,None))
-AR['projects']['intro']='يعرض الملف التعريفي خبرات في تشغيل الضيافة وصيانة المركبات والمقاولات والإمداد. نفرّق هنا بين أمثلة التشغيل ونطاق الخدمات الممكنة.'
-EN['projects']['intro']='The company profile describes experience in hospitality operations, fleet maintenance, construction and logistics. This page distinguishes operating examples from service categories.'
+AR['projects']['intro']='اختر مجال العمل الذي تريد استكشافه، أو انتقل إلى سجل الأعمال والمرافق أدناه.'
+EN['projects']['intro']='Explore a service area, or go to past performance and operating facilities below.'
 AR['projects']['rows'] += (('المركبات والورش','تأجير المركبات وإدارة الأسطول وخدمات الصيانة الوقائية والإصلاح.','fleet.html#workshop','دعم الأسطول'),)
 EN['projects']['rows'] += (('Fleet and workshops','Vehicle leasing, fleet management, scheduled servicing and repairs.','fleet.html#workshop','Fleet support'),)
-AR['contact']['desc']='يقع مقر زند الهنا للتجارة في الرياض. تواصل معنا بشأن التموين، المقاولات، الإمداد، تأجير المركبات والمعدات، أو الضيافة.'
-EN['contact']['desc']='ZND Alhana Trading is based in Riyadh. Contact us about catering, construction, logistics, vehicle and equipment rentals, or hospitality.'
+AR['contact']['desc']='تواصل مع زند الهنا للتجارة بشأن التموين، المقاولات، الإمداد، تأجير المركبات والمعدات، أو الضيافة.'
+EN['contact']['desc']='Contact ZND Alhana Trading about catering, construction, logistics, vehicle and equipment rentals, or hospitality.'
 AR['contact']['rows'] += (('استفسارات المركبات والمعدات','اذكر نوع المركبة أو المعدة، والعدد، والمدينة، ومدة التأجير المطلوبة.',None,None),)
 EN['contact']['rows'] += (('Fleet and equipment enquiries','Include the vehicle or equipment type, quantity, city and requested rental period.',None,None),)

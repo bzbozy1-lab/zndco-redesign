@@ -1,81 +1,69 @@
-"""Bilingual marketing media. Source crops only, not complete company documents."""
+"""Profile-led editorial blocks, with documentary assets separated from illustrative ones."""
 from html import escape
+from profile_sections import GROUPS, HISTORY, PRINCIPLES
 
-MEDIA = {
- 'building-site':(1200,800,True,'هيكل مبنى خرساني قيد الإنشاء ورافعة برجية','Concrete building frame under construction with a tower crane'),
- 'warehouse-handling':(1200,800,True,'رافعة شوكية تنقل حمولة بين رفوف مستودع','Forklift handling a pallet in a warehouse aisle'),
- 'cafe-interior':(1200,800,True,'تصميم داخلي توضيحي لمقهى بطابع دافئ','Illustrative café interior with warm finishes'),
- 'equipment-lineup':(388,179,False,'رافعات ومعدات ثقيلة مصطفّة في ساحة','Cranes and heavy machinery lined up in a yard'),
- 'workshop-bays':(450,173,False,'أجزاء من ورشة صيانة تضم رافعات للمركبات','Vehicle maintenance bays with workshop lifts'),
- 'oasis-frontage':(644,127,False,'واجهة مجمّع الواحة التجاري','Frontage of Oasis Plaza'),
+MEDIA={
+ 'building-site':(1200,800,True,'هيكل مبنى قيد الإنشاء ورافعة برجية','Building frame under construction with a tower crane'),
+ 'warehouse-handling':(1200,800,True,'رافعة شوكية تنقل حمولة بين رفوف المستودع','Forklift handling a pallet in a warehouse aisle'),
+ 'cafe-interior':(1200,800,True,'مقهى بتشطيبات داخلية دافئة','Café interior with warm finishes'),
+ 'equipment-lineup':(900,390,False,'رافعات ومعدات ثقيلة مصطفّة في ساحة','Cranes and heavy machinery lined up in a yard'),
+ 'workshop-bays':(900,310,False,'مقصورات ورشة صيانة ورافعات للمركبات','Maintenance bays with vehicle lifts'),
+ 'operations-yard':(960,390,False,'معدات وشاحنات في ساحة عمليات','Equipment and trucks in an operations yard'),
+ 'fleet-panorama':(960,455,False,'صفوف من المركبات في ساحة الأسطول','Rows of vehicles in a fleet yard'),
+ 'oasis-frontage':(900,225,False,'واجهة مجمّع الواحة التجاري','Frontage of Oasis Plaza'),
  'brochure-kitchen':(880,596,False,'تجهيز أطباق على طاولة عمل في مطبخ تجاري','Meals being plated on a commercial kitchen worktop'),
  'brochure-buffet':(753,1068,False,'مخبوزات وحلويات وأطباق مقدمة على طاولة بوفيه','Pastries, desserts and dishes on a buffet table'),
+ 'passenger-vans':(740,490,True,'فانات ركاب بيضاء مصطفة','White passenger vans lined up'),
+ 'pickup-trucks':(740,490,True,'مركبات بيك أب بيضاء في ساحة','White pickup trucks in a yard'),
+ 'shuttle-buses':(740,490,True,'حافلات ركاب في ساحة','Passenger buses in a yard'),
+ 'earthmoving':(740,490,True,'حفارة ولودر في ساحة معدات','Excavator and loader in an equipment yard'),
+ 'boxed-meals':(740,490,True,'وجبات فردية في عبوات مقسمة','Individual meals in compartmented trays'),
+ 'cold-chain':(740,490,True,'عبوات نقل أغذية في غرفة تبريد','Food transport boxes in a cold room'),
+ 'facility-team':(740,490,True,'فريق تشغيل يتفقد مرفقًا خدميًا','Facilities team inspecting a service corridor'),
+ 'site-renovation':(740,490,True,'تجهيز موقع إنشائي للأعمال المدنية','Site preparation for civil works'),
 }
-SMALL={'building-site','warehouse-handling','cafe-interior','brochure-kitchen'}
-LEAD={'construction':'building-site','logistics':'warehouse-handling','fleet':'equipment-lineup','hospitality':'cafe-interior'}
-
-def caption(name,lang):
- if MEDIA[name][2]:
-  return 'صورة مولّدة للتوضيح، وليست من أعمال الشركة.' if lang=='ar' else 'AI-generated for illustration; not a photograph of company work.'
- return 'صورة من الملف التعريفي للشركة.' if lang=='ar' else 'Image from the company profile.'
+SMALL={'building-site','warehouse-handling','cafe-interior','brochure-kitchen','fleet-panorama','operations-yard'}
+LEAD={'construction':'building-site','logistics':'warehouse-handling','fleet':'fleet-panorama','hospitality':'cafe-interior'}
 
 def photo(name,lang,*,priority=False):
  width,height,_,ar,en=MEDIA[name]
  folder='assets/media' if lang=='ar' else '../assets/media'
  src=f'{folder}/{name}.webp'
- density=f' srcset="{folder}/{name}-640.webp 640w, {src} {width}w" sizes="(max-width: 820px) 92vw, 52vw"' if name in SMALL else ''
+ density=f' srcset="{folder}/{name}-640.webp 640w, {src} {width}w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 53vw, 46vw"' if name in SMALL else ''
  loading='fetchpriority="high"' if priority else 'loading="lazy" decoding="async"'
  return f'<img src="{src}"{density} width="{width}" height="{height}" {loading} alt="{escape(ar if lang=="ar" else en)}">'
 
 def hero_photo(key,lang):
- name=LEAD[key]
- return f'<figure class="sd-figure sd-figure--photo">{photo(name,lang,priority=True)}<figcaption>{caption(name,lang)}</figcaption></figure>'
+ return f'<figure class="sd-figure sd-figure--photo">{photo(LEAD[key],lang,priority=True)}</figure>'
 
-# Structured editorial cards, each tied to its service and source type.
-FIELDS={
- 'ar':{
-  'index':('من التجهيز إلى التشغيل','لمحة عن الخدمات والمرافق التي يعرضها الملف التعريفي.',(
-   ('brochure-kitchen','التموين المؤسسي','تجهيز الوجبات وتنسيق التوريد وفق الكمية والجدول ونقطة التسليم.','catering.html','استكشف التموين'),
-   ('workshop-bays','دعم الأسطول','الصيانة الوقائية والإصلاح ودعم الورش للمركبات.','fleet.html#workshop','استكشف دعم الأسطول'),
-   ('oasis-frontage','تشغيل الضيافة والتجزئة','مقاهٍ ومطاعم وهدايا ضمن أنشطة الضيافة والتجزئة.','hospitality.html#oasis','استكشف الضيافة'))),
-  'catering':('التجهيز والتقديم','تجمع خدمات التموين بين تجهيز الوجبات الفردية وتنسيق تقديمها بحسب نوع الطلب.',(
-   ('brochure-kitchen','المطابخ وسلسلة التبريد','يشمل التجهيز العمل في مطابخ مجهّزة، مع حفظ الأغذية ونقلها ضمن سلسلة تبريد عند الحاجة، وتنسيق مواعيد التسليم.',None,None),
-   ('brochure-buffet','البوفيهات والمخبوزات','تشمل الخيارات بوفيهات المناسبات، والمخبوزات والحلويات، إلى جانب ضيافة الاجتماعات والمؤتمرات.',None,None))),
-  'fleet':('المعدات وخدمات الورش','يُحدد الاختيار بحسب المهمة ومدة الاستخدام ومتطلبات الموقع.',(
-   ('equipment-lineup','أنواع المعدات','تشمل الرافعات والرافعات الشوكية والحفارات واللوادر ومعدات التسوية ومناولة المواد.',None,None),
-   ('workshop-bays','دعم الصيانة','خدمات الصيانة الوقائية وإصلاح المركبات وتشغيل الورش لدعم جاهزية الأسطول.',None,None))),
-  'hospitality':('الواحة والأنشطة التجارية','تعرّف على مثال يورده الملف التعريفي لعمليات الضيافة والتجزئة.',(
-   ('oasis-frontage','مجمّع الواحة التجاري','يورد الملف التعريفي مجمّع الواحة مثالًا على تشغيل المرافق التجارية التي تضم منافذ للضيافة والتجزئة.',None,None),)),
-  'projects':('أمثلة من الملف التعريفي','المجمّع مثال على التشغيل التجاري. الورشة مرفق دعم وليست مشروعًا منفذًا لصالح عميل.',(
-   ('oasis-frontage','مجمّع الواحة التجاري','مثال على تشغيل مرافق الضيافة والتجزئة.','hospitality.html#oasis','عن المجمّع'),
-   ('workshop-bays','ورشة صيانة المركبات','مرفق يدعم صيانة المركبات وتشغيل الأسطول.','fleet.html#workshop','عن دعم الأسطول'))),
- },
- 'en':{
-  'index':('From preparation to operations','A look at services and facilities presented in the company profile.',(
-   ('brochure-kitchen','Institutional catering','Meal preparation and supply organised around volumes, schedules and delivery points.','catering.html','Explore catering'),
-   ('workshop-bays','Fleet support','Preventive maintenance, repairs and vehicle workshop support.','fleet.html#workshop','Explore fleet support'),
-   ('oasis-frontage','Hospitality and retail operations','Cafés, restaurants and gifts across the hospitality and retail activities.','hospitality.html#oasis','Explore hospitality'))),
-  'catering':('Preparation and service','Food services combine individual meal preparation with service arrangements for each order.',(
-   ('brochure-kitchen','Kitchens and cold chain','Meal preparation in equipped kitchens, with cold-chain handling where required and delivery schedules agreed for each order.',None,None),
-   ('brochure-buffet','Buffets, bakery and desserts','Options include event buffets, bakery and desserts alongside hospitality for meetings and conferences.',None,None))),
-  'fleet':('Equipment and workshop support','The choice depends on the task, rental period and site requirements.',(
-   ('equipment-lineup','Machinery categories','Cranes, forklifts, excavators, loaders, graders and material handling equipment.',None,None),
-   ('workshop-bays','Maintenance support','Preventive servicing, vehicle repairs and workshop operations that support fleet availability.',None,None))),
-  'hospitality':('Oasis Plaza and commercial operations','An example of hospitality and retail operations from the company profile.',(
-   ('oasis-frontage','Oasis Plaza','The company profile presents Oasis Plaza as an example of commercial facility operations covering hospitality and retail.',None,None),)),
-  'projects':('Examples from the company profile','The plaza is a commercial operation. The workshop is a support facility, not a completed client project.',(
-   ('oasis-frontage','Oasis Plaza','An example of hospitality and retail facility operations.','hospitality.html#oasis','About Oasis Plaza'),
-   ('workshop-bays','Vehicle maintenance workshop','A facility supporting vehicle maintenance and fleet operations.','fleet.html#workshop','About fleet support'))),
- }
-}
-IDS={'index':'operations','catering':'food-operations','fleet':'workshop','hospitality':'oasis','projects':'work-visuals'}
+def facts(key,lang):
+ if key not in ('about','fleet'):
+  return ''
+ ar=lang=='ar'
+ label='أرقام من الملف التعريفي' if ar else 'Figures reported in the company profile'
+ desc='هذه الأعداد تعكس ما ورد في الملف وقت إعداده.' if ar else 'Figures reflect the capability statement, not a live count.'
+ figures=(('2019','سنة التأسيس' if ar else 'Founded'),('75+','موظفًا' if ar else 'Employees'),('650+','مركبة' if ar else 'Vehicles'))
+ return f'<aside class="p-facts" aria-label="{label}"><div class="wrap"><h2>{label}</h2><dl>' + ''.join(f'<div><dt>{word}</dt><dd dir="ltr">{value}</dd></div>' for value,word in figures if key=='about' or value=='650+')+f'</dl><p>{desc}</p></div></aside>'
+
+def history(lang):
+ heading, intro, cards=HISTORY[lang]
+ label='الخدمة ذات الصلة' if lang=='ar' else 'Related service'
+ items=[]
+ for i,(tag,title,desc,href) in enumerate(cards,1):
+  items.append(f'<article class="p-case"><span class="p-case__index" aria-hidden="true">{i:02}</span><div><p class="p-case__tag">{escape(tag)}</p><h3>{escape(title)}</h3><p>{escape(desc)}</p><a href="{escape(href)}" aria-label="{escape(label+": "+title)}">{label}</a></div></article>')
+ return f'<section id="past-performance" class="p-history"><div class="wrap band"><header class="v-editorial__intro"><h2>{heading}</h2><p>{intro}</p></header><div class="p-case-grid">{"".join(items)}</div></div></section>'
+
+def principles(lang):
+ heading, items=PRINCIPLES[lang]
+ cards=''.join(f'<article class="v-card"><div class="v-card__copy"><h3>{escape(title)}</h3><p>{escape(desc)}</p></div></article>' for title,desc in items)
+ return f'<section id="catering-vision" class="v-editorial"><div class="wrap band"><header class="v-editorial__intro"><h2>{heading}</h2></header><div class="v-grid v-grid--3">{cards}</div></div></section>'
 
 def editorial(key,lang):
- if key not in IDS:return ''
- label,title='من الملف التعريفي' if lang=='ar' else 'From the company profile', FIELDS[lang][key]
- heading,intro,cards=title
- def block(c):
-  name,title,desc,href,cta=c
+ def block(card):
+  name,title,desc,href,cta=card
   link=f'<a href="{escape(href)}">{escape(cta)}</a>' if href else ''
-  return f'<article class="v-card v-card--{name}"><figure>{photo(name,lang)}<figcaption>{caption(name,lang)}</figcaption></figure><div class="v-card__copy"><h3>{escape(title)}</h3><p>{escape(desc)}</p>{link}</div></article>'
- return f'<section class="v-editorial" id="{IDS[key]}"><div class="wrap band"><header class="v-editorial__intro"><span>{label}</span><h2>{escape(heading)}</h2><p>{escape(intro)}</p></header><div class="v-grid v-grid--{len(cards)}">{"".join(map(block,cards))}</div></div></section>'
+  return f'<article class="v-card v-card--{name}"><figure>{photo(name,lang)}</figure><div class="v-card__copy"><h3>{escape(title)}</h3><p>{escape(desc)}</p>{link}</div></article>'
+ def group(data):
+  ident,heading,intro,cards=data
+  return f'<section class="v-editorial" id="{ident}"><div class="wrap band"><header class="v-editorial__intro"><h2>{escape(heading)}</h2><p>{escape(intro)}</p></header><div class="v-grid v-grid--{len(cards)}">{"".join(map(block,cards))}</div></div></section>'
+ return facts(key,lang)+(history(lang) if key=='projects' else '')+''.join(map(group,GROUPS[lang].get(key,())))+(principles(lang) if key=='about' else '')

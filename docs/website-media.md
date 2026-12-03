@@ -1,17 +1,33 @@
-# Website copy and media provenance
+# Website content and media
 
-Company capabilities are summarised from the company capability statement and the
-catering service brochure. Client names and logos, contract details, authorisation
-pages, addresses tied to restricted operations, and personal contact details are
-not included. Captions distinguish the following media types:
+The site uses the business information in the capability statement and catering
+brochure. The three supplied examples are represented as dedicated sections:
 
-- **Company profile crops**: vehicle equipment (capability statement page 4);
-  workshop and Oasis Plaza frontage (page 6); food preparation and buffet closeups
-  (catering service brochure). These labels identify the source, not any
-  independently verified project or photography attribution.
-- **Generated illustrations**: construction frame, warehouse aisle, café interior
-  and the existing individual meal trays. These are not company sites, menus,
-  staff, equipment, or completed work.
+- **Fleet & Equipment Capability**: page 4 informs the fleet gallery and types of
+  rental equipment. The broader capability statement also covers the maintenance
+  workshop and site-support staffing.
+- **Past Performance**: page 5 is represented by five work summaries by customer
+  category. Project photos are not substituted with generated illustrations.
+- **Facilities & Operations**: page 6 informs the workshop, operations yard and
+  Oasis Plaza cards, with images cropped from the original PDF image objects.
 
-WebP files are sized for the locations in which they appear. Larger assets also
-have 640 px variants. Web copy and captions are supplied in Arabic and English.
+Scale figures are explicitly attributed to the capability statement, not presented
+as live counts. The two profiles use different city references, so the site does
+not assert a headquarters address. Personal contacts, authorisation and
+registration documents, restricted-site references and client logos are excluded.
+
+## Image inventory
+
+- **Company profile crops:** fleet panorama, equipment lineup, workshop,
+  operations yard, Oasis Plaza, kitchen and buffet. Source crops are not
+  independently verified photographs. The industrial crops were re-exported from
+  the embedded source rather than upsampling old website assets.
+- **Generated editorial imagery:** construction, civil site development, a
+  facilities team, warehouse handling, passenger vans, pickups, buses, earthmoving
+  equipment, café interior, boxed meals, cold chain and hero meal trays. These
+  illustrate service categories and are not images of named customers, completed
+  projects or the company's actual vehicles, premises, menus or staff.
+
+Visible photo credit bars were removed. All meaningful images retain descriptive
+alternative text in Arabic and English. Images are optimised as WebP. Large
+images use responsive variants, and lower images load on demand.
