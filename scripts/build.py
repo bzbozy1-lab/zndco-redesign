@@ -9,7 +9,7 @@ ARROW='<svg class="glyph direction" aria-hidden="true" viewBox="0 0 20 20"><path
 AR={
  'brand':'زند الهنا','skip':'تجاوز إلى المحتوى','home':'الرئيسية','sectors':'القطاعات','contact':'التواصل','other':'English',
  'heading':('زند الهنا','للتجارة'),'desc':'المقاولات والبنية التحتية، الإمداد والخدمات اللوجستية، والضيافة والتجزئة.',
- 'view':'استكشف القطاعات','talk':'ناقش مشروعك','about':'قطاعاتنا','intro':'ثلاثة مجالات عمل تحت اسم واحد. تعرّف على القطاع الأقرب إلى احتياجك.',
+ 'view':'استكشف القطاعات','talk':'ناقش مشروعك','about':'قطاعاتنا','intro':'تعرّف على القطاعات واختر الخدمة الأقرب إلى احتياجك.',
  'rows':[
  ('المقاولات والبنية التحتية','أعمال المقاولات العامة والمرافق والبنية التحتية.','construction.html','تفاصيل القطاع'),
  ('الإمداد واللوجستيات','التوريد والنقل والشحن وإدارة سلسلة الإمداد.','#contact','استفسر عن الإمداد'),
@@ -27,7 +27,7 @@ AR={
 EN={
  'brand':'ZNDCO','skip':'Skip to content','home':'Home','sectors':'Sectors','contact':'Contact','other':'العربية',
  'heading':('ZND Alhana','Trading Company'),'desc':'Construction and infrastructure, supply and logistics, and hospitality and retail.',
- 'view':'Explore our sectors','talk':'Discuss your project','about':'Our sectors','intro':'Three areas of work under one name. Find the team that fits what you need.',
+ 'view':'Explore our sectors','talk':'Discuss your project','about':'Our sectors','intro':'Explore our sectors and find the service that fits your needs.',
  'rows':[
  ('Construction & infrastructure','General contracting, facilities and infrastructure works.','construction.html','Sector details'),
  ('Supply & logistics','Supply, transportation, shipping and supply chain management.','#contact','Ask about logistics'),
