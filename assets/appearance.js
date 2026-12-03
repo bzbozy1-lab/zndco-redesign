@@ -1,4 +1,4 @@
-/* Before CSS: resolve the saved theme without a flash and classify native navigations. */
+/* Before CSS: resolve the saved theme without a flash and apply the saved color scheme. */
 (() => {
   'use strict';
   const root = document.documentElement;
@@ -37,50 +37,93 @@
     });
   }, {once:true});
 
-  const native = 'onpageswap' in window && 'onpagereveal' in window;
-  const language = url => /\/en\/[^/]*$/.test(url.pathname) ? 'en' : 'ar';
-  const classify = (from, to) => language(from) === language(to)
-    ? 'page' : language(to) === 'ar' ? 'language-ar' : 'language-en';
-  const mode = 'zndco-navigation';
-  let arrival;
+})();
+
+/* Stage real multi-page navigation, rather than relying on an optional snapshot API. */
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const key = 'zndco-motion-v2';
+  const pathLang = url => /\/en\/[^/]*$/.test(url.pathname) ? 'en' : 'ar';
+  const current = new URL(location.href);
+  const kinds = new Set(['page', 'language-ar', 'language-en']);
+  let ready = false, destination, timer;
   try {
-    const pending = JSON.parse(sessionStorage.getItem(mode));
-    sessionStorage.removeItem(mode);
-    if (pending?.to === location.href && Date.now() - pending.time < 15000 &&
-        ['page','language-ar','language-en'].includes(pending.kind)) arrival = pending.kind;
-    if (!sessionStorage.getItem('zndco-entry-seen')) {
-      sessionStorage.setItem('zndco-entry-seen', '1');
-      if (!location.hash && !arrival) root.dataset.arrival = 'entry';
-    }
-  } catch {}
-  if (reduced.matches) delete root.dataset.arrival;
-  else if (arrival) root.dataset.arrival = arrival;
-  if (native) {
-    const setStyle = (event, activation) => {
-      delete root.dataset.native;
-      if (!event.viewTransition) return;
-      if (reduced.matches) { event.viewTransition.skipTransition(); return; }
-      const from = activation?.from?.url;
-      const to = activation?.entry?.url;
-      if (from && to) {
-        const kind = classify(new URL(from), new URL(to));
-        root.dataset.native = kind;
-        delete root.dataset.arrival; // Don't double-animate a native transition.
+    const pending = JSON.parse(sessionStorage.getItem(key));
+    sessionStorage.removeItem(key);
+    const isArrival = pending?.to === current.href &&
+      Date.now() - pending.time < 45000 && kinds.has(pending.kind);
+    const nav = performance.getEntriesByType('navigation')[0];
+    const firstView = !sessionStorage.getItem('zndco-welcome-seen-v2');
+    sessionStorage.setItem('zndco-welcome-seen-v2', '1');
+    let referredFromSite = false;
+    try { referredFromSite = new URL(document.referrer).origin === current.origin; } catch {}
+    if (!reduce.matches) {
+      if (isArrival) root.dataset.motionIn = pending.kind;
+      else if (nav?.type !== 'back_forward' && !current.hash &&
+        (firstView || !referredFromSite || nav?.type === 'reload') && /\/(?:index\.html)?$/.test(current.pathname)) {
+        root.dataset.motionIn = 'entry';
       }
-    };
-    addEventListener('pageswap', event => setStyle(event, event.activation));
-    addEventListener('pagereveal', event => setStyle(event, window.navigation?.activation));
+    }
+    ready = true;
+  } catch {
+    // Keep regular link behavior when browser storage is unavailable.
   }
-  // Preserve real links, anchors, history, modifier clicks and the browser's loading behavior.
-  document.addEventListener('click', event => {
-    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
-        event.altKey || event.shiftKey || reduced.matches) return;
-    const link = event.target.closest?.('a[href]');
-    if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
-    const from = new URL(location.href), to = new URL(link.href);
-    if (!['https:', 'http:', 'file:'].includes(to.protocol) || from.origin !== to.origin ||
-        from.protocol !== to.protocol || (to.pathname === from.pathname && to.search === from.search)) return;
-    try { sessionStorage.setItem(mode, JSON.stringify({to:to.href,kind:classify(from,to),time:Date.now()})); } catch {}
-  });
-  addEventListener('pagehide', () => { delete root.dataset.arrival; });
+
+  const go = () => {
+    if (!destination) return;
+    const next = destination;
+    destination = undefined;
+    clearTimeout(timer);
+    location.assign(next);
+    // Clear the old overlay if leaving is cancelled (e.g. browser dialog).
+    setTimeout(() => { delete root.dataset.motionOut; }, 1050);
+  };
+
+  const install = () => {
+    const screen = document.querySelector('.motion-screen');
+    if (!screen) return;
+    const introDone = () => { delete root.dataset.motionIn; };
+    // CSS also hides the overlay at the last frame; this removes stale state.
+    screen.addEventListener('animationend', event => {
+      if (event.target === screen && event.animationName.startsWith('motion-clear')) introDone();
+    });
+    setTimeout(introDone, 1550);
+
+    document.addEventListener('click', event => {
+      if (!ready || reduce.matches || event.defaultPrevented || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest?.('a[href]');
+      if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
+      const to = new URL(link.href);
+      if (!/^https?:$/.test(to.protocol) || to.origin !== current.origin ||
+          to.pathname === location.pathname || !/\.html$/.test(to.pathname)) return;
+      if (destination) { event.preventDefault(); return; }
+
+      const kind = pathLang(current) === pathLang(to) ? 'page' : 'language-' + pathLang(to);
+      try {
+        sessionStorage.setItem(key, JSON.stringify({to:to.href,kind,time:Date.now()}));
+      } catch { return; }
+      event.preventDefault();
+      introDone();
+      destination = to.href;
+      root.dataset.motionOut = kind;
+      timer = setTimeout(go, kind === 'page' ? 295 : 350);
+    });
+
+    reduce.addEventListener('change', event => {
+      if (event.matches) {
+        introDone();
+        delete root.dataset.motionOut;
+        go();
+      }
+    });
+    addEventListener('pageshow', event => {
+      if (!event.persisted) return;
+      introDone();
+      delete root.dataset.motionOut;
+    });
+  };
+  document.addEventListener('DOMContentLoaded', install, {once:true});
 })();

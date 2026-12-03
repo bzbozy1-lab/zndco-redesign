@@ -137,7 +137,7 @@ def render(lang,key,records):
  subcta=l['view'] if home else n['go'] if sector else n['areas']
  label='ALHANA TRADING' if home else {'construction':'CONSTRUCTION','catering':'FOOD CATERING','logistics':'SUPPLY & LOGISTICS','fleet':'VEHICLES & EQUIPMENT','hospitality':'HOSPITALITY & RETAIL'}.get(key,'')
  art=ART.get(key)
- stage=f'<div class="stage{" stage--construction" if sector else ""}"{" data-entrance" if home else ""} aria-hidden="true"><svg class="axis" viewBox="0 0 560 454" preserveAspectRatio="none"><path d="{art}" stroke="#3e7e8e" stroke-width="1.3" fill="none"/></svg><div class="slit"></div>{mark("symbol")}<div class="meta" lang="en" dir="ltr">ZNDCO / {escape(label)}</div></div>' if art else ''
+ stage=f'<div class="stage{" stage--construction" if sector else ""}" aria-hidden="true"><svg class="axis" viewBox="0 0 560 454" preserveAspectRatio="none"><path d="{art}" stroke="#3e7e8e" stroke-width="1.3" fill="none"/></svg>{mark("symbol")}<div class="meta" lang="en" dir="ltr">ZNDCO / {escape(label)}</div></div>' if art else ''
  email='mailto:info@zndco.com'
  contacts=f'<div class="actions"><a class="button" href="{email}">{l["email"]}{ARROW}</a><a class="text-link" href="tel:+966534000400">{l["call"]}</a></div>'
  channel_lines=f'<ul class="contact-details"><li><span>{n["mail"]}</span><a dir="ltr" href="{email}">info@zndco.com</a></li><li><span>{n["phone"]}</span><a dir="ltr" href="tel:+966534000400">+966 53 400 0400</a></li></ul>'
@@ -159,12 +159,17 @@ def render(lang,key,records):
 <title>{escape(title)}</title>
 <link rel="icon" href="{asset}/mark.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="{altlang}" href="{other}">
-<script src="{asset}/appearance.js"></script>
+<script src="{asset}/appearance.js?v=shutters2"></script>
 <link rel="stylesheet" href="{asset}/site.css">{f'<link rel="stylesheet" href="{asset}/sector-details.css">' if sector else ""}{f'<link rel="stylesheet" href="{asset}/catering.css">' if key=="catering" else ""}
-<link rel="stylesheet" href="{asset}/experience.css">
-<script src="{asset}/site.js" defer></script>
+<link rel="stylesheet" href="{asset}/experience.css?v=shutters2">
+<script src="{asset}/site.js?v=shutters2" defer></script>
 </head>
 <body>
+<div class="motion-screen" aria-hidden="true">
+ <i class="motion-panel motion-panel--a"></i><i class="motion-panel motion-panel--b"></i>
+ <div class="motion-brand">{mark('motion-mark')}<b>{'زند الهنا للتجارة' if rtl else 'ZND ALHANA TRADING'}</b></div>
+ <div class="motion-language" dir="ltr"><span lang="ar" class="motion-ar">العربية</span><i></i><span lang="en" class="motion-en">English</span></div>
+</div>
 <a class="skip" href="#main">{l['skip']}</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"{current}>{mark()}<span>{l['brand']}<small lang="en">{'ZNDCO' if rtl else 'ALHANA TRADING'}</small></span></a>

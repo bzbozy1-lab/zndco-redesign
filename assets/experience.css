@@ -93,36 +93,89 @@ main>.dark a:focus-visible {outline-color:var(--hero-accent)}
 [data-theme=dark] .ct-copy .ct-button:hover {background:#bbefed}
 [data-theme=dark] .catering-page a:focus-visible {outline-color:var(--ct-accent)}
 
-/* Cross-document transitions do not block navigation. Unsupported engines use a short arrival only. */
-@media(prefers-reduced-motion:no-preference) {
-  @view-transition {navigation:auto}
-  ::view-transition {pointer-events:none;overflow:clip}
-  .top {view-transition-name:masthead}
-  ::view-transition-group(masthead) {animation-duration:180ms}
-  ::view-transition-group(root) {animation-duration:300ms}
-  ::view-transition-old(root) {animation:130ms ease-out both znd-fade-out}
-  ::view-transition-new(root) {animation:300ms var(--ease-arrive) both znd-page-in}
-  :root[data-native=language-ar] {--language-shift:16px}
-  :root[data-native=language-en] {--language-shift:-16px}
-  :root[data-native^=language-]::view-transition-new(root) {animation:380ms var(--ease-arrive) both znd-language-in}
-  :root[data-arrival^=language-] body {overflow-x:clip}
-  :root[data-arrival=page] main {animation:300ms var(--ease-arrive) both znd-page-in}
-  :root[data-arrival=language-ar] {--language-shift:16px}
-  :root[data-arrival=language-en] {--language-shift:-16px}
-  :root[data-arrival^=language-] main {animation:380ms var(--ease-arrive) both znd-language-in}
-  :root[data-arrival=entry] :is(.hero>div:first-child,.sd-head,.ct-copy) {
-    animation:560ms var(--ease-arrive) both znd-entry-in
+/* Motion system: entry iris, page shutter, directional language handoff. */
+.motion-screen {display:none}
+@media(prefers-reduced-motion:no-preference){
+  :is([data-motion-in],[data-motion-out]) .motion-screen{
+    display:grid;position:fixed;inset:0;z-index:100;place-items:center;overflow:hidden;
+    pointer-events:none;isolation:isolate;
+    --motion-base:#0b1821;--motion-mid:#152f3d;--motion-bright:#57e4ee;
   }
-  :root[data-arrival=entry] .top::after {
-    content:"";position:absolute;inset-inline:0;block-size:2px;pointer-events:none;
-    background:linear-gradient(90deg,transparent,var(--mast-accent),transparent);
-    animation:740ms var(--ease-arrive) both znd-signature
+  [data-theme=dark] .motion-screen{--motion-base:#0b1219;--motion-mid:#172a36}
+  .motion-panel{position:absolute;display:block;inset:0;background:var(--motion-base);z-index:-1}
+  .motion-panel--b{background:var(--motion-mid)}
+  .motion-brand,.motion-language{display:none}
+  [data-motion-in="entry"] .motion-screen{
+    animation:motion-clear-entry 1320ms step-end both
   }
+  [data-motion-in="entry"] .motion-panel--a{
+    clip-path:polygon(0 0,100% 0,100% 39%,0 72%);
+    animation:motion-entry-top 1320ms cubic-bezier(.75,0,.2,1) both
+  }
+  [data-motion-in="entry"] .motion-panel--b{
+    clip-path:polygon(0 71%,100% 38%,100% 100%,0 100%);
+    animation:motion-entry-bottom 1320ms cubic-bezier(.75,0,.2,1) both
+  }
+  [data-motion-in="entry"] .motion-brand{
+    display:grid;justify-items:center;gap:23px;text-align:center;color:#edf9fa;
+    font-size:clamp(1rem,3vw,1.65rem);font-weight:800;
+    animation:motion-brand-hold 1030ms ease both
+  }
+  .motion-mark{display:block;width:clamp(103px,20vw,178px);overflow:visible}
+  .motion-mark .a{animation:motion-mark-a 650ms cubic-bezier(.18,.9,.24,1) both}
+  .motion-mark .b{animation:motion-mark-b 690ms cubic-bezier(.18,.9,.24,1) both}
+  .motion-brand b{animation:motion-word 570ms 135ms var(--ease-arrive) both}
+  [data-motion-out="page"] .motion-panel,
+  [data-motion-in="page"] .motion-panel{
+    inset:-1px;transform-origin:center;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)
+  }
+  [data-motion-out="page"] .motion-panel--a{
+    background:var(--motion-bright);animation:motion-page-cover 265ms cubic-bezier(.65,0,.25,1) both
+  }
+  [data-motion-out="page"] .motion-panel--b{
+    animation:motion-page-cover 262ms 22ms cubic-bezier(.65,0,.25,1) both
+  }
+  [data-motion-in="page"] .motion-screen{animation:motion-clear-page 500ms step-end both}
+  [data-motion-in="page"] .motion-panel--a{background:var(--motion-bright);animation:motion-page-uncover 475ms 20ms var(--ease-arrive) both}
+  [data-motion-in="page"] .motion-panel--b{animation:motion-page-uncover 460ms var(--ease-arrive) both}
+  :is([data-motion-in^="language-"],[data-motion-out^="language-"]) .motion-screen{
+    --shutter-side:100%;--shutter-opposite:-100%;
+  }
+  :is([data-motion-in="language-ar"],[data-motion-out="language-ar"]) .motion-screen{
+    --shutter-side:-100%;--shutter-opposite:100%;
+  }
+  :is([data-motion-in^="language-"],[data-motion-out^="language-"]) .motion-panel--a{bottom:calc(50% - 1px);border-block-end:1px solid var(--motion-bright)}
+  :is([data-motion-in^="language-"],[data-motion-out^="language-"]) .motion-panel--b{top:50%}
+  [data-motion-out^="language-"] .motion-panel--a{animation:motion-lang-cover-a 325ms cubic-bezier(.72,0,.18,1) both}
+  [data-motion-out^="language-"] .motion-panel--b{animation:motion-lang-cover-b 340ms cubic-bezier(.72,0,.18,1) both}
+  [data-motion-in^="language-"] .motion-screen{animation:motion-clear-language 620ms step-end both}
+  [data-motion-in^="language-"] .motion-panel--a{animation:motion-lang-open-a 610ms cubic-bezier(.6,0,.2,1) both}
+  [data-motion-in^="language-"] .motion-panel--b{animation:motion-lang-open-b 610ms cubic-bezier(.6,0,.2,1) both}
+  :is([data-motion-in^="language-"],[data-motion-out^="language-"]) .motion-language{
+    display:flex;align-items:center;gap:clamp(12px,4vw,36px);padding:12px 20px;
+    color:#a9c3ca;background:var(--motion-base);border:1px solid #48737f;
+    font:750 clamp(1rem,4vw,1.45rem)/1.5 system-ui,sans-serif
+  }
+  .motion-language i{display:block;width:clamp(19px,4vw,42px);height:1px;background:var(--motion-bright)}
+  [data-motion-in="language-ar"] .motion-ar,[data-motion-out="language-ar"] .motion-ar,
+  [data-motion-in="language-en"] .motion-en,[data-motion-out="language-en"] .motion-en{color:var(--motion-bright)}
+  [data-motion-out^="language-"] .motion-language{animation:motion-label-in 200ms 110ms ease both}
+  [data-motion-in^="language-"] .motion-language{animation:motion-label-out 345ms ease both}
 }
-@keyframes znd-fade-out {to {opacity:0}}
-@keyframes znd-page-in {from {opacity:.52;transform:translateY(8px)} to {opacity:1;transform:none}}
-@keyframes znd-language-in {from {opacity:.32;transform:translateX(var(--language-shift,0px))} to {opacity:1;transform:none}}
-@keyframes znd-entry-in {from {opacity:.6;transform:translateY(10px)} to {opacity:1;transform:none}}
-@keyframes znd-signature {
-  0% {transform:scaleX(.08);opacity:0} 35% {opacity:1} 100% {transform:scaleX(1);opacity:0}
-}
+@keyframes motion-clear-entry   {to{visibility:hidden}}
+@keyframes motion-clear-page    {to{visibility:hidden}}
+@keyframes motion-clear-language{to{visibility:hidden}}
+@keyframes motion-entry-top    {0%,53%{transform:none}100%{transform:translateY(-102%)}}
+@keyframes motion-entry-bottom {0%,53%{transform:none}100%{transform:translateY(102%)}}
+@keyframes motion-brand-hold {0%,66%{opacity:1}100%{opacity:0;transform:scale(.94)}}
+@keyframes motion-mark-a{from{transform:translate(-28px,22px);opacity:0}to{transform:none;opacity:1}}
+@keyframes motion-mark-b{from{transform:translate(28px,-22px);opacity:0}to{transform:none;opacity:1}}
+@keyframes motion-word{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
+@keyframes motion-page-cover{from{clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%)}to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+@keyframes motion-page-uncover{from{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}to{clip-path:polygon(0 0,100% 0,100% 0,0 0)}}
+@keyframes motion-lang-cover-a{from{transform:translateX(var(--shutter-side))}to{transform:none}}
+@keyframes motion-lang-cover-b{from{transform:translateX(var(--shutter-opposite))}to{transform:none}}
+@keyframes motion-lang-open-a{0%,28%{transform:none}100%{transform:translateX(var(--shutter-opposite))}}
+@keyframes motion-lang-open-b{0%,28%{transform:none}100%{transform:translateX(var(--shutter-side))}}
+@keyframes motion-label-in{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes motion-label-out{0%,32%{opacity:1}100%{opacity:0;transform:scale(1.05)}}
