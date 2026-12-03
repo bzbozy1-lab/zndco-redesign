@@ -128,3 +128,51 @@ h2{font-size:clamp(1.65rem,3.3vw,2.8rem);line-height:1.3;margin:0 0 14px;font-we
   .mobile-menu nav a:hover,.mobile-menu nav a[aria-current]{background:#1c3440;color:#83effa}
   .editorial-hero{grid-template-columns:minmax(0,1fr);padding-block:29px 35px}
 }
+
+/* Sector directory: one anchor per card, information hierarchy before decoration. */
+.sector-directory{--card-border:#c8d8db;--card-tint:#eaf3f3;--card-ink:#122830;--card-teal:#006574;--card-cyan:#41e3f4}
+.sector-directory .section-intro{margin-block-end:clamp(19px,3.6vw,33px)}
+.sector-cards{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1.13fr 1fr 1fr;gap:15px}
+.sector-card{display:flex;min-inline-size:0;position:relative;background:#fff;border:1px solid var(--card-border);border-radius:14px}
+.sector-card>a{width:100%;min-inline-size:0;display:flex;flex-direction:column;border-radius:inherit;color:inherit;text-decoration:none;overflow:hidden}
+.sector-card>a:focus-visible{outline:3px solid var(--card-teal);outline-offset:3px}
+.sector-card__art{position:relative;overflow:hidden;display:grid;place-items:center;min-block-size:88px;background:var(--card-tint);border-bottom:1px solid var(--card-border);color:#337181;isolation:isolate}
+.sector-card__art::before{content:"";position:absolute;inset:-33% 58% -40% -25%;z-index:-1;transform:skewX(-37deg);border-inline-end:1px solid currentColor;opacity:.22}
+.sector-card__art svg{width:min(70%,185px);height:71px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sector-card__copy{padding:15px 17px 17px;display:flex;align-items:flex-start;flex-direction:column;flex:1;gap:5px}
+.sector-card h3{font-size:clamp(.98rem,1.55vw,1.15rem);line-height:1.45;font-weight:800;margin:0;overflow-wrap:anywhere}
+.sector-card p{color:var(--muted);font-size:.92rem;line-height:1.65;margin:0 0 8px}
+.sector-card__action{margin-block-start:auto;color:var(--card-teal);font-weight:800;font-size:.79rem;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.26em}
+.sector-card--lead{grid-row:span 2;background:var(--card-ink);border-color:var(--card-ink);color:var(--white)}
+.sector-card--lead .sector-card__art{background:#173640;color:var(--card-cyan);border-color:#2c5260;min-block-size:164px;flex:1}
+.sector-card--lead .sector-card__art svg{width:min(79%,290px);height:auto;max-height:230px;stroke-width:1.65}
+.sector-card--lead .sector-card__copy{padding:clamp(18px,2.75vw,29px);flex:0;gap:8px}
+.sector-card--lead h3{font-size:clamp(1.35rem,2.5vw,2.16rem);text-wrap:balance}
+.sector-card--lead p{color:#d0e2e4;font-size:.97rem;margin-bottom:11px}
+.sector-card--lead .sector-card__action{color:var(--card-cyan)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .sector-card{transition:transform 160ms ease-out,border-color 150ms ease-out}
+ .sector-card:hover{border-color:var(--card-teal);transform:translateY(-3px)}
+ .sector-card--lead:hover{border-color:#048b9c}
+}
+@media(max-width:1000px){
+ .sector-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sector-card--lead{grid-column:1/-1;grid-row:auto}
+ .sector-card--lead>a{display:grid;grid-template-columns:.82fr 1fr;min-block-size:175px}
+ .sector-card--lead .sector-card__art{grid-column:2;grid-row:1;border-bottom:0;border-inline-start:1px solid #2c5260}
+ .sector-card--lead .sector-card__copy{grid-column:1;grid-row:1}
+}
+@media(max-width:600px){
+ .sector-cards{grid-template-columns:minmax(0,1fr);gap:10px}
+ .sector-card>a{display:grid;grid-template-columns:minmax(0,1fr) clamp(72px,23vw,116px);min-block-size:114px}
+ .sector-card__art{grid-column:2;grid-row:1;border-bottom:0;border-inline-start:1px solid var(--card-border);min-block-size:0}
+ .sector-card__art svg{width:92%;height:auto;stroke-width:2.65}
+ .sector-card__copy{grid-column:1;grid-row:1;padding:12px 14px;gap:4px}
+ .sector-card h3{font-size:1rem}
+ .sector-card p{font-size:.875rem;margin-bottom:4px}
+ .sector-card--lead>a{grid-template-columns:minmax(0,1fr) clamp(82px,26vw,133px);min-block-size:138px}
+ .sector-card--lead .sector-card__art{min-block-size:0}
+ .sector-card--lead .sector-card__copy{padding:15px 14px;gap:6px}
+ .sector-card--lead h3{font-size:1.22rem}
+ .sector-card--lead p{font-size:.875rem;margin-bottom:5px}
+}

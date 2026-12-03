@@ -79,6 +79,37 @@ def row_html(rows):
   result.append(f'<li{rowid}><b aria-hidden="true">{i:02}</b><div><h3>{escape(row)}</h3><p>{escape(detail)}</p></div>{link}</li>')
  return ''.join(result)
 
+CARD_ART={
+ 'catering':'M120 97a42 42 0 1 1 0-84 42 42 0 1 1 0 84m0-10a32 32 0 1 1 0-64 32 32 0 1 1 0 64M45 15v74m-9-74v24q9 9 18 0V15m146 0v74m0-74q-14 14-12 32h12',
+ 'construction':'M24 85h190M41 84l48-44 43 18 55-45 28 19M89 40v44m43-26v26m55-71v71',
+ 'logistics':'M26 78h61V54h65V28h57M26 78m0 5a5 5 0 1 0 0-10 5 5 0 1 0 0 10m183-55m0 5a5 5 0 1 0 0-10 5 5 0 1 0 0 10M26 90h73V66h65V40h45',
+ 'fleet':'M34 77V58l25-9 25-29h73l34 32h16v24H34m47 0a14 14 0 1 1-28 0 14 14 0 1 1 28 0m99 0a14 14 0 1 1-28 0 14 14 0 1 1 28 0M118 20v33H56',
+ 'hospitality':'M40 91V65a80 80 0 0 1 160 0v26M63 91V66a57 57 0 0 1 114 0v25M86 91V67a34 34 0 0 1 68 0v24'
+}
+CARD_COPY={
+'ar':{
+ 'catering':('وجبات فردية، وعقود إعاشة، وضيافة للجهات والفعاليات.','استكشف التموين'),
+ 'construction':('أعمال المباني والمرافق والطرق وشبكات الخدمات.','استكشف المقاولات'),
+ 'logistics':('التوريد والنقل والشحن وتنسيق سلسلة الإمداد.','استكشف اللوجستيات'),
+ 'fleet':('تأجير المركبات والمعدات وإدارة الأسطول.','استكشف المركبات'),
+ 'hospitality':('المطاعم والمقاهي والبازارات والأنشطة التجارية.','استكشف الضيافة')},
+'en':{
+ 'catering':('Individual meals, recurring meal supply and event catering.','Explore catering'),
+ 'construction':('Buildings, facilities, roads and utility networks.','Explore construction'),
+ 'logistics':('Supply, transport, shipping and supply chain coordination.','Explore logistics'),
+ 'fleet':('Vehicle and equipment rental, and fleet management.','Explore fleet services'),
+ 'hospitality':('Restaurants, cafés, bazaars and retail activities.','Explore hospitality')}
+}
+
+def sector_cards(lang,rows):
+ cards=[]
+ for key,(title,_,href,_) in zip(SECTORS,rows,strict=True):
+  brief,action=CARD_COPY[lang][key]
+  featured=' sector-card--lead' if key=='catering' else ''
+  ident='card-'+key
+  cards.append(f'<li class="sector-card{featured}"><a href="{escape(href)}" aria-labelledby="{ident}"><div class="sector-card__art" aria-hidden="true"><svg viewBox="0 0 240 110" focusable="false"><path d="{CARD_ART[key]}"/></svg></div><div class="sector-card__copy"><h3 id="{ident}">{escape(title)}</h3><p>{escape(brief)}</p><span class="sector-card__action" aria-hidden="true">{escape(action)}</span></div></a></li>')
+ return '<ul class="sector-cards">'+''.join(cards)+'</ul>'
+
 def render(lang,key,records):
  rtl=lang=='ar'
  l=AR if rtl else EN
@@ -117,6 +148,8 @@ def render(lang,key,records):
  else:
   flow=f'<section class="mist" id="contact"><div class="wrap band contact"><div><h2>{l["outreach"]}</h2><p>{l["question"] if key!="careers" else records["careers"]["intro"]}</p></div>{contacts}</div></section>'
   actions=f'<a class="button" href="{primary_href}">{cta}{ARROW}</a><a class="text-link" href="#{scope}">{subcta}</a>'
+ section_list=sector_cards(lang,record['rows']) if key in ('index','sectors') else '<ul class="service-list">'+row_html(record['rows'])+'</ul>'
+ section_style=' sector-directory' if key in ('index','sectors') else ''
  footer=f'<a href="index.html">{escape(l["brand"])}</a><span>{n["status"]}</span>'
  return f'''<!doctype html>
 <html lang="{lang}" dir="{direction}">
@@ -141,7 +174,7 @@ def render(lang,key,records):
 <div class="dark">{crumb}<section class="wrap hero{' sub-hero' if sector else ''}{'' if stage else ' editorial-hero'}">
 <div><h1>{headline}</h1><p>{escape(desc)}</p><div class="actions">{actions}</div></div>{stage}
 </section></div>
-<section class="wrap band" id="{scope}"><h2>{record['section']}</h2><p class="section-intro">{record['intro']}</p><ul class="service-list">{row_html(record['rows'])}</ul></section>
+<section class="wrap band{section_style}" id="{scope}"><h2>{record['section']}</h2><p class="section-intro">{record['intro']}</p>{section_list}</section>
 {flow}
 </main>
 <footer class="dark site-foot"><div class="wrap">{footer}</div></footer>
