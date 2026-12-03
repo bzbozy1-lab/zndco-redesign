@@ -126,6 +126,9 @@ def render(lang,key,records):
   return f'<a href="{k}.html"{here}{sectorparent}>{n[k]}</a>'
  nav=''.join(map(link,NAV_PAGES))
  langlink=f'<a class="lang" href="{other}" lang="{altlang}" hreflang="{altlang}">{l["other"]}</a>'
+ theme_label='الوضع الداكن' if rtl else 'Dark mode'
+ theme=f'''<button class="theme-toggle" type="button" aria-label="{theme_label}" aria-pressed="false" title="{theme_label}" hidden>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path class="theme-moon" d="M20.6 15.1A8.5 8.5 0 0 1 8.9 3.4 8.6 8.6 0 1 0 20.6 15.1Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></g></svg></button>'''
  crumb='' if home else f'<div class="wrap breadcrumb" aria-label="{l["nav"]}"><a href="index.html">{l["home"]}</a><span aria-hidden="true">/</span>'+(
  f'<a href="sectors.html">{n["sectors"]}</a><span aria-hidden="true">/</span>' if sector else '')+f'<span aria-current="page">{escape(sectitle(record))}</span></div>'
  scope='sectors' if home else 'scope'
@@ -151,12 +154,14 @@ def render(lang,key,records):
 <html lang="{lang}" dir="{direction}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1017"><meta name="description" content="{escape(desc)}">
+<meta name="theme-color" content="#f8faf9"><meta name="description" content="{escape(desc)}">
 <meta name="robots" content="noindex,follow">
 <title>{escape(title)}</title>
 <link rel="icon" href="{asset}/mark.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="{altlang}" href="{other}">
+<script src="{asset}/appearance.js"></script>
 <link rel="stylesheet" href="{asset}/site.css">{f'<link rel="stylesheet" href="{asset}/sector-details.css">' if sector else ""}{f'<link rel="stylesheet" href="{asset}/catering.css">' if key=="catering" else ""}
+<link rel="stylesheet" href="{asset}/experience.css">
 <script src="{asset}/site.js" defer></script>
 </head>
 <body>
@@ -164,7 +169,7 @@ def render(lang,key,records):
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"{current}>{mark()}<span>{l['brand']}<small lang="en">{'ZNDCO' if rtl else 'ALHANA TRADING'}</small></span></a>
 <nav class="nav" aria-label="{l['nav']}">{nav}</nav>
-<div class="nav-controls">{langlink}<details class="mobile-menu"><summary>{n['menu']}</summary><nav aria-label="{l['nav']}">{nav}</nav></details></div>
+<div class="nav-controls">{langlink}{theme}<details class="mobile-menu"><summary>{n['menu']}</summary><nav aria-label="{l['nav']}">{nav}</nav></details></div>
 </div></header>
 <main id="main" tabindex="-1">
 <div class="dark">{crumb}<section class="wrap hero{' sub-hero' if sector else ''}{'' if stage else ' editorial-hero'}">

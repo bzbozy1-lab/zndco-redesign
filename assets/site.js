@@ -1,14 +1,10 @@
 (() => {
   'use strict';
   const stage = document.querySelector('[data-entrance]');
-  if (!stage || typeof window.matchMedia !== 'function') return;
+  if (!stage || document.documentElement.dataset.arrival !== 'entry') return;
   const media = matchMedia('(prefers-reduced-motion: reduce)');
   const pieces = ['.a','.b','.slit','.axis'].map(selector => stage.querySelector(selector));
   if (media.matches || pieces.some(piece => !piece?.animate)) return;
-  try {
-    if (sessionStorage.getItem('zndco-entrance-v1')) return;
-    sessionStorage.setItem('zndco-entrance-v1', '1');
-  } catch { return; } // The authored final frame stays visible.
   const [a,b,slit,axis] = pieces;
   const ease = 'cubic-bezier(.16,1,.3,1)';
   const tracks = [
