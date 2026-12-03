@@ -134,30 +134,7 @@ main>.dark a:focus-visible {outline-color:var(--hero-accent)}
 @keyframes motion-mark-b{from{transform:translate(28px,-22px);opacity:0}to{transform:none;opacity:1}}
 @keyframes motion-word{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
 
-/* No overlays for navigation. The layout and its real content do the moving. */
 @media(prefers-reduced-motion:no-preference){
-  [data-motion-out="page"] main {animation:content-out-page 145ms ease-in both}
-  [data-motion-in="page"] main {animation:content-in-page 450ms var(--ease-arrive) both}
-  [data-motion-in="page"] :is(.hero .actions,.sd-actions,.ct-actions) {
-    animation:page-action-in 410ms 45ms var(--ease-arrive) both
-  }
-  [data-motion-in="page"] :is(.stage,.sd-figure,.ct-photo) {
-    animation:page-art-in 450ms var(--ease-arrive) both
-  }
-  :is([data-motion-in="language-ar"],[data-motion-out="language-ar"]) {--bidi-step:20px;--bidi-from:-20px}
-  :is([data-motion-in="language-en"],[data-motion-out="language-en"]) {--bidi-step:-20px;--bidi-from:20px}
-  :is([data-motion-in^="language-"],[data-motion-out^="language-"]) body {overflow-x:clip}
-  [data-motion-out^="language-"] main {animation:content-out-language 165ms ease-in both}
-  [data-motion-in^="language-"] main {animation:content-in-language 480ms var(--ease-arrive) both}
-  [data-motion-in^="language-"] .nav-controls .lang {position:relative}
-  [data-motion-in^="language-"] .nav-controls .lang::after {
-    content:"";position:absolute;inset-inline:4px;inset-block-end:3px;height:2px;
-    background:var(--mast-accent);
-    animation:language-trace 480ms var(--ease-arrive) both;pointer-events:none
-  }
-  [dir=rtl][data-motion-in^="language-"] .nav-controls .lang::after {transform-origin:right}
-  [dir=ltr][data-motion-in^="language-"] .nav-controls .lang::after {transform-origin:left}
-
   /* The old theme remains readable while the new theme expands from the button. */
   :root[data-theme-motion="grain"]::view-transition {pointer-events:none}
   :root[data-theme-motion="grain"]::view-transition-group(root) {animation-duration:700ms}
@@ -172,10 +149,78 @@ main>.dark a:focus-visible {outline-color:var(--hero-accent)}
     transition:background-color 360ms ease,border-color 360ms ease,color 290ms ease
   }
 }
-@keyframes content-out-page {to{transform:translateY(-7px);opacity:.83}}
-@keyframes content-in-page {from{transform:translateY(15px);opacity:.68}to{transform:none;opacity:1}}
-@keyframes page-action-in {from{transform:translateY(8px);opacity:.68}to{transform:none;opacity:1}}
-@keyframes page-art-in {from{transform:translateY(9px);clip-path:inset(6% 0 0)}to{transform:none;clip-path:inset(0)}}
-@keyframes content-out-language {to{transform:translateX(var(--bidi-from));opacity:.82}}
-@keyframes content-in-language {from{transform:translateX(var(--bidi-step));opacity:.64}to{transform:none;opacity:1}}
-@keyframes language-trace {0%{transform:scaleX(.1);opacity:.45}67%{transform:scaleX(1);opacity:1}100%{opacity:0}}
+/* Navigation motif: a drafting line and the selected sector emblem. */
+.nav-controls .lang-switch {width:76px;min-width:0;padding:2px;line-height:1}
+.lang-switch__track {
+  position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;
+  width:100%;height:38px;isolation:isolate;direction:ltr;
+  --locale-position:0%;--locale-previous:100%;--locale-next:100%
+}
+html[lang=en] .lang-switch__track {--locale-position:100%;--locale-previous:0%;--locale-next:0%}
+.lang-switch__track>span:not(.lang-switch__cursor) {text-align:center}
+.lang-switch__ar {font-family:Kufi,system-ui,sans-serif;font-size:.8rem}
+.lang-switch__en {font:800 .66rem/1.1 system-ui,sans-serif;letter-spacing:.045em}
+.lang-switch__cursor {
+  position:absolute;width:50%;left:0;inset-block:2px;z-index:-1;
+  background:var(--mast-accent);transform:translateX(var(--locale-position));border-radius:2px
+}
+html[lang=ar] .lang-switch__ar,html[lang=en] .lang-switch__en {color:var(--mast-bg)}
+@media(max-width:420px){.nav-controls .lang-switch {width:64px}}
+.route-ink {position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:hidden}
+.route-ink path {fill:none;stroke:var(--signal);stroke-width:2;stroke-linecap:round;opacity:.78}
+.route-badge {
+  position:fixed;display:grid;place-items:center;pointer-events:none;z-index:6;
+  border:1px solid var(--mast-rule);background:var(--mast-bg);color:var(--mast-accent);
+  transform-origin:center;will-change:transform
+}
+.route-badge svg {width:59%;height:59%;fill:currentColor}
+.route-target-hidden svg {opacity:0}
+
+@media(prefers-reduced-motion:no-preference){
+  [data-motion-source] {position:relative}
+  [data-motion-source]::after {
+    content:"";position:absolute;inset-inline:2px;bottom:0;height:3px;pointer-events:none;
+    background:var(--signal);transform-origin:left;animation:route-source 175ms ease-out both
+  }
+  [dir=rtl] [data-motion-source]::after {transform-origin:right}
+  [data-motion-source] .sector-card__art svg {animation:route-depart 175ms ease-out both}
+  [data-motion-in="page"] [data-route-heading] {position:relative;animation:route-title 570ms var(--ease-arrive) both}
+  [data-motion-in="page"] [data-route-heading]::after {
+    content:"";position:absolute;inset-inline-start:0;inset-block-end:-6px;
+    width:min(84%,160px);height:2px;background:var(--signal);transform-origin:left;
+    pointer-events:none;animation:route-signature 570ms var(--ease-arrive) both
+  }
+  [dir=rtl][data-motion-in="page"] [data-route-heading]::after {transform-origin:right}
+  [data-motion-in="page"] :is(.stage,.sd-figure,.ct-photo) {
+    animation:route-gallery 600ms 38ms var(--ease-arrive) both
+  }
+  [data-motion-out^="language-"] .lang-switch__cursor {animation:locale-select 246ms cubic-bezier(.23,.76,.28,1) both}
+  [data-motion-in^="language-"] .lang-switch__cursor {animation:locale-land 525ms var(--ease-arrive) both}
+  [data-motion-out="language-en"] .lang-switch__en,
+  [data-motion-out="language-ar"] .lang-switch__ar {color:var(--mast-bg);transition:color 170ms 30ms}
+  [data-motion-out="language-en"] .lang-switch__ar,
+  [data-motion-out="language-ar"] .lang-switch__en {color:var(--mast-text);transition:color 170ms}
+  [data-motion-in^="language-"] [data-route-heading] {animation:locale-unfold-ltr 550ms cubic-bezier(.22,.73,.24,1) both}
+  [dir=rtl][data-motion-in^="language-"] [data-route-heading] {animation-name:locale-unfold-rtl}
+  [data-motion-in^="language-"] [data-route-heading]+p {animation:locale-description 400ms 75ms var(--ease-arrive) both}
+}
+@keyframes route-source {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes route-depart {from{transform:none}to{transform:scale(1.14)}}
+@keyframes route-title {0%{transform:translateY(13px);opacity:.65} 65%,100%{transform:none;opacity:1}}
+@keyframes route-signature {0%{transform:scaleX(0);opacity:.93}60%{transform:scaleX(1);opacity:.93}100%{transform:scaleX(.72);opacity:0}}
+@keyframes route-gallery {from{clip-path:inset(0 0 12% 0 round 2px);transform:scale(.975);opacity:.76}to{clip-path:inset(0);transform:none;opacity:1}}
+@keyframes locale-select {from{transform:translateX(var(--locale-position))}to{transform:translateX(var(--locale-next))}}
+@keyframes locale-land {
+  0%{transform:translateX(var(--locale-position)) scaleX(1.13)}
+  60%{transform:translateX(var(--locale-position)) scaleX(.86)}
+  100%{transform:translateX(var(--locale-position))}
+}
+@keyframes locale-unfold-ltr {
+  from{clip-path:inset(-12% 100% -12% 0);transform:translateX(-8px)}
+  to{clip-path:inset(-12% 0);transform:none}
+}
+@keyframes locale-unfold-rtl {
+  from{clip-path:inset(-12% 0 -12% 100%);transform:translateX(8px)}
+  to{clip-path:inset(-12% 0);transform:none}
+}
+@keyframes locale-description {from{opacity:.64;transform:translateY(5px)}to{opacity:1;transform:none}}

@@ -125,7 +125,7 @@ def render(lang,key,records):
   sectorparent=' aria-current="location"' if k=='sectors' and sector else ''
   return f'<a href="{k}.html"{here}{sectorparent}>{n[k]}</a>'
  nav=''.join(map(link,NAV_PAGES))
- langlink=f'<a class="lang" href="{other}" lang="{altlang}" hreflang="{altlang}">{l["other"]}</a>'
+ langlink=f'<a class="lang lang-switch" href="{other}" lang="{altlang}" hreflang="{altlang}" aria-label="{l["other"]}"><span class="lang-switch__track" aria-hidden="true" dir="ltr"><span class="lang-switch__cursor"></span><span class="lang-switch__ar" lang="ar">ع</span><span class="lang-switch__en" lang="en">EN</span></span></a>'
  theme_label='الوضع الداكن' if rtl else 'Dark mode'
  theme=f'''<button class="theme-toggle" type="button" aria-label="{theme_label}" aria-pressed="false" title="{theme_label}" hidden>
  <svg aria-hidden="true" viewBox="0 0 24 24"><path class="theme-moon" d="M20.6 15.1A8.5 8.5 0 0 1 8.9 3.4 8.6 8.6 0 1 0 20.6 15.1Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></g></svg></button>'''
@@ -159,10 +159,10 @@ def render(lang,key,records):
 <title>{escape(title)}</title>
 <link rel="icon" href="{asset}/mark.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="{altlang}" href="{other}">
-<script src="{asset}/appearance.js?v=grain3"></script>
+<script src="{asset}/appearance.js?v=route4"></script>
 <link rel="stylesheet" href="{asset}/site.css">{f'<link rel="stylesheet" href="{asset}/sector-details.css">' if sector else ""}{f'<link rel="stylesheet" href="{asset}/catering.css">' if key=="catering" else ""}
-<link rel="stylesheet" href="{asset}/experience.css?v=grain3">
-<script src="{asset}/site.js?v=grain3" defer></script>
+<link rel="stylesheet" href="{asset}/experience.css?v=route4">
+<script src="{asset}/site.js?v=route4" defer></script>
 </head>
 <body>
 <div class="motion-screen" aria-hidden="true">

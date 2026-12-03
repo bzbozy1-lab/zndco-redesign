@@ -110,16 +110,16 @@
 
 })();
 
-/* Stage short, unobscured multi-page navigation with real document links. */
+/* Hand a visitor from the clicked element to the next page without a curtain. */
 (() => {
   'use strict';
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const key = 'zndco-motion-v2';
+  const key = 'zndco-motion-v4';
   const pathLang = url => /\/en\/[^/]*$/.test(url.pathname) ? 'en' : 'ar';
   const current = new URL(location.href);
-  const kinds = new Set(['page', 'language-ar', 'language-en']);
-  let ready = false, destination, timer;
+  const kinds = new Set(['page','language-ar','language-en']);
+  let ready = false, destination, timer, arrival, cleanupBridge, source;
   try {
     const pending = JSON.parse(sessionStorage.getItem(key));
     sessionStorage.removeItem(key);
@@ -131,42 +131,119 @@
     let referredFromSite = false;
     try { referredFromSite = new URL(document.referrer).origin === current.origin; } catch {}
     if (!reduce.matches) {
-      if (isArrival) root.dataset.motionIn = pending.kind;
-      else if (nav?.type !== 'back_forward' && !current.hash &&
+      if (isArrival) {
+        arrival = pending;
+        root.dataset.motionIn = pending.kind;
+      } else if (nav?.type !== 'back_forward' && !current.hash &&
         (firstView || !referredFromSite || nav?.type === 'reload') && /\/(?:index\.html)?$/.test(current.pathname)) {
         root.dataset.motionIn = 'entry';
       }
     }
     ready = true;
-  } catch {
-    // Keep regular link behavior when browser storage is unavailable.
-  }
+  } catch {}
 
+  const clearOut = () => {
+    source?.removeAttribute('data-motion-source');
+    delete root.dataset.motionOut;
+  };
   const go = () => {
     if (!destination) return;
     const next = destination;
     destination = undefined;
     clearTimeout(timer);
     location.assign(next);
-    // Restore the current page if navigation is cancelled.
-    setTimeout(() => { delete root.dataset.motionOut; }, 1050);
+    setTimeout(clearOut, 1000);
+  };
+
+  const svgNode = name => document.createElementNS('http://www.w3.org/2000/svg', name);
+  const bridge = (origin, heading) => {
+    if (!origin || current.hash || !heading?.animate || reduce.matches) return;
+    const {x,y,size,w,h,sector} = origin;
+    if (![x,y,size,w,h].every(Number.isFinite) || x<0 || y<0 || x>w || y>h ||
+        Math.abs(innerWidth-w)>56 || Math.abs(innerHeight-h)>110) return;
+    const seal = sector ? document.querySelector('.sd-seal,.ct-seal') : null;
+    const target = (seal ?? heading).getBoundingClientRect();
+    const finalX = seal ? target.left + target.width / 2
+      : root.dir === 'rtl' ? target.right - 8 : target.left + 8;
+    const finalY = seal ? target.top + target.height / 2 : target.bottom + 3;
+    if (finalY<0 || finalY>innerHeight-6) return;
+    const bend = Math.round(x + (finalX-x)*.67);
+    const ink = svgNode('svg');
+    ink.classList.add('route-ink');
+    ink.setAttribute('aria-hidden','true');
+    ink.setAttribute('focusable','false');
+    const path = svgNode('path');
+    path.setAttribute('d','M'+x+','+y+' C'+bend+','+y+' '+bend+','+finalY+' '+finalX+','+finalY);
+    path.setAttribute('pathLength','100');
+    ink.append(path);
+    document.body.append(ink);
+    const travel = path.animate([
+      {strokeDasharray:'0 100',strokeDashoffset:'0',opacity:0},
+      {strokeDasharray:'36 100',strokeDashoffset:'0',opacity:.84,offset:.21},
+      {strokeDasharray:'40 100',strokeDashoffset:'-59',opacity:.79,offset:.76},
+      {strokeDasharray:'2 100',strokeDashoffset:'-98',opacity:0}
+    ], {duration:555,easing:'cubic-bezier(.18,.68,.25,1)',fill:'both'});
+    let badge, flight;
+    if (seal) {
+      const mark = seal.querySelector('svg');
+      if(mark) {
+        const square = Math.max(25, Math.min(target.width, target.height));
+        const scale = Math.max(.66,Math.min(1.75,size/square));
+        const start = 'translate('+ (x-finalX)+'px,'+(y-finalY)+'px) scale('+scale+')';
+        const mid = 'translate('+ ((x-finalX)*.24)+'px,'+((y-finalY)*.27-13)+'px) scale(1.03)';
+        badge = document.createElement('span');
+        badge.className='route-badge';
+        badge.setAttribute('aria-hidden','true');
+        Object.assign(badge.style,{left:(finalX-square/2)+'px',top:(finalY-square/2)+'px',width:square+'px',height:square+'px',
+          background:getComputedStyle(seal).backgroundColor,color:getComputedStyle(seal).color});
+        const icon = mark.cloneNode(true);
+        const originalPaths = mark.querySelectorAll('path');
+        icon.querySelectorAll('path').forEach((p,i)=>{p.style.fill=getComputedStyle(originalPaths[i]).fill});
+        badge.append(icon);
+        document.body.append(badge);
+        seal.classList.add('route-target-hidden');
+        flight=badge.animate([{transform:start,opacity:.74},{transform:mid,opacity:1,offset:.62},
+          {transform:'translate(0,0) scale(1)',opacity:1,offset:.88},{transform:'none',opacity:0}],
+          {duration:510,easing:'cubic-bezier(.22,.7,.3,1)',fill:'both'});
+        flight.finished.then(()=>seal.classList.remove('route-target-hidden'),()=>{});
+      }
+    }
+    const dispose = () => {
+      seal?.classList.remove('route-target-hidden');
+      flight?.cancel();
+      travel.cancel();
+      badge?.remove();
+      ink.remove();
+      cleanupBridge=undefined;
+    };
+    cleanupBridge=dispose;
+    travel.finished.then(dispose,dispose);
   };
 
   const install = () => {
     const screen = document.querySelector('.motion-screen');
     if (!screen) return;
-    const introDone = () => { delete root.dataset.motionIn; };
-    // CSS also hides the overlay at the last frame; this removes stale state.
+    const clearIn = () => { delete root.dataset.motionIn; cleanupBridge?.(); };
     screen.addEventListener('animationend', event => {
-      if (event.target === screen && event.animationName.startsWith('motion-clear')) introDone();
+      if (event.target === screen && event.animationName.startsWith('motion-clear')) clearIn();
     });
-    const main = document.querySelector('main');
-    main?.addEventListener('animationend', event => {
-      if (event.target === main && event.animationName.startsWith('content-in-')) introDone();
-    });
-    setTimeout(introDone, 1550);
+    const activeSection = current.hash && document.getElementById(current.hash.slice(1));
+    const heading = activeSection
+      ? (activeSection.matches('h1,h2,h3') ? activeSection : activeSection.querySelector('h2,h3'))
+      : document.querySelector('main h1');
+    if (arrival && heading) {
+      heading.dataset.routeHeading='';
+      heading.addEventListener('animationend',event=>{
+        if(event.target===heading && /^locale-unfold/.test(event.animationName)) clearIn();
+      });
+      if(arrival.kind==='page') requestAnimationFrame(()=>{
+        if(root.dataset.motionIn==='page') bridge(arrival.origin,heading);
+      });
+      setTimeout(clearIn, 690);
+    } else setTimeout(clearIn, 1550);
 
     document.addEventListener('click', event => {
+      if (event.target.closest?.('.theme-toggle')) { cleanupBridge?.(); return; }
       if (!ready || reduce.matches || event.defaultPrevented || event.button !== 0 ||
           event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = event.target.closest?.('a[href]');
@@ -175,29 +252,31 @@
       if (!/^https?:$/.test(to.protocol) || to.origin !== current.origin ||
           to.pathname === location.pathname || !/\.html$/.test(to.pathname)) return;
       if (destination) { event.preventDefault(); return; }
-
       const kind = pathLang(current) === pathLang(to) ? 'page' : 'language-' + pathLang(to);
-      try {
-        sessionStorage.setItem(key, JSON.stringify({to:to.href,kind,time:Date.now()}));
-      } catch { return; }
+      let origin;
+      if(kind==='page'){
+        const icon=link.querySelector('[data-pictogram]');
+        const r=(icon??link).getBoundingClientRect();
+        origin={x:r.left+r.width/2,y:r.top+r.height/2,size:Math.min(r.width,r.height),
+          w:innerWidth,h:innerHeight,sector:!!icon};
+      }
+      try { sessionStorage.setItem(key, JSON.stringify({to:to.href,kind,time:Date.now(),origin})); }
+      catch { return; }
       event.preventDefault();
-      introDone();
+      clearIn();
       destination = to.href;
       root.dataset.motionOut = kind;
-      timer = setTimeout(go, kind === 'page' ? 145 : 165);
+      source=kind==='page' ? link : null;
+      if(source) source.dataset.motionSource='';
+      timer=setTimeout(go,kind==='page' ? 175 : 248);
     });
 
     reduce.addEventListener('change', event => {
-      if (event.matches) {
-        introDone();
-        delete root.dataset.motionOut;
-        go();
-      }
+      if(event.matches){ clearIn(); clearOut(); go(); }
     });
-    addEventListener('pageshow', event => {
-      if (!event.persisted) return;
-      introDone();
-      delete root.dataset.motionOut;
+    addEventListener('pagehide',()=>cleanupBridge?.());
+    addEventListener('pageshow',event=>{
+      if(event.persisted){ clearIn(); clearOut(); }
     });
   };
   document.addEventListener('DOMContentLoaded', install, {once:true});
