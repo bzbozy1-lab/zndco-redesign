@@ -99,3 +99,32 @@ h2{font-size:clamp(1.65rem,3.3vw,2.8rem);line-height:1.3;margin:0 0 14px;font-we
   .hero .actions{max-width:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Expanded site navigation preserves the narrow mobile masthead. */
+.nav-controls{display:flex;align-items:center;gap:8px;flex:none}
+.nav-controls .lang,.mobile-menu summary{display:inline-flex;justify-content:center;align-items:center;min-width:44px;min-height:44px;padding:5px 10px;border:1px solid var(--dark-line);text-decoration:none;font-size:.8rem;color:var(--white)}
+.nav-controls .lang:hover,.mobile-menu summary:hover{border-color:var(--cyan)}
+.mobile-menu{display:none}
+.nav a[aria-current=location]{color:var(--white);text-decoration:underline;text-decoration-color:var(--cyan)}
+.editorial-hero{grid-template-columns:minmax(0,1fr);padding-block:clamp(36px,7vw,83px)}
+.editorial-hero h1{max-width:20ch}
+.editorial-hero p{max-width:66ch}
+.contact-details{margin:0;max-width:560px;padding:0;list-style:none;border-top:1px solid var(--line)}
+.contact-details li{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-block:5px}
+.contact-details li span{color:var(--muted)}
+.contact-details a{display:inline-flex;align-items:center;min-height:44px;font-weight:800;color:var(--signal);overflow-wrap:anywhere}
+.service-list li[id]{scroll-margin-block-start:14px}
+@media(max-width:760px){
+  .top .nav{display:none}
+  .top>.wrap{position:relative}
+  .mobile-menu{display:block}
+  .mobile-menu summary{cursor:pointer;list-style:none;min-width:58px}
+  .mobile-menu summary::-webkit-details-marker{display:none}
+  .mobile-menu summary:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+  .mobile-menu[open] summary{border-color:var(--cyan);color:var(--cyan)}
+  .mobile-menu nav{position:absolute;z-index:4;top:100%;inset-inline-end:0;width:min(100%,285px);background:var(--dark);padding:6px;border:1px solid var(--dark-line)}
+  .mobile-menu nav a{display:flex;align-items:center;min-height:44px;padding-inline:10px;text-decoration:none;color:var(--white);font-size:.87rem}
+  .mobile-menu nav a:focus-visible{outline-offset:-2px}
+  .mobile-menu nav a:hover,.mobile-menu nav a[aria-current]{background:#1c3440;color:#83effa}
+  .editorial-hero{grid-template-columns:minmax(0,1fr);padding-block:29px 35px}
+}

@@ -1,5 +1,6 @@
 from html import escape
 from pathlib import Path
+from pages import NAV, SECTORS, DATA
 import re
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -42,33 +43,81 @@ EN={
  'email':'Email us','call':'Call us','preview':'Development preview • Home and Construction','nav':'Main navigation'
 }
 
-def mark(classes='',motion=False):
+def mark(classes=''):
  return f'<svg class="{classes}" aria-hidden="true" viewBox="-8 -8 88 86"><g class="a"><path d="{MARK}" fill="#00d1ec"/></g><g class="b"><path d="{MARK}" fill="#f8faf9" transform="translate(72 70) rotate(180)"/></g></svg>'
 
-def render(lang,is_construction):
+ORDER=('index','about','sectors',*SECTORS,'projects','careers','contact')
+NAV_PAGES=('about','sectors','projects','careers','contact')
+ART={
+'construction':'M28 328h502M56 324l117-111 112 49 139-164 84 63M76 324l97-89 111 49 141-164 70 49m-329 66v90m119-40v40m140-203v202',
+'catering':'M280 348a149 149 0 1 0 0-298 149 149 0 1 0 0 298m0-34a115 115 0 1 0 0-230 115 115 0 1 0 0 230M78 85v222m-20-222v75q20 24 40 0V85m366 0v222m0-222q-33 46-29 93h29',
+'logistics':'M60 326H206V236H352V118H504M56 346H229V260H375V143H510M61 322v9m145-101v11m146-129v12m145-13v13',
+'fleet':'M70 306h420m-364-35h307m-295 0 45-66h136l62 66m-145-66v66m-134 12a24 24 0 1 0 48 0 24 24 0 1 0-48 0m208 0a24 24 0 1 0 48 0 24 24 0 1 0-48 0',
+'hospitality':'M78 352V204a202 202 0 0 1 404 0v148M124 352V206a156 156 0 0 1 312 0v146M170 352V210a110 110 0 0 1 220 0v142',
+'index':'M0 414L440 0M116 454L560 16M0 454L460 0'
+}
+def sectitle(rec):
+ return ' '.join(rec['title'])
+
+def get_records(lang):
  l=AR if lang=='ar' else EN
+ n=NAV[lang]
+ records=dict(DATA[lang])
+ facilities={'ar':('دعم المرافق','خدمات دعم المرافق والأعمال التشغيلية المرتبطة بها، بحسب نطاق العمل.',None,None),'en':('Facility support','Support services for facilities and associated operations within the agreed scope.',None,None)}
+ records['construction']=dict(title=l['cTitle'],desc=l['cDesc'],section=l['cAbout'],intro=l['cIntro'],rows=(*l['cRows'],facilities[lang]))
+ sectorrows=tuple((sectitle(records[s]),records[s]['desc'],s+'.html',n['more']) for s in SECTORS)
+ about_intro=('تعرّف على خدمات زند الهنا في التموين الغذائي والمقاولات والإمداد وتأجير المركبات والمعدات والضيافة.' if lang=='ar' else 'Explore ZNDCO’s work in catering, construction, logistics, vehicle and equipment leasing, and hospitality.')
+ records['sectors']=dict(title=(n['sectors'],),desc=about_intro,section=n['all'],intro=l['intro'],rows=sectorrows)
+ records['index']=dict(title=l['heading'],desc=about_intro,section=l['about'],intro=l['intro'],rows=sectorrows)
+ return records
+
+def row_html(rows):
+ result=[]
+ for i,(row,detail,href,cta,*key) in enumerate(rows,1):
+  link=f'<a class="text-link" href="{escape(href)}">{escape(cta)}{ARROW}</a>' if href else ''
+  rowid=f' id="{escape(key[0])}"' if key else ''
+  result.append(f'<li{rowid}><b aria-hidden="true">{i:02}</b><div><h3>{escape(row)}</h3><p>{escape(detail)}</p></div>{link}</li>')
+ return ''.join(result)
+
+def render(lang,key,records):
  rtl=lang=='ar'
+ l=AR if rtl else EN
+ n=NAV[lang]; record=records[key]
  asset='assets' if rtl else '../assets'
- other=('en/' if rtl else '../')+('construction.html' if is_construction else 'index.html')
+ file=key+'.html'
+ other=('en/' if rtl else '../')+file
  direction='rtl' if rtl else 'ltr'
  altlang='en' if rtl else 'ar'
- h=l['cTitle'] if is_construction else l['heading']
- desc=l['cDesc'] if is_construction else l['desc']
- about=l['cAbout'] if is_construction else l['about']
- title=f"{l['cShort']} | {l['brand']}" if is_construction else 'زند الهنا للتجارة | ZNDCO' if rtl else 'ZND Alhana Trading Company | ZNDCO'
- rows=[]
- for i,(row,detail,href,cta) in enumerate(l['cRows'] if is_construction else l['rows'],1):
-  link=f'<a class="text-link" href="{href}">{escape(cta)}{ARROW}</a>' if href else ''
-  rows.append(f'<li><b aria-hidden="true">{i:02}</b><div><h3>{escape(row)}</h3><p>{escape(detail)}</p></div>{link}</li>')
- if is_construction:
-  art='<path d="M28 328h502M56 324l117-111 112 49 139-164 84 63M76 324l97-89 111 49 141-164 70 49m-329 66v90m118-40v40m141-203v202" stroke="#466778" stroke-width="1.3" fill="none"/><path d="M56 324l117-111 112 49 139-164 84 63" stroke="#00d1ec" stroke-width="2" fill="none"/>'
+ h=record['title']; desc=record['desc']
+ home=key=='index'; sector=key in SECTORS
+ title=('زند الهنا للتجارة | ZNDCO' if rtl else 'ZND Alhana Trading Company | ZNDCO') if home else f"{sectitle(record)} | {l['brand']}"
+ headline=escape(h[0])+('<br><span class="accent">'+escape(h[1])+'</span>' if len(h)>1 else '')
+ current=' aria-current="page"' if home else ''
+ def link(k):
+  here=' aria-current="page"' if key==k else ''
+  sectorparent=' aria-current="location"' if k=='sectors' and sector else ''
+  return f'<a href="{k}.html"{here}{sectorparent}>{n[k]}</a>'
+ nav=''.join(map(link,NAV_PAGES))
+ langlink=f'<a class="lang" href="{other}" lang="{altlang}" hreflang="{altlang}">{l["other"]}</a>'
+ crumb='' if home else f'<div class="wrap breadcrumb" aria-label="{l["nav"]}"><a href="index.html">{l["home"]}</a><span aria-hidden="true">/</span>'+(
+ f'<a href="sectors.html">{n["sectors"]}</a><span aria-hidden="true">/</span>' if sector else '')+f'<span aria-current="page">{escape(sectitle(record))}</span></div>'
+ scope='sectors' if home else 'scope'
+ cta=l['talk'] if home else n['enquire'] if sector else n['career'] if key=='careers' else n['project'] if key=='projects' else n['talk']
+ primary_href='#contact' if key=='contact' else 'contact.html'
+ subcta=l['view'] if home else n['go'] if sector else n['areas']
+ label='ALHANA TRADING' if home else {'construction':'CONSTRUCTION','catering':'FOOD CATERING','logistics':'SUPPLY & LOGISTICS','fleet':'VEHICLES & EQUIPMENT','hospitality':'HOSPITALITY & RETAIL'}.get(key,'')
+ art=ART.get(key)
+ stage=f'<div class="stage{" stage--construction" if sector else ""}"{" data-entrance" if home else ""} aria-hidden="true"><svg class="axis" viewBox="0 0 560 454" preserveAspectRatio="none"><path d="{art}" stroke="#3e7e8e" stroke-width="1.3" fill="none"/></svg><div class="slit"></div>{mark("symbol")}<div class="meta" lang="en" dir="ltr">ZNDCO / {escape(label)}</div></div>' if art else ''
+ email='mailto:info@zndco.com'
+ contacts=f'<div class="actions"><a class="button" href="{email}">{l["email"]}{ARROW}</a><a class="text-link" href="tel:+966534000400">{l["call"]}</a></div>'
+ channel_lines=f'<ul class="contact-details"><li><span>{n["mail"]}</span><a dir="ltr" href="{email}">info@zndco.com</a></li><li><span>{n["phone"]}</span><a dir="ltr" href="tel:+966534000400">+966 53 400 0400</a></li></ul>'
+ if key=='contact':
+  flow=f'<section class="mist" id="contact"><div class="wrap band"><h2>{l["outreach"]}</h2>{channel_lines}</div></section>'
+  actions=f'<a class="button" href="{email}">{l["email"]}{ARROW}</a><a class="text-link" href="tel:+966534000400">{l["call"]}</a>'
  else:
-  art='<path d="M0 414L440 0M116 454L560 16" stroke="#426979" fill="none"/><path d="M0 454L460 0" stroke="#437487" stroke-dasharray="4 9" fill="none"/>'
- crumb=f'<div class="wrap breadcrumb"><a href="index.html">{l["home"]}</a><span aria-hidden="true">/</span><span aria-current="page">{l["cShort"]}</span></div>' if is_construction else ''
- current=' aria-current="page"' if not is_construction else ''
- stageattr='' if is_construction else ' data-entrance'
- stagecls=' stage--construction' if is_construction else ''
- sectorurl='index.html#sectors' if is_construction else '#sectors'
+  flow=f'<section class="mist" id="contact"><div class="wrap band contact"><div><h2>{l["outreach"]}</h2><p>{l["question"] if key!="careers" else records["careers"]["intro"]}</p></div>{contacts}</div></section>'
+  actions=f'<a class="button" href="{primary_href}">{cta}{ARROW}</a><a class="text-link" href="#{scope}">{subcta}</a>'
+ footer=f'<a href="index.html">{escape(l["brand"])}</a><span>{n["status"]}</span>'
  return f'''<!doctype html>
 <html lang="{lang}" dir="{direction}">
 <head>
@@ -85,23 +134,23 @@ def render(lang,is_construction):
 <a class="skip" href="#main">{l['skip']}</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"{current}>{mark()}<span>{l['brand']}<small lang="en">{'ZNDCO' if rtl else 'ALHANA TRADING'}</small></span></a>
-<nav class="nav" aria-label="{l['nav']}"><a href="{sectorurl}">{l['sectors']}</a><a href="#contact">{l['contact']}</a><a class="lang" href="{other}" lang="{altlang}" hreflang="{altlang}">{l['other']}</a></nav></div></header>
+<nav class="nav" aria-label="{l['nav']}">{nav}</nav>
+<div class="nav-controls">{langlink}<details class="mobile-menu"><summary>{n['menu']}</summary><nav aria-label="{l['nav']}">{nav}</nav></details></div>
+</div></header>
 <main id="main" tabindex="-1">
-<div class="dark">{crumb}<section class="wrap hero{' sub-hero' if is_construction else ''}">
-<div><h1>{escape(h[0])}<br><span class="accent">{escape(h[1])}</span></h1><p>{escape(desc)}</p>
-<div class="actions"><a class="button" href="#contact">{l['talk']}{ARROW}</a><a class="text-link" href="#{'scope' if is_construction else 'sectors'}">{l['scope'] if is_construction else l['view']}</a></div></div>
-<div class="stage{stagecls}"{stageattr} aria-hidden="true"><svg class="axis" viewBox="0 0 560 454" preserveAspectRatio="none">{art}</svg><div class="slit"></div>{mark('symbol')}<div class="meta" lang="en" dir="ltr">ZNDCO / {'CONSTRUCTION' if is_construction else 'ALHANA TRADING'}</div></div>
+<div class="dark">{crumb}<section class="wrap hero{' sub-hero' if sector else ''}{'' if stage else ' editorial-hero'}">
+<div><h1>{headline}</h1><p>{escape(desc)}</p><div class="actions">{actions}</div></div>{stage}
 </section></div>
-<section class="wrap band" id="{'scope' if is_construction else 'sectors'}"><h2>{about}</h2><p class="section-intro">{l['cIntro'] if is_construction else l['intro']}</p><ul class="service-list">{''.join(rows)}</ul></section>
-<section class="mist" id="contact"><div class="wrap band contact"><div><h2>{l['outreach']}</h2><p>{l['question']}</p></div>
-<div class="actions"><a class="button" href="mailto:info@zndco.com">{l['email']}{ARROW}</a><a class="text-link" href="tel:+966534000400">{l['call']}</a></div></div></section>
+<section class="wrap band" id="{scope}"><h2>{record['section']}</h2><p class="section-intro">{record['intro']}</p><ul class="service-list">{row_html(record['rows'])}</ul></section>
+{flow}
 </main>
-<footer class="dark site-foot"><div class="wrap"><span>{escape(l['brand'])}</span><small>{l['preview']}</small></div></footer>
+<footer class="dark site-foot"><div class="wrap">{footer}</div></footer>
 </body></html>
 '''
 
 for lang in ('ar','en'):
  folder=ROOT if lang=='ar' else ROOT/'en'
  folder.mkdir(exist_ok=True)
- for name,sector in [('index.html',False),('construction.html',True)]:
-  (folder/name).write_text(render(lang,sector),encoding='utf-8')
+ records=get_records(lang)
+ for key in ORDER:
+  (folder/(key+'.html')).write_text(render(lang,key,records),encoding='utf-8')

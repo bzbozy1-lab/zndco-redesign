@@ -18,14 +18,17 @@ class Page(HTMLParser):
    if key in d: self.refs.append(d[key])
   if tag=='link' and d.get('rel')=='alternate': self.alt=d['href']
 
-urls=['index.html','construction.html','en/index.html','en/construction.html']
+names=('index','about','sectors','catering','construction','logistics','fleet','hospitality','projects','careers','contact')
+urls=[f'{prefix}{name}.html' for prefix in ('','en/') for name in names]
 pages={root/url:Page(root/url) for url in urls}
 for path,page in pages.items():
  assert page.h1==1
  assert (page.lang,page.dir)==(('en','ltr') if path.parent.name=='en' else ('ar','rtl'))
  assert {'main','contact'}<=page.ids
  assert (path.parent/page.alt).resolve() in pages
- assert (pages[(path.parent/page.alt).resolve()].alt is not None)
+ paired=(path.parent/page.alt).resolve()
+ assert (paired.parent/pages[paired].alt).resolve()==path
+ assert pages[paired].lang != page.lang
  for ref in page.refs:
   u=urlsplit(ref)
   if u.scheme in ('tel','mailto'): continue
@@ -33,4 +36,4 @@ for path,page in pages.items():
   target=(path.parent/u.path).resolve() if u.path else path
   assert root in target.parents and target.is_file(), (path,ref)
   if u.fragment: assert target in pages and u.fragment in pages[target].ids,(path,ref)
-print('Verified 4 pages, language/reading direction, paired route links, local assets and target anchors.')
+print(f'Verified {len(pages)} pages, language/reading direction, reciprocal links, local assets and target anchors.')

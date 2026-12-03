@@ -23,3 +23,21 @@
   window.addEventListener('pagehide', stop, {once:true});
   Promise.allSettled(tracks.map(track => track.finished)).then(() => media.removeEventListener('change', preference));
 })();
+
+(() => {
+  const menu = document.querySelector('.mobile-menu');
+  if (!menu) return;
+  const toggle = menu.querySelector('summary');
+  const desktop = matchMedia('(min-width: 761px)');
+  menu.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    toggle.focus();
+  });
+  menu.addEventListener('click', event => {
+    if (event.target.closest('a')) menu.open = false;
+  });
+  desktop.addEventListener('change', () => {
+    if (desktop.matches) menu.open = false;
+  });
+})();
