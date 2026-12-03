@@ -93,10 +93,10 @@ main>.dark a:focus-visible {outline-color:var(--hero-accent)}
 [data-theme=dark] .ct-copy .ct-button:hover {background:#bbefed}
 [data-theme=dark] .catering-page a:focus-visible {outline-color:var(--ct-accent)}
 
-/* Motion system: entry iris, page shutter, directional language handoff. */
+/* Approved brand entrance, unchanged. */
 .motion-screen {display:none}
 @media(prefers-reduced-motion:no-preference){
-  :is([data-motion-in],[data-motion-out]) .motion-screen{
+  [data-motion-in="entry"] .motion-screen{
     display:grid;position:fixed;inset:0;z-index:100;place-items:center;overflow:hidden;
     pointer-events:none;isolation:isolate;
     --motion-base:#0b1821;--motion-mid:#152f3d;--motion-bright:#57e4ee;
@@ -104,7 +104,7 @@ main>.dark a:focus-visible {outline-color:var(--hero-accent)}
   [data-theme=dark] .motion-screen{--motion-base:#0b1219;--motion-mid:#172a36}
   .motion-panel{position:absolute;display:block;inset:0;background:var(--motion-base);z-index:-1}
   .motion-panel--b{background:var(--motion-mid)}
-  .motion-brand,.motion-language{display:none}
+  .motion-brand{display:none}
   [data-motion-in="entry"] .motion-screen{
     animation:motion-clear-entry 1320ms step-end both
   }
@@ -125,57 +125,57 @@ main>.dark a:focus-visible {outline-color:var(--hero-accent)}
   .motion-mark .a{animation:motion-mark-a 650ms cubic-bezier(.18,.9,.24,1) both}
   .motion-mark .b{animation:motion-mark-b 690ms cubic-bezier(.18,.9,.24,1) both}
   .motion-brand b{animation:motion-word 570ms 135ms var(--ease-arrive) both}
-  [data-motion-out="page"] .motion-panel,
-  [data-motion-in="page"] .motion-panel{
-    inset:-1px;transform-origin:center;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)
-  }
-  [data-motion-out="page"] .motion-panel--a{
-    background:var(--motion-bright);animation:motion-page-cover 265ms cubic-bezier(.65,0,.25,1) both
-  }
-  [data-motion-out="page"] .motion-panel--b{
-    animation:motion-page-cover 262ms 22ms cubic-bezier(.65,0,.25,1) both
-  }
-  [data-motion-in="page"] .motion-screen{animation:motion-clear-page 500ms step-end both}
-  [data-motion-in="page"] .motion-panel--a{background:var(--motion-bright);animation:motion-page-uncover 475ms 20ms var(--ease-arrive) both}
-  [data-motion-in="page"] .motion-panel--b{animation:motion-page-uncover 460ms var(--ease-arrive) both}
-  :is([data-motion-in^="language-"],[data-motion-out^="language-"]) .motion-screen{
-    --shutter-side:100%;--shutter-opposite:-100%;
-  }
-  :is([data-motion-in="language-ar"],[data-motion-out="language-ar"]) .motion-screen{
-    --shutter-side:-100%;--shutter-opposite:100%;
-  }
-  :is([data-motion-in^="language-"],[data-motion-out^="language-"]) .motion-panel--a{bottom:calc(50% - 1px);border-block-end:1px solid var(--motion-bright)}
-  :is([data-motion-in^="language-"],[data-motion-out^="language-"]) .motion-panel--b{top:50%}
-  [data-motion-out^="language-"] .motion-panel--a{animation:motion-lang-cover-a 325ms cubic-bezier(.72,0,.18,1) both}
-  [data-motion-out^="language-"] .motion-panel--b{animation:motion-lang-cover-b 340ms cubic-bezier(.72,0,.18,1) both}
-  [data-motion-in^="language-"] .motion-screen{animation:motion-clear-language 620ms step-end both}
-  [data-motion-in^="language-"] .motion-panel--a{animation:motion-lang-open-a 610ms cubic-bezier(.6,0,.2,1) both}
-  [data-motion-in^="language-"] .motion-panel--b{animation:motion-lang-open-b 610ms cubic-bezier(.6,0,.2,1) both}
-  :is([data-motion-in^="language-"],[data-motion-out^="language-"]) .motion-language{
-    display:flex;align-items:center;gap:clamp(12px,4vw,36px);padding:12px 20px;
-    color:#a9c3ca;background:var(--motion-base);border:1px solid #48737f;
-    font:750 clamp(1rem,4vw,1.45rem)/1.5 system-ui,sans-serif
-  }
-  .motion-language i{display:block;width:clamp(19px,4vw,42px);height:1px;background:var(--motion-bright)}
-  [data-motion-in="language-ar"] .motion-ar,[data-motion-out="language-ar"] .motion-ar,
-  [data-motion-in="language-en"] .motion-en,[data-motion-out="language-en"] .motion-en{color:var(--motion-bright)}
-  [data-motion-out^="language-"] .motion-language{animation:motion-label-in 200ms 110ms ease both}
-  [data-motion-in^="language-"] .motion-language{animation:motion-label-out 345ms ease both}
 }
-@keyframes motion-clear-entry   {to{visibility:hidden}}
-@keyframes motion-clear-page    {to{visibility:hidden}}
-@keyframes motion-clear-language{to{visibility:hidden}}
+@keyframes motion-clear-entry {to{visibility:hidden}}
 @keyframes motion-entry-top    {0%,53%{transform:none}100%{transform:translateY(-102%)}}
 @keyframes motion-entry-bottom {0%,53%{transform:none}100%{transform:translateY(102%)}}
 @keyframes motion-brand-hold {0%,66%{opacity:1}100%{opacity:0;transform:scale(.94)}}
 @keyframes motion-mark-a{from{transform:translate(-28px,22px);opacity:0}to{transform:none;opacity:1}}
 @keyframes motion-mark-b{from{transform:translate(28px,-22px);opacity:0}to{transform:none;opacity:1}}
 @keyframes motion-word{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
-@keyframes motion-page-cover{from{clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%)}to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
-@keyframes motion-page-uncover{from{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}to{clip-path:polygon(0 0,100% 0,100% 0,0 0)}}
-@keyframes motion-lang-cover-a{from{transform:translateX(var(--shutter-side))}to{transform:none}}
-@keyframes motion-lang-cover-b{from{transform:translateX(var(--shutter-opposite))}to{transform:none}}
-@keyframes motion-lang-open-a{0%,28%{transform:none}100%{transform:translateX(var(--shutter-opposite))}}
-@keyframes motion-lang-open-b{0%,28%{transform:none}100%{transform:translateX(var(--shutter-side))}}
-@keyframes motion-label-in{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
-@keyframes motion-label-out{0%,32%{opacity:1}100%{opacity:0;transform:scale(1.05)}}
+
+/* No overlays for navigation. The layout and its real content do the moving. */
+@media(prefers-reduced-motion:no-preference){
+  [data-motion-out="page"] main {animation:content-out-page 145ms ease-in both}
+  [data-motion-in="page"] main {animation:content-in-page 450ms var(--ease-arrive) both}
+  [data-motion-in="page"] :is(.hero .actions,.sd-actions,.ct-actions) {
+    animation:page-action-in 410ms 45ms var(--ease-arrive) both
+  }
+  [data-motion-in="page"] :is(.stage,.sd-figure,.ct-photo) {
+    animation:page-art-in 450ms var(--ease-arrive) both
+  }
+  :is([data-motion-in="language-ar"],[data-motion-out="language-ar"]) {--bidi-step:20px;--bidi-from:-20px}
+  :is([data-motion-in="language-en"],[data-motion-out="language-en"]) {--bidi-step:-20px;--bidi-from:20px}
+  :is([data-motion-in^="language-"],[data-motion-out^="language-"]) body {overflow-x:clip}
+  [data-motion-out^="language-"] main {animation:content-out-language 165ms ease-in both}
+  [data-motion-in^="language-"] main {animation:content-in-language 480ms var(--ease-arrive) both}
+  [data-motion-in^="language-"] .nav-controls .lang {position:relative}
+  [data-motion-in^="language-"] .nav-controls .lang::after {
+    content:"";position:absolute;inset-inline:4px;inset-block-end:3px;height:2px;
+    background:var(--mast-accent);
+    animation:language-trace 480ms var(--ease-arrive) both;pointer-events:none
+  }
+  [dir=rtl][data-motion-in^="language-"] .nav-controls .lang::after {transform-origin:right}
+  [dir=ltr][data-motion-in^="language-"] .nav-controls .lang::after {transform-origin:left}
+
+  /* The old theme remains readable while the new theme expands from the button. */
+  :root[data-theme-motion="grain"]::view-transition {pointer-events:none}
+  :root[data-theme-motion="grain"]::view-transition-group(root) {animation-duration:700ms}
+  :root[data-theme-motion="grain"]::view-transition-image-pair(root) {isolation:isolate}
+  :root[data-theme-motion="grain"]::view-transition-old(root),
+  :root[data-theme-motion="grain"]::view-transition-new(root) {
+    animation:none;mix-blend-mode:normal
+  }
+  :root[data-theme-motion="grain"]::view-transition-new(root) {clip-path:var(--theme-mask-start)}
+  [data-theme-motion="soften"] :is(body,.top,main>.dark,.mist,.sector-card,.sector-card__art,
+    .sd-mast,.sd-item,.sd-contact,.catering-page,.ct-opening,.ct-request,.button,.theme-toggle) {
+    transition:background-color 360ms ease,border-color 360ms ease,color 290ms ease
+  }
+}
+@keyframes content-out-page {to{transform:translateY(-7px);opacity:.83}}
+@keyframes content-in-page {from{transform:translateY(15px);opacity:.68}to{transform:none;opacity:1}}
+@keyframes page-action-in {from{transform:translateY(8px);opacity:.68}to{transform:none;opacity:1}}
+@keyframes page-art-in {from{transform:translateY(9px);clip-path:inset(6% 0 0)}to{transform:none;clip-path:inset(0)}}
+@keyframes content-out-language {to{transform:translateX(var(--bidi-from));opacity:.82}}
+@keyframes content-in-language {from{transform:translateX(var(--bidi-step));opacity:.64}to{transform:none;opacity:1}}
+@keyframes language-trace {0%{transform:scaleX(.1);opacity:.45}67%{transform:scaleX(1);opacity:1}100%{opacity:0}}

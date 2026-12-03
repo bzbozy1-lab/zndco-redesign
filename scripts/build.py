@@ -159,16 +159,15 @@ def render(lang,key,records):
 <title>{escape(title)}</title>
 <link rel="icon" href="{asset}/mark.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="{altlang}" href="{other}">
-<script src="{asset}/appearance.js?v=shutters2"></script>
+<script src="{asset}/appearance.js?v=grain3"></script>
 <link rel="stylesheet" href="{asset}/site.css">{f'<link rel="stylesheet" href="{asset}/sector-details.css">' if sector else ""}{f'<link rel="stylesheet" href="{asset}/catering.css">' if key=="catering" else ""}
-<link rel="stylesheet" href="{asset}/experience.css?v=shutters2">
-<script src="{asset}/site.js?v=shutters2" defer></script>
+<link rel="stylesheet" href="{asset}/experience.css?v=grain3">
+<script src="{asset}/site.js?v=grain3" defer></script>
 </head>
 <body>
 <div class="motion-screen" aria-hidden="true">
  <i class="motion-panel motion-panel--a"></i><i class="motion-panel motion-panel--b"></i>
  <div class="motion-brand">{mark('motion-mark')}<b>{'زند الهنا للتجارة' if rtl else 'ZND ALHANA TRADING'}</b></div>
- <div class="motion-language" dir="ltr"><span lang="ar" class="motion-ar">العربية</span><i></i><span lang="en" class="motion-en">English</span></div>
 </div>
 <a class="skip" href="#main">{l['skip']}</a>
 <header class="top"><div class="wrap">
