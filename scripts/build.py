@@ -1,6 +1,7 @@
 from html import escape
 from pathlib import Path
 from pages import NAV, SECTORS, DATA
+from sector_details import sector_document
 import re
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -146,7 +147,7 @@ def render(lang,key,records):
  section_list=sector_cards(lang,record['rows']) if key in ('index','sectors') else '<ul class="service-list">'+row_html(record['rows'])+'</ul>'
  section_style=' sector-directory' if key in ('index','sectors') else ''
  footer=f'<a href="index.html">{escape(l["brand"])}</a><span>{n["status"]}</span>'
- return f'''<!doctype html>
+ rendered=f'''<!doctype html>
 <html lang="{lang}" dir="{direction}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -155,7 +156,7 @@ def render(lang,key,records):
 <title>{escape(title)}</title>
 <link rel="icon" href="{asset}/mark.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="{altlang}" href="{other}">
-<link rel="stylesheet" href="{asset}/site.css">
+<link rel="stylesheet" href="{asset}/site.css">{f'<link rel="stylesheet" href="{asset}/sector-details.css">' if sector else ""}
 <script src="{asset}/site.js" defer></script>
 </head>
 <body>
@@ -175,6 +176,12 @@ def render(lang,key,records):
 <footer class="dark site-foot"><div class="wrap">{footer}</div></footer>
 </body></html>
 '''
+
+ if sector:
+  main_start=rendered.index('<main id="main" tabindex="-1">')+len('<main id="main" tabindex="-1">')
+  main_end=rendered.index('</main>',main_start)
+  rendered=rendered[:main_start]+sector_document(key,lang,record,CARD_ART[key])+rendered[main_end:]
+ return rendered
 
 for lang in ('ar','en'):
  folder=ROOT if lang=='ar' else ROOT/'en'

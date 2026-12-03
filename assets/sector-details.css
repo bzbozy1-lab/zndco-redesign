@@ -1,0 +1,89 @@
+/* Sector detail pages only: shared type and brand, editorial layouts specific to each activity. */
+.sector-detail{--paper:#eef3f1;--ink:#112b32;--muted:#3d5659;--edge:#becfca;--sheet:#fff;--rail:#dbe9e5;--button:#143b44;--button-text:#fff;--panel:#14323d;--art-ink:#d4edf0;--art-accent:#79d6d8;--art-caption:#cfebec;--seal:#d9ebe7;--detail-ink:#10272c;--detail-copy:#3d5659;--detail-link:#145f62;--focus:#006674;color:var(--detail-ink)}
+.sd-catering{--paper:#f5eee4;--ink:#243433;--muted:#4b5753;--edge:#d9c8af;--sheet:#fbf8f3;--rail:#eadfcf;--button:#173e37;--panel:#e8d9be;--art-ink:#174942;--art-accent:#8b5a3b;--art-caption:#4c493e;--seal:#eee0cd;--detail-copy:#4e5652;--detail-link:#355744}
+.sd-logistics{--paper:#112d34;--ink:#f4fcfa;--muted:#c9e0df;--edge:#bcd0cb;--sheet:#f7fbf9;--rail:#dcece5;--button:#77dfd7;--button-text:#102c32;--panel:#14383f;--art-ink:#cbeced;--art-accent:#57d9d2;--art-caption:#c0e0df;--seal:#21454e;--detail-copy:#3b5652;--detail-link:#145b59}
+.sd-fleet{--paper:#eaf1f5;--ink:#112e3d;--muted:#375362;--edge:#bfd1d9;--sheet:#fff;--rail:#dce8ee;--button:#143d4c;--panel:#d6e5ec;--art-ink:#153f50;--art-accent:#0d7e80;--art-caption:#33515d;--seal:#d5e4ec;--detail-copy:#40545c;--detail-link:#205c70}
+.sd-hospitality{--paper:#312620;--ink:#fff8ee;--muted:#f2dbc8;--edge:#d5c5b6;--sheet:#faf5ef;--rail:#eee2d5;--button:#f2bd98;--button-text:#312620;--panel:#48342e;--art-ink:#e8d8bd;--art-accent:#f2b587;--art-caption:#f5e3d1;--seal:#513b32;--detail-copy:#534945;--detail-link:#754c32;--focus:#8a5137}
+.sd-mast{background:var(--paper);color:var(--ink)}
+.sector-detail a:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.sd-logistics .sd-mast a:focus-visible,.sd-hospitality .sd-mast a:focus-visible{outline-color:var(--art-accent)}
+.sd-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;padding-block:9px 1px;font-size:.79rem;color:var(--muted)}
+.sd-crumb a{display:inline-flex;min-height:44px;min-width:44px;align-items:center;text-decoration-thickness:1px}
+.sd-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:clamp(25px,6vw,80px);align-items:center;padding-block:clamp(23px,4vw,51px) clamp(34px,6vw,77px)}
+.sd-head{min-width:0}
+.sd-seal{width:57px;height:57px;display:grid;place-items:center;background:var(--seal);color:var(--ink);margin-bottom:12px}
+.sd-seal svg{width:34px;height:34px;fill:currentColor}.sd-seal-accent{fill:var(--art-accent)}
+.sd-head h1{font-weight:800;font-size:clamp(2.2rem,4.55vw,4.65rem);line-height:1.21;letter-spacing:-.022em;text-wrap:balance;overflow-wrap:anywhere;margin:0}
+[lang=en] .sd-head h1{line-height:1.05}
+.sd-head p{font-size:clamp(1rem,1.6vw,1.19rem);line-height:1.7;color:var(--muted);max-width:47ch;margin:16px 0 24px}
+.sd-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch}
+.sd-button,.sd-text-link{display:inline-flex;min-height:48px;min-width:44px;align-items:center;justify-content:center;padding:8px 14px;text-align:center;font-size:.88rem;font-weight:800;line-height:1.42;text-decoration:none}
+.sd-button{background:var(--button);color:var(--button-text)}
+.sd-button:hover{filter:brightness(1.08)}
+.sd-text-link{color:inherit;border:1px solid currentColor}
+.sd-text-link:hover{text-decoration:underline;text-decoration-thickness:1px}
+.sd-figure{position:relative;background:var(--panel);color:var(--art-caption);margin:0;min-width:0;overflow:hidden}
+.sd-figure svg{display:block;width:100%;height:auto;min-height:0}
+.sd-figure .guide{stroke:var(--art-ink);stroke-opacity:.28;fill:none;stroke-width:1}
+.sd-figure .plane{fill:var(--art-ink);opacity:.12}
+.sd-figure .solid{fill:var(--art-ink)}
+.sd-figure .accent{fill:var(--art-accent)}
+.sd-figure .line{stroke:var(--art-accent);fill:none;stroke-width:2;stroke-linejoin:round}
+.sd-figure figcaption{padding:8px 16px;text-align:start;font-size:.74rem;border-top:1px solid color-mix(in srgb,var(--art-caption),transparent 65%)}
+.sd-catering .sd-hero{grid-template-columns:minmax(0,1.19fr) minmax(0,.8fr)}
+.sd-catering .sd-head{grid-column:2;grid-row:1}
+.sd-catering .sd-figure{grid-column:1;grid-row:1}
+.sd-logistics .sd-hero{grid-template-columns:minmax(0,.86fr) minmax(0,1.25fr);gap:clamp(22px,4vw,55px)}
+.sd-logistics .sd-figure{border:1px solid #41666b}
+.sd-fleet .sd-hero{grid-template-columns:minmax(0,.73fr) minmax(0,1.35fr);gap:clamp(22px,4vw,58px)}
+.sd-fleet .sd-figure{border-block-end:3px solid #357481}
+.sd-hospitality .sd-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.sd-hospitality .sd-figure{border-start-start-radius:90px}
+.sd-scope{padding-block:clamp(35px,6.2vw,75px)}
+.sd-scope__intro h2,.sd-contact h2{font-size:clamp(1.55rem,3.15vw,2.6rem);line-height:1.38;margin:0}
+.sd-scope__intro p,.sd-contact p{color:var(--detail-copy);max-width:58ch;margin:10px 0 25px;font-size:.99rem;line-height:1.72}
+.sd-list{display:grid;list-style:none;margin:0;padding:0;gap:13px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sd-item{min-width:0;background:var(--sheet);border:1px solid var(--edge);padding:clamp(16px,2.8vw,29px);scroll-margin-block-start:16px}
+.sd-item h3{font-size:clamp(1.05rem,1.9vw,1.4rem);line-height:1.45;margin:0;overflow-wrap:anywhere}
+.sd-item p{font-size:.94rem;line-height:1.64;color:var(--detail-copy);max-width:59ch;margin:6px 0 0}
+.sd-item__tag{display:inline-block;color:var(--detail-link);border-bottom:1px solid var(--edge);font-size:.74rem;font-weight:800;padding:0 0 3px;margin-bottom:9px}
+.sd-detail-link,.sd-return a{display:inline-flex;min-height:44px;align-items:center;color:var(--detail-link);font-weight:800}
+.sd-catering .sd-list{grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--edge)}
+.sd-catering .sd-item{display:grid;grid-template-columns:minmax(115px,.33fr) minmax(0,1fr);gap:clamp(12px,3vw,39px);align-items:start;border:0;border-bottom:1px solid var(--edge)}
+.sd-catering .sd-item__tag{border:0;padding:0;margin:0}
+.sd-catering .sd-item:nth-child(even){background:transparent}
+.sd-logistics .sd-list{gap:0;grid-template-columns:minmax(0,1fr);padding-inline-start:19px;border-inline-start:1px solid #48807f}
+.sd-logistics .sd-item{position:relative;border:0;border-bottom:1px solid var(--edge);padding-block:15px;background:transparent}
+.sd-logistics .sd-item::before{content:"";position:absolute;inset-inline-start:-24px;inset-block-start:23px;width:9px;height:9px;background:#256a70;border:2px solid var(--white);outline:1px solid #48807f}
+.sd-logistics .sd-item__tag{margin-bottom:4px}
+.sd-fleet .sd-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sd-fleet .sd-item{border-block-start:3px solid #357481}
+.sd-fleet .sd-item__tag{border:0;padding:0;margin-bottom:9px}
+.sd-hospitality .sd-item:nth-child(-n+2){background:#f5e9db;padding-block:clamp(22px,4vw,50px)}
+.sd-hospitality .sd-item:nth-child(n+3){background:transparent}
+.sd-contact{background:var(--rail);border-block:1px solid var(--edge)}
+.sd-contact__box{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding-block:clamp(23px,4vw,46px)}
+.sd-contact p{margin:8px 0 0}
+.sd-contact .sd-text-link{color:var(--detail-link)}
+.sd-return{padding-block:10px 16px}
+@media(max-width:820px){
+ .sector-detail .sd-hero{grid-template-columns:1fr;gap:22px;padding-block:18px 28px}
+ .sd-catering .sd-head,.sd-catering .sd-figure{grid-column:auto;grid-row:auto}
+ .sd-head h1{font-size:clamp(2rem,7.15vw,3.6rem)}
+ .sd-seal{width:47px;height:47px;margin-bottom:9px}
+ .sd-seal svg{width:29px;height:29px}
+ .sd-head p{margin:12px 0 17px}
+ .sd-figure figcaption{padding:6px 12px}
+ .sd-fleet .sd-list{grid-template-columns:1fr;gap:9px}
+ .sd-contact__box{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ .sd-crumb{font-size:.7rem;gap:4px 6px;padding-top:2px}
+ .sd-crumb [aria-current]{overflow-wrap:anywhere}
+ .sd-actions{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:8px}
+ .sd-button,.sd-text-link{font-size:.76rem;padding-inline:6px}
+ .sd-list{grid-template-columns:1fr;gap:9px}
+ .sd-catering .sd-item{grid-template-columns:1fr;gap:8px}
+ .sd-hospitality .sd-figure{border-start-start-radius:48px}
+ .sd-contact h2,.sd-scope__intro h2{font-size:clamp(1.5rem,6.6vw,2rem)}
+}
