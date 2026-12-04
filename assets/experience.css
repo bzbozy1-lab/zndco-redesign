@@ -149,6 +149,58 @@ main>.dark a:focus-visible {outline-color:var(--hero-accent)}
     transition:background-color 360ms ease,border-color 360ms ease,color 290ms ease
   }
 }
+/* Page handoff only: keep the masthead and the page visible throughout. */
+.route-cue{
+  display:none;pointer-events:none;position:fixed;z-index:14;
+  inset-inline-end:max(16px,env(safe-area-inset-right));inset-block-end:max(16px,env(safe-area-inset-bottom));
+  grid-template-columns:2.15rem minmax(0,1fr);align-items:center;gap:10px;
+  inline-size:max-content;min-inline-size:10.5rem;max-inline-size:min(23rem,calc(100vw - 32px));
+  padding:9px 12px 12px;overflow:hidden;
+  background:var(--mast-bg);color:var(--mast-text);border:1px solid var(--mast-rule);
+  border-radius:7px;box-shadow:0 6px 24px #0b101732;
+  --cue-x:-10px;--cue-track:left
+}
+[dir=rtl] .route-cue{inset-inline-end:max(16px,env(safe-area-inset-left));--cue-x:10px;--cue-track:right}
+.route-cue::after{
+  content:"";position:absolute;inset-inline:0;inset-block-end:0;height:3px;
+  background:var(--mast-accent);transform-origin:var(--cue-track)
+}
+.route-cue__copy{min-width:0;display:grid;gap:1px;line-height:1.45}
+.route-cue__caption{font-size:.68rem;font-weight:750;color:var(--mast-copy)}
+.route-cue strong{font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.route-cue__flag{
+  display:grid;place-items:center;inline-size:2.15rem;block-size:2.15rem;
+  border-radius:4px;background:var(--mast-hover);color:var(--mast-accent)
+}
+.route-cue__flag::before{
+  content:"";width:.54rem;height:.54rem;border-block-start:2px solid;border-inline-end:2px solid;
+  transform:rotate(45deg);margin-inline-end:3px
+}
+[dir=rtl] .route-cue__flag::before{transform:rotate(-45deg)}
+@media(prefers-reduced-motion:no-preference){
+  .route-cue{display:grid}
+  .route-cue[data-phase=depart]{animation:route-cue-depart 180ms var(--ease-arrive) both}
+  .route-cue[data-phase=depart]::after{animation:route-cue-track-out 205ms var(--ease-arrive) both}
+  .route-cue[data-phase=arrive]{animation:route-cue-arrive 1120ms ease both}
+  .route-cue[data-phase=arrive]::after{animation:route-cue-track-in 670ms var(--ease-arrive) both}
+  [data-motion-in="page"]{--route-heading-crop:inset(-12% 17% -12% 0);--route-heading-x:-12px}
+  [dir=rtl][data-motion-in="page"]{--route-heading-crop:inset(-12% 0 -12% 17%);--route-heading-x:12px}
+  [data-motion-out="page"] [data-route-heading]:not(:focus-within){
+    animation:route-heading-depart 200ms ease-in both
+  }
+}
+@keyframes route-cue-depart{
+  from{opacity:0;transform:translate(var(--cue-x),6px)}to{opacity:1;transform:none}
+}
+@keyframes route-cue-arrive{
+  0%{opacity:.55;transform:translateY(4px)}
+  14%,74%{opacity:1;transform:none}
+  100%{opacity:0;transform:translateY(5px)}
+}
+@keyframes route-cue-track-out{from{transform:scaleX(.08)}to{transform:scaleX(.44)}}
+@keyframes route-cue-track-in{from{transform:scaleX(.44)}to{transform:scaleX(1)}}
+@keyframes route-heading-depart{to{transform:translateY(-7px);opacity:.64}}
+
 /* Navigation motif: a drafting line and the selected sector emblem. */
 .nav-controls .lang-switch {width:76px;min-width:0;padding:2px;line-height:1}
 .lang-switch__track {
@@ -225,9 +277,9 @@ html[lang=ar] .lang-switch__ar,html[lang=en] .lang-switch__en {color:var(--mast-
 @keyframes route-source-reveal{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes route-depart-v5{to{transform:scale(1.18)}}
 @keyframes route-title-v5{
-  0%{transform:translateY(27px);opacity:.08}
-  70%{transform:translateY(-2px);opacity:1}
-  100%{transform:none;opacity:1}
+  0%{clip-path:var(--route-heading-crop);transform:translate(var(--route-heading-x),31px);opacity:.08}
+  66%{clip-path:inset(-12% 0);transform:translateY(-2px);opacity:1}
+  100%{clip-path:inset(-12% 0);transform:none;opacity:1}
 }
 @keyframes route-signature-v5{
   0%{transform:scaleX(0);opacity:0}

@@ -125,7 +125,7 @@
   const pathLang = url => /\/en\/[^/]*$/.test(url.pathname) ? 'en' : 'ar';
   const current = new URL(location.href);
   const kinds = new Set(['page','language-ar','language-en']);
-  let ready = false, destination, timer, arrival, cleanupBridge, source;
+  let ready = false, destination, timer, arrival, cleanupBridge, source, departureCue, arrivalCue;
   try {
     const pending = JSON.parse(sessionStorage.getItem(key));
     sessionStorage.removeItem(key);
@@ -150,6 +150,8 @@
 
   const clearOut = () => {
     source?.removeAttribute('data-motion-source');
+    departureCue?.remove();
+    departureCue = undefined;
     delete root.dataset.motionOut;
     root.style.removeProperty('--nav-exit-x');
   };
@@ -238,10 +240,45 @@
     travel.finished.then(dispose,dispose);
   };
 
+  // A compact wayfinding marker spans the document handoff, not the viewport.
+  const cue = (label, phase) => {
+    const marker = document.createElement('div');
+    marker.className = 'route-cue';
+    marker.dataset.phase = phase;
+    marker.setAttribute('aria-hidden','true'); // The actual heading remains the accessible announcement.
+    const flag = document.createElement('span');
+    flag.className = 'route-cue__flag';
+    const copy = document.createElement('span');
+    copy.className = 'route-cue__copy';
+    const caption = document.createElement('span');
+    caption.className = 'route-cue__caption';
+    caption.textContent = root.lang === 'ar' ? 'الوجهة' : 'Destination';
+    const title = document.createElement('strong');
+    title.textContent = label;
+    copy.append(caption,title);
+    marker.append(flag,copy);
+    document.body.append(marker);
+    return marker;
+  };
+  const cleanLabel = value => String(value || '').replace(/\s+/g, ' ').trim();
+  const destinationLabel = link => {
+    const text = cleanLabel(link.querySelector('h2,h3,.sector-card__title')?.textContent ||
+      link.getAttribute('aria-label') || link.textContent);
+    if (text && Array.from(text).length <= 68) return text;
+    return '';
+  };
+
   const install = () => {
     const screen = document.querySelector('.motion-screen');
     if (!screen) return;
-    const clearIn = () => { delete root.dataset.motionIn; cleanupBridge?.(); };
+    let clearTimer;
+    const clearIn = () => {
+      clearTimeout(clearTimer);
+      delete root.dataset.motionIn;
+      cleanupBridge?.();
+      arrivalCue?.remove();
+      arrivalCue = undefined;
+    };
     screen.addEventListener('animationend', event => {
       if (event.target === screen && event.animationName.startsWith('motion-clear')) clearIn();
     });
@@ -270,14 +307,22 @@
     const heading=markTargets();
     addEventListener('hashchange',markTargets);
     if (arrival && heading) {
-      if(arrival.kind==='page') requestAnimationFrame(()=>{
-        if(root.dataset.motionIn==='page') bridge(arrival.origin,heading);
-      });
-      setTimeout(clearIn, 1040);
-    } else setTimeout(clearIn, 1550);
+      if(arrival.kind==='page') {
+        const label = cleanLabel(heading.textContent);
+        if (label) arrivalCue = cue(label,'arrive');
+        requestAnimationFrame(()=>{
+          if(root.dataset.motionIn==='page') bridge(arrival.origin,heading);
+        });
+        clearTimer = setTimeout(clearIn, 1180);
+      } else clearTimer = setTimeout(clearIn, 1040);
+    } else clearTimer = setTimeout(clearIn, 1550);
 
     document.addEventListener('click', event => {
-      if (event.target.closest?.('.theme-toggle')) { cleanupBridge?.(); return; }
+      if (event.target.closest?.('.theme-toggle')) {
+        if (root.dataset.motionIn === 'page') clearIn();
+        else cleanupBridge?.();
+        return;
+      }
       if (!ready || reduce.matches || event.defaultPrevented || event.button !== 0 ||
           event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = event.target.closest?.('a[href]');
@@ -304,14 +349,18 @@
         root.style.setProperty('--nav-exit-x',kind==='language-en'?'26px':'-26px');
       }
       source=kind==='page' ? link : null;
-      if(source) source.dataset.motionSource='';
-      timer=setTimeout(go,kind==='page' ? 155 : 225);
+      if(source) {
+        source.dataset.motionSource='';
+        const label = destinationLabel(source);
+        if (label) departureCue = cue(label,'depart');
+      }
+      timer=setTimeout(go,kind==='page' ? 210 : 225);
     }, {capture:true});
 
     reduce.addEventListener('change', event => {
       if(event.matches){ clearIn(); clearOut(); go(); }
     });
-    addEventListener('pagehide',()=>cleanupBridge?.());
+    addEventListener('pagehide',()=>{ clearIn(); clearOut(); });
     addEventListener('pageshow',event=>{
       if(event.persisted){ clearIn(); clearOut(); }
     });

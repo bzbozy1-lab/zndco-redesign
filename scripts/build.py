@@ -164,9 +164,9 @@ def render(lang,key,records):
 <title>{escape(title)}</title>
 <link rel="icon" href="{asset}/mark.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="{altlang}" href="{other}">
-<script src="{asset}/appearance.js?v=route5"></script>
+<script src="{asset}/appearance.js?v=route6"></script>
 <link rel="stylesheet" href="{asset}/site.css">{f'<link rel="stylesheet" href="{asset}/sector-details.css">' if sector else ""}{f'<link rel="stylesheet" href="{asset}/catering.css">' if key=="catering" else ""}
-<link rel="stylesheet" href="{asset}/experience.css?v=route5">
+<link rel="stylesheet" href="{asset}/experience.css?v=route6">
 <link rel="stylesheet" href="{asset}/visual-content.css?v=media2">
 <script src="{asset}/site.js?v=route4" defer></script>{f'<link rel="stylesheet" href="{asset}/about.css?v=story1"><script src="{asset}/about.js?v=story2" defer></script>' if key=='about' else ''}
 {f'<link rel="stylesheet" href="{asset}/requests.css?v=1"><script src="{asset}/requests.js?v=1" defer></script>' if key in ('contact','careers') else ''}
