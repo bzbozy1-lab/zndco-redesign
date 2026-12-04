@@ -9,14 +9,14 @@ WORDS={
  'types':('وجبات بحسب العدد','توريد دوري','ضيافة حسب المناسبة','مخبوزات وحلويات'),
  'prep':'جهّز تفاصيل طلبك','prepcopy':'أرسل لنا ما تعرفه من هذه التفاصيل حتى نناقش نطاق التوريد المناسب.',
  'needs':(('الكمية','عدد الوجبات التقديري'),('الجدول','المواعيد وعدد أيام التوريد'),('الموقع','المدينة ونقطة التسليم')),
- 'email':'راسلنا عن التموين','call':'اتصل بنا','back':'العودة إلى القطاعات','subject':'Catering%20enquiry'},
+ 'email':'جهّز طلب تموين','call':'اتصل بنا','back':'العودة إلى القطاعات','subject':'Catering%20enquiry'},
 'en':{
  'home':'Home','sectors':'Sectors','title':'Food catering & meal supply','desc':'Individual meals, recurring meal supply and hospitality for meetings and events. The service scope depends on quantities, timing and delivery location.','cta':'Discuss your catering needs','more':'Catering options','alt':'Individual meal trays divided into compartments',
  'heading':'Catering options by request type','use':'Find the service closest to your needs, then discuss the order details with us.',
  'types':('Individual portions','Recurring supply','Event hospitality','Bakery and desserts'),
  'prep':'What to include in your enquiry','prepcopy':'Share what you know about the following so we can discuss the appropriate service scope.',
  'needs':(('Quantity','Estimated meal count'),('Schedule','Service dates and number of days'),('Location','City and delivery point')),
- 'email':'Email us about catering','call':'Call us','back':'Back to all sectors','subject':'Catering%20enquiry'}
+ 'email':'Prepare a catering request','call':'Call us','back':'Back to all sectors','subject':'Catering%20enquiry'}
 }
 
 def catering_document(lang,record,pictogram):
@@ -37,7 +37,7 @@ def catering_document(lang,record,pictogram):
 <div class="wrap ct-service-area">
 <section id="scope" class="ct-service"><h2>{q['heading']}</h2><p>{q['use']}</p><ul class="ct-options">{rows}</ul></section>
 <aside id="contact" class="ct-request"><h2>{q['prep']}</h2><p>{q['prepcopy']}</p><dl>{needs}</dl>
-<div class="ct-actions"><a class="ct-button" href="mailto:info@zndco.com?subject={q['subject']}">{q['email']}</a><a class="ct-link" href="tel:+966534000400">{q['call']}</a></div></aside>
+<div class="ct-actions"><a class="ct-button" href="contact.html?service=catering#scope">{q['email']}</a><a class="ct-link" href="tel:+966534000400">{q['call']}</a></div></aside>
 </div>
 {editorial("catering",lang)}
 <div class="wrap ct-return"><a href="sectors.html">{q['back']}</a></div>

@@ -37,8 +37,8 @@ LANE={
  'hospitality':('Restaurant','Café','Retail','Catering'),
 }}
 META={
-'ar':dict(home='الرئيسية',sectors='القطاعات',explore='استكشف الخدمات',email='راسلنا بالبريد',call='اتصل بنا',back='جميع القطاعات',service='نطاق الخدمة'),
-'en':dict(home='Home',sectors='Sectors',explore='Explore the services',email='Email us',call='Call us',back='All sectors',service='Service scope'),
+'ar':dict(home='الرئيسية',sectors='القطاعات',explore='استكشف الخدمات',email='جهّز طلب مشروع',call='اتصل بنا',back='جميع القطاعات',service='نطاق الخدمة'),
+'en':dict(home='Home',sectors='Sectors',explore='Explore the services',email='Prepare a project request',call='Call us',back='All sectors',service='Service scope'),
 }
 
 def scope_rows(key,lang,rows):
@@ -77,6 +77,6 @@ def sector_document(key,lang,record,pictogram):
 </section>'''
  contact=f'''<section id="contact" class="sd-contact">
 <div class="wrap sd-contact__box"><div><h2>{escape(intent)}</h2><p>{escape(request)}</p></div>
-<div class="sd-actions"><a class="sd-button" href="mailto:info@zndco.com">{m['email']}</a><a class="sd-text-link" href="tel:+966534000400">{m['call']}</a></div></div></section>
+<div class="sd-actions"><a class="sd-button" href="contact.html?service={key}#scope">{m['email']}</a><a class="sd-text-link" href="tel:+966534000400">{m['call']}</a></div></div></section>
 <div class="wrap sd-return"><a href="sectors.html">{m['back']}</a></div>'''
  return '<div class="sector-detail sd-'+key+'" data-sector="'+key+'">'+hero+detail+editorial(key,lang)+contact+'</div>'

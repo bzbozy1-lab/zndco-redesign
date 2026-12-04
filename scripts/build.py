@@ -5,6 +5,7 @@ from sector_details import sector_document
 import re
 from visual_content import editorial
 from about_page import about_document
+from request_pages import request_document
 
 ROOT=Path(__file__).resolve().parents[1]
 MARK=re.search(r' d="([^"]+)"',(ROOT/'assets/mark.svg').read_text())[1]
@@ -168,6 +169,7 @@ def render(lang,key,records):
 <link rel="stylesheet" href="{asset}/experience.css?v=route5">
 <link rel="stylesheet" href="{asset}/visual-content.css?v=media2">
 <script src="{asset}/site.js?v=route4" defer></script>{f'<link rel="stylesheet" href="{asset}/about.css?v=story1"><script src="{asset}/about.js?v=story2" defer></script>' if key=='about' else ''}
+{f'<link rel="stylesheet" href="{asset}/requests.css?v=1"><script src="{asset}/requests.js?v=1" defer></script>' if key in ('contact','careers') else ''}
 </head>
 <body>
 <div class="motion-screen" aria-hidden="true">
@@ -192,10 +194,10 @@ def render(lang,key,records):
 </body></html>
 '''
 
- if sector or key=='about':
+ if sector or key in ('about','contact','careers'):
   main_start=rendered.index('<main id="main" tabindex="-1">')+len('<main id="main" tabindex="-1">')
   main_end=rendered.index('</main>',main_start)
-  rendered=rendered[:main_start]+(about_document(lang) if key=='about' else sector_document(key,lang,record,CARD_ART[key]))+rendered[main_end:]
+  rendered=rendered[:main_start]+(about_document(lang) if key=='about' else sector_document(key,lang,record,CARD_ART[key]) if sector else request_document(key,lang,record))+rendered[main_end:]
  return rendered
 
 for lang in ('ar','en'):
