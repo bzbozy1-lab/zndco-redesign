@@ -4,21 +4,21 @@ from profile_sections import HISTORY
 from visual_content import editorial, photo
 
 COPY={
-'ar':dict(home='الرئيسية',title='المشاريع والأعمال',label='أعمال زند الهنا',lead='ابدأ بمشروع من أعمالنا، أو تصفّح الخبرات بحسب نوع الخدمة لتجد ما يشبه احتياج جهتك.',featured='مشروع بارز',oasis='مجمّع الواحة التجاري',oasis_copy='مثال على تشغيل مرفق تجاري يجمع منافذ الأغذية والمشروبات والضيافة والبيع بالتجزئة.',oasis_cta='تعرّف على مجمّع الواحة',restaurant='عن مطعم الواحة',record='سجل الأعمال السابقة',sectors='مجالات التنفيذ',facilities='المرافق والتشغيل',request='هل تبحث عن خبرة لمشروع مشابه؟',request_copy='أرسل نطاق العمل والمدينة والموعد المتوقع لنناقش الخدمة المناسبة.',request_cta='جهّز طلب مشروع',filter='تصفية الأعمال حسب المجال',all='الكل',fleet='الأسطول والإمداد',hospitality='الضيافة والتجزئة',operations='المقاولات والتشغيل',audience='نوع الجهة',scope='نطاق العمل',service='عرض الخدمة ذات الصلة',count='عدد النماذج'),
-'en':dict(home='Home',title='Projects & experience',label='ZNDCO portfolio',lead='Start with a featured project, or browse past work by service area to find experience relevant to your organisation.',featured='Featured project',oasis='Oasis Plaza',oasis_copy='An example of operating a commercial property that brings food and beverage outlets, hospitality and retail together.',oasis_cta='Explore Oasis Plaza',restaurant='About Al Waha Restaurant',record='Past performance',sectors='Service areas',facilities='Facilities and operations',request='Looking for experience on a similar project?',request_copy='Share the scope, location and anticipated timing so we can discuss the right service.',request_cta='Prepare a project request',filter='Filter examples by service area',all='All examples',fleet='Fleet & logistics',hospitality='Hospitality & retail',operations='Construction & operations',audience='Organisation type',scope='Scope of work',service='View related service',count='Examples shown')
+'ar':dict(home='الرئيسية',title='المشاريع والأعمال',label='أعمال زند الهنا',lead='تعرّف على أعمالنا في مجمّع الواحة، أو تصفّح الأعمال السابقة حسب الخدمة التي تحتاجها.',featured='مشروع بارز',oasis='مجمّع الواحة التجاري',oasis_copy='ندير في مجمّع الواحة منافذ للطعام والمشروبات والضيافة والتجزئة.',oasis_cta='تعرّف على مجمّع الواحة',restaurant='عن مطعم الواحة',record='سجل الأعمال السابقة',sectors='مجالات التنفيذ',facilities='المرافق والتشغيل',request='هل لديك مشروع مشابه؟',request_copy='أخبرنا بالأعمال المطلوبة والمدينة والموعد المتوقع للبدء.',request_cta='جهّز طلب مشروع',filter='تصفية الأعمال حسب المجال',all='الكل',fleet='الأسطول والإمداد',hospitality='الضيافة والتجزئة',operations='المقاولات والتشغيل',audience='نوع الجهة',scope='نطاق العمل',service='عرض الخدمة ذات الصلة',count='عدد النماذج'),
+'en':dict(home='Home',title='Projects & experience',label='ZNDCO portfolio',lead='See our work at Oasis Plaza, or browse past work by the service you need.',featured='Featured project',oasis='Oasis Plaza',oasis_copy='We operate food, drink, hospitality and retail outlets at Oasis Plaza.',oasis_cta='Explore Oasis Plaza',restaurant='About Al Waha Restaurant',record='Past performance',sectors='Service areas',facilities='Facilities and operations',request='Planning a similar project?',request_copy='Tell us what work you need, where it will take place and when you plan to start.',request_cta='Prepare a project request',filter='Filter examples by service area',all='All examples',fleet='Fleet & logistics',hospitality='Hospitality & retail',operations='Construction & operations',audience='Organisation type',scope='Scope of work',service='View related service',count='Examples shown')
 }
 SERVICES={
 'ar':(
- ('construction','المقاولات والبنية التحتية','المباني والطرق وشبكات الخدمات.'),
- ('catering','التموين الغذائي والإعاشة','وجبات للجهات وعقود إعاشة وضيافة الفعاليات.'),
- ('logistics','الإمداد واللوجستيات','التوريد والتخزين والمناولة والنقل.'),
- ('fleet','المركبات والمعدات','التأجير وتجهيز الأسطول والصيانة.'),
+ ('construction','المقاولات والبنية التحتية','إنشاء المباني وتجديدها، وأعمال الطرق والشبكات.'),
+ ('catering','التموين الغذائي والإعاشة','وجبات للجهات، وتوريد دوري، وضيافة للفعاليات.'),
+ ('logistics','الإمداد واللوجستيات','ننسّق توريد المواد وتخزينها ونقلها.'),
+ ('fleet','المركبات والمعدات','نؤجّر المركبات والمعدات، ونجهّز الأسطول ونتولّى صيانته.'),
  ('hospitality','الضيافة والتجزئة','تشغيل المقاهي والمطاعم ومنافذ التجزئة.')),
 'en':(
- ('construction','Construction & infrastructure','Buildings, roads and utilities.'),
- ('catering','Catering & meal supply','Institutional meals, catering contracts and events.'),
- ('logistics','Supply & logistics','Procurement, warehousing, handling and transport.'),
- ('fleet','Vehicles & equipment','Rental, fleet staging and maintenance.'),
+ ('construction','Construction & infrastructure','Building and renovation work, roads and utilities.'),
+ ('catering','Catering & meal supply','Meals for organisations, regular deliveries and event catering.'),
+ ('logistics','Supply & logistics','We arrange sourcing, storage, handling and transport.'),
+ ('fleet','Vehicles & equipment','We rent out vehicles and equipment and help prepare and maintain fleets.'),
  ('hospitality','Hospitality & retail','Operation of cafés, restaurants and retail outlets.'))
 }
 TAGS=('fleet','fleet operations','hospitality','operations fleet','operations fleet')

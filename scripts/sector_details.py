@@ -8,18 +8,18 @@ ART=loads("{\"construction\":{\"ar\":\"المقاولات والبنية الت�
 # Copy for enquiry context, not promises or invented case studies.
 DETAILS={
 'ar':{
- 'construction':('نطاق المقاولات','مشروعك يبدأ بنطاق واضح.','حدد نوع العمل، موقع المشروع، والموعد المتوقع.','ناقش مشروع مقاولات','رسم توضيحي لهيكل إنشائي'),
+ 'construction':('نطاق المقاولات','ما الأعمال التي تريد تنفيذها؟','اذكر نوع العمل وموقع المشروع والموعد الذي ترغب في البدء فيه.','ناقش مشروع مقاولات','رسم توضيحي لهيكل إنشائي'),
  'catering':('خيارات التموين','ما احتياج جهتك من الوجبات؟','اذكر عدد الوجبات، مدة التوريد، ومكان التسليم.','استفسار تموين وإعاشة','رسم توضيحي لتجهيز الوجبات'),
- 'logistics':('خدمات سلسلة الإمداد','ما نطاق الشحنة؟','اذكر نوع المواد والكميات ونقاط الاستلام والتسليم.','استفسار توريد أو شحن','مخطط توضيحي لمسارات الإمداد'),
- 'fleet':('فئات الخدمة','صف المركبة أو المعدة المطلوبة.','اذكر النوع والعدد ومدة التأجير والمدينة.','استفسار مركبات ومعدات','رسم توضيحي لمركبة أسطول'),
- 'hospitality':('أنشطة وعلامات الضيافة','ناقش احتياجك في الضيافة.','اذكر النشاط المطلوب، المدينة، وطبيعة المناسبة إن وجدت.','استفسار ضيافة وتجزئة','رسم توضيحي لواجهة ضيافة'),
+ 'logistics':('خدمات سلسلة الإمداد','ما الذي تحتاج إلى توريده أو نقله؟','أخبرنا بنوع المواد وكميتها ومكان الاستلام ووجهة التسليم.','استفسار توريد أو شحن','مخطط توضيحي لمسارات الإمداد'),
+ 'fleet':('فئات الخدمة','ما المركبة أو المعدة التي تحتاجها؟','حدّد الفئة والعدد والمدينة ومدة التأجير.','استفسار مركبات ومعدات','رسم توضيحي لمركبة أسطول'),
+ 'hospitality':('أنشطة وعلامات الضيافة','كيف نساعدك في الضيافة؟','اذكر الخدمة والمدينة، ونوع المناسبة إن كان الطلب لفعالية.','استفسار ضيافة وتجزئة','رسم توضيحي لواجهة ضيافة'),
 },
 'en':{
- 'construction':('Construction scope','Start with the scope of work.','Share the type of work, project location and expected timeline.','Construction enquiry','Illustration of a structural frame'),
+ 'construction':('Construction scope','What work do you need done?','Tell us what work you need, where it will take place and when you’d like to start.','Construction enquiry','Illustration of a structural frame'),
  'catering':('Catering options','What meals does your organisation need?','Share the meal count, service period and delivery location.','Food and catering enquiry','Illustration of prepared meal trays'),
- 'logistics':('Supply chain services','What does your shipment involve?','Share the materials, quantities, and collection and delivery points.','Supply or shipping enquiry','Illustrative supply route diagram'),
- 'fleet':('Service categories','Describe the vehicle or equipment you need.','Share the type, quantity, rental period and city.','Vehicles and equipment enquiry','Illustration of a fleet vehicle'),
- 'hospitality':('Hospitality brands and activities','Tell us about your hospitality needs.','Share the activity, city and event type, if applicable.','Hospitality and retail enquiry','Illustration of a hospitality frontage'),
+ 'logistics':('Supply chain services','What do you need to source or move?','Tell us what the materials are, how much there is, and where to pick them up and deliver them.','Supply or shipping enquiry','Illustrative supply route diagram'),
+ 'fleet':('Service categories','Which vehicle or equipment do you need?','Include the type, how many you need, the city and the rental period.','Vehicles and equipment enquiry','Illustration of a fleet vehicle'),
+ 'hospitality':('Hospitality brands and activities','How can we help with hospitality?','Tell us the service and city. If it’s for an event, tell us what kind.','Hospitality and retail enquiry','Illustration of a hospitality frontage'),
 }}
 LANE={
 'ar':{

@@ -14,37 +14,37 @@ ARROW='<svg class="glyph direction" aria-hidden="true" viewBox="0 0 20 20"><path
 AR={
  'brand':'زند الهنا','skip':'تجاوز إلى المحتوى','home':'الرئيسية','sectors':'القطاعات','contact':'التواصل','other':'English',
  'heading':('زند الهنا','للتجارة'),'desc':'المقاولات والبنية التحتية، الإمداد والخدمات اللوجستية، والضيافة والتجزئة.',
- 'view':'استكشف القطاعات','talk':'ناقش مشروعك','about':'قطاعاتنا','intro':'تعرّف على القطاعات واختر الخدمة الأقرب إلى احتياجك.',
+ 'view':'استكشف القطاعات','talk':'تحدّث معنا عن مشروعك','about':'قطاعاتنا','intro':'اختر القطاع للاطّلاع على الخدمات وطرق طلبها.',
  'rows':[
  ('المقاولات والبنية التحتية','أعمال المقاولات العامة والمرافق والبنية التحتية.','construction.html','تفاصيل القطاع'),
  ('الإمداد واللوجستيات','التوريد والنقل والشحن وإدارة سلسلة الإمداد.','#contact','استفسر عن الإمداد'),
  ('الضيافة والتجزئة','المطاعم والمقاهي والبازارات، ومنها الواحة وهنا كافيه.','#contact','استفسر عن الضيافة')],
  'cTitle':('المقاولات','والبنية التحتية'),'cShort':'المقاولات والبنية التحتية',
- 'cDesc':'أعمال المباني والمرافق والبنية التحتية، من المقاولات العامة إلى شبكات الخدمات.',
- 'cAbout':'مجالات العمل','cIntro':'نظرة عامة على مجالات المقاولات والبنية التحتية التي تعرضها زند الهنا.',
+ 'cDesc':'نبني ونجدد المباني والمرافق، وننفّذ أعمال الطرق وشبكات المياه والصرف والتمديدات الكهربائية.',
+ 'cAbout':'مجالات العمل','cIntro':'تشمل أعمالنا المباني الجديدة والقائمة، إلى جانب تطوير المواقع والمرافق.',
  'cRows':[
- ('المقاولات العامة','أعمال إنشاء المباني والمرافق.',None,None),
- ('الطرق وشبكات الخدمات','أعمال الطرق وشبكات المياه والصرف الصحي والتمديدات الكهربائية.',None,None),
- ('توفير المعدات','معدات ثقيلة لأعمال البنية التحتية والإنشاءات.',None,None)],
- 'scope':'استعرض مجالات العمل','outreach':'تواصل مع زند الهنا','question':'عرّفنا بنوع المشروع وموقعه ونطاق العمل حتى نوجّه استفسارك.',
+ ('المقاولات العامة','ننفّذ أعمال إنشاء المباني والمرافق.',None,None),
+ ('الطرق وشبكات الخدمات','ننفّذ الطرق وشبكات المياه والصرف الصحي والتمديدات الكهربائية.',None,None),
+ ('توفير المعدات','نوفر معدات ثقيلة للمواقع الإنشائية وأعمال البنية التحتية.',None,None)],
+ 'scope':'استعرض مجالات العمل','outreach':'تواصل مع زند الهنا','question':'أخبرنا بما تحتاجه وأين سيُنفّذ المشروع، لنوجّه طلبك إلى الفريق المعني.',
  'email':'راسلنا بالبريد','call':'اتصل بنا','preview':'نسخة تطويرية • الرئيسية والمقاولات','nav':'التنقل الرئيسي'
 }
 EN={
  'brand':'ZNDCO','skip':'Skip to content','home':'Home','sectors':'Sectors','contact':'Contact','other':'العربية',
  'heading':('ZND Alhana','Trading Company'),'desc':'Construction and infrastructure, supply and logistics, and hospitality and retail.',
- 'view':'Explore our sectors','talk':'Discuss your project','about':'Our sectors','intro':'Explore our sectors and find the service that fits your needs.',
+ 'view':'Explore our sectors','talk':'Tell us about your project','about':'Our sectors','intro':'Choose a sector to see what we do and how to get in touch.',
  'rows':[
  ('Construction & infrastructure','General contracting, facilities and infrastructure works.','construction.html','Sector details'),
  ('Supply & logistics','Supply, transportation, shipping and supply chain management.','#contact','Ask about logistics'),
  ('Hospitality & retail','Restaurants, cafés and bazaars, including Al Waha and Hana Café.','#contact','Ask about hospitality')],
  'cTitle':('Construction','& infrastructure'),'cShort':'Construction & infrastructure',
- 'cDesc':'Building and facilities work, from general contracting to roads and utility networks.',
- 'cAbout':'Scope of work','cIntro':'An overview of the construction and infrastructure services described by ZNDCO.',
+ 'cDesc':'We build and renovate buildings and facilities, and carry out road, water, sewer and electrical works.',
+ 'cAbout':'Scope of work','cIntro':'We work on new and existing buildings and help prepare sites and facilities for use.',
  'cRows':[
- ('General contracting','Construction work for buildings and facilities.',None,None),
- ('Roads & utility networks','Roads, water and sewage networks, and electrical installations.',None,None),
- ('Heavy equipment','Equipment for construction and infrastructure works.',None,None)],
- 'scope':'Explore the scope','outreach':'Contact ZNDCO','question':'Tell us the type, location and scope of your project so we can direct your enquiry.',
+ ('General contracting','We carry out construction work on buildings and facilities.',None,None),
+ ('Roads & utility networks','We carry out road, water, sewer and electrical works.',None,None),
+ ('Heavy equipment','We supply heavy equipment for building and infrastructure work.',None,None)],
+ 'scope':'Explore the scope','outreach':'Contact ZNDCO','question':'Tell us what you need and where the work will take place. We’ll put you in touch with the right team.',
  'email':'Email us','call':'Call us','preview':'Development preview • Home and Construction','nav':'Main navigation'
 }
 
@@ -68,12 +68,12 @@ def get_records(lang):
  l=AR if lang=='ar' else EN
  n=NAV[lang]
  records=dict(DATA[lang])
- facilities={'ar':('دعم المرافق','خدمات دعم المرافق والأعمال التشغيلية المرتبطة بها، بحسب نطاق العمل.',None,None),'en':('Facility support','Support services for facilities and associated operations within the agreed scope.',None,None)}
- siteworks={'ar':('الأعمال المدنية وتطوير المواقع','تشمل تطوير المواقع، وأعمال التجديد، وتجهيز المرافق وفق نطاق المشروع.',None,None),'en':('Civil works and site development','Includes site development, renovation and facility works to the project scope.',None,None)}
+ facilities={'ar':('دعم المرافق','نساعد في تشغيل المرافق بحسب الأعمال المطلوبة في الموقع.',None,None),'en':('Facility support','We help operate facilities according to what the site needs.',None,None)}
+ siteworks={'ar':('الأعمال المدنية وتطوير المواقع','نطوّر المواقع ونجدد المباني ونجهّز المرافق بحسب متطلبات المشروع.',None,None),'en':('Civil works and site development','We develop sites, renovate buildings and prepare facilities for use.',None,None)}
  records['construction']=dict(title=l['cTitle'],desc=l['cDesc'],section=l['cAbout'],intro=l['cIntro'],rows=(*l['cRows'],facilities[lang],siteworks[lang]))
  sectorrows=tuple((sectitle(records[s]),records[s]['desc'],s+'.html',n['more']) for s in SECTORS)
- about_intro=('تعرّف على خدمات زند الهنا في التموين الغذائي والمقاولات والإمداد وتأجير المركبات والمعدات والضيافة.' if lang=='ar' else 'Explore ZNDCO’s work in catering, construction, logistics, vehicle and equipment leasing, and hospitality.')
- records['sectors']=dict(title=(n['sectors'],),desc=about_intro,section=n['all'],intro=l['intro'],rows=sectorrows)
+ about_intro=('نُجهّز وجبات للجهات، وننفّذ أعمال المقاولات، ونتولى خدمات الإمداد وتأجير المركبات والمعدات وتشغيل منافذ الضيافة والتجزئة.' if lang=='ar' else 'We prepare meals for organisations, carry out construction work, handle logistics, rent out vehicles and equipment, and operate hospitality and retail outlets.')
+ records['sectors']=dict(title=(n['sectors'],),desc=('اطّلع على خدمات كل قطاع، من عقود الإعاشة إلى تأجير معدات المشاريع.' if lang=='ar' else 'Browse each service area, from catering contracts to equipment hire.'),section=n['all'],intro=l['intro'],rows=sectorrows)
  records['index']=dict(title=l['heading'],desc=about_intro,section=l['about'],intro=l['intro'],rows=sectorrows)
  return records
 
@@ -89,17 +89,17 @@ def row_html(rows):
 CARD_ART={'catering': ('M7 40H10C11 27 20 18 32 18C44 18 53 27 54 40H57C58.7 40 60 41.3 60 43S58.7 46 57 46H7C5.3 46 4 44.7 4 43S5.3 40 7 40ZM16 40H33L43 30C44.4 28.6 44.4 26.4 43 25L41 23C40.2 26 38.8 28.2 36.5 30.5L27 40H23L28 35L26 33Z', 'M29 13C29 11.3 30.3 10 32 10S35 11.3 35 13V15H29ZM10 50H54L48 56H17C14.8 56 13.1 55.1 11.7 53.6L9 50.9Z'), 'construction': ('M5 14H55L59 18V24H5ZM9 28H19V51H25V55H5V51H9ZM45 28H55V51H59V55H39V51H45Z', 'M23 29H41V34H25ZM24 49L40 33V40L30 50ZM33 49H40V54H28Z'), 'logistics': ('M7 24L31 35V57L7 46ZM33 35L57 24V46L33 57ZM9 20L33 8L55 19L31 31Z', 'M21 14L25 12L47 23L43 25ZM41 42L52 37V42L41 47Z'), 'fleet': ('M6 23H32L39 27H46L56 37H59V49H51C50 45 47 42 42 42S34 45 33 49H25C24 45 21 42 16 42S8 45 7 49H5V26ZM11 49A5 5 0 1 1 21 49A5 5 0 0 1 11 49ZM37 49A5 5 0 1 1 47 49A5 5 0 0 1 37 49Z', 'M36 31H45L51 37H36ZM10 28H29V32H10Z'), 'hospitality': ('M11 12H53L59 24V30H5V24ZM10 34H54V54H37V42H28V54H10ZM16 39V46H24V39ZM41 39V46H48V39Z', 'M16 16H22L19 26H13ZM29 16H35V26H29ZM42 16H48L51 26H45Z')}
 CARD_COPY={
 'ar':{
- 'catering':('وجبات فردية، وعقود إعاشة، وضيافة للجهات والفعاليات.','استكشف التموين'),
- 'construction':('أعمال المباني والمرافق والطرق وشبكات الخدمات.','استكشف المقاولات'),
- 'logistics':('التوريد والنقل والشحن وتنسيق سلسلة الإمداد.','استكشف اللوجستيات'),
- 'fleet':('تأجير المركبات والمعدات وإدارة الأسطول.','استكشف المركبات'),
- 'hospitality':('المطاعم والمقاهي والبازارات والأنشطة التجارية.','استكشف الضيافة')},
+ 'catering':('وجبات فردية وتوريد دوري، مع خيارات لضيافة الفعاليات.','استكشف التموين'),
+ 'construction':('إنشاء وتجديد المباني، وأعمال الطرق وشبكات الخدمات.','استكشف المقاولات'),
+ 'logistics':('توريد المواد وتخزينها ونقلها إلى وجهتها.','استكشف اللوجستيات'),
+ 'fleet':('تأجير المركبات والمعدات، مع خدمات إدارة الأسطول.','استكشف المركبات'),
+ 'hospitality':('تشغيل المطاعم والمقاهي ومنافذ التجزئة.','استكشف الضيافة')},
 'en':{
- 'catering':('Individual meals, recurring meal supply and event catering.','Explore catering'),
- 'construction':('Buildings, facilities, roads and utility networks.','Explore construction'),
- 'logistics':('Supply, transport, shipping and supply chain coordination.','Explore logistics'),
- 'fleet':('Vehicle and equipment rental, and fleet management.','Explore fleet services'),
- 'hospitality':('Restaurants, cafés, bazaars and retail activities.','Explore hospitality')}
+ 'catering':('Individually packed meals, regular deliveries and catering for events.','Explore catering'),
+ 'construction':('Building and renovation work, roads and utility networks.','Explore construction'),
+ 'logistics':('We source, store and move goods.','Explore logistics'),
+ 'fleet':('Hire vehicles or equipment, with fleet management support.','Explore fleet services'),
+ 'hospitality':('We operate restaurants, cafés, bazaars and retail outlets.','Explore hospitality')}
 }
 
 def sector_cards(lang,rows):

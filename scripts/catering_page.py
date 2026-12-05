@@ -4,19 +4,19 @@ from visual_content import editorial
 
 WORDS={
 'ar':{
- 'home':'الرئيسية','sectors':'القطاعات','title':'التموين الغذائي والإعاشة','desc':'وجبات فردية وعقود إعاشة دورية، وضيافة للاجتماعات والفعاليات. نحدد نطاق الخدمة معكم حسب الكمية وموعد ومكان التسليم.','cta':'ناقش طلب التموين','more':'خيارات التموين','alt':'صواني وجبات فردية مقسّمة إلى خانات',
- 'heading':'خيارات تناسب طبيعة طلبك','use':'اختر الخدمة الأقرب إلى احتياجك، ثم ناقش معنا تفاصيل الطلب.',
+ 'home':'الرئيسية','sectors':'القطاعات','title':'التموين الغذائي والإعاشة','desc':'نجهّز وجبات فردية، ونورّد الوجبات بعقود إعاشة، ونقدّم الضيافة للاجتماعات والفعاليات. نتفق معكم على العدد ومكان التسليم وموعده.','cta':'استفسر عن التموين','more':'خيارات التموين','alt':'صواني وجبات فردية مقسّمة إلى خانات',
+ 'heading':'خدمات التموين والإعاشة','use':'اطّلع على خيارات الوجبات والتوريد والضيافة قبل إعداد طلبك.',
  'types':('وجبات بحسب العدد','توريد دوري','ضيافة حسب المناسبة','مخبوزات وحلويات'),
- 'prep':'جهّز تفاصيل طلبك','prepcopy':'أرسل لنا ما تعرفه من هذه التفاصيل حتى نناقش نطاق التوريد المناسب.',
+ 'prep':'ما الذي نحتاجه لتجهيز الطلب؟','prepcopy':'اذكر التفاصيل المتوفرة لديك لنناقش معك ترتيبات التوريد.',
  'needs':(('الكمية','عدد الوجبات التقديري'),('الجدول','المواعيد وعدد أيام التوريد'),('الموقع','المدينة ونقطة التسليم')),
- 'email':'جهّز طلب تموين','call':'اتصل بنا','back':'العودة إلى القطاعات','subject':'Catering%20enquiry'},
+ 'email':'جهّز طلب تموين','call':'اتصل بنا','back':'عرض جميع القطاعات','subject':'Catering%20enquiry'},
 'en':{
- 'home':'Home','sectors':'Sectors','title':'Food catering & meal supply','desc':'Individual meals, recurring meal supply and hospitality for meetings and events. The service scope depends on quantities, timing and delivery location.','cta':'Discuss your catering needs','more':'Catering options','alt':'Individual meal trays divided into compartments',
- 'heading':'Catering options by request type','use':'Find the service closest to your needs, then discuss the order details with us.',
+ 'home':'Home','sectors':'Sectors','title':'Food catering & meal supply','desc':'We prepare individual meals, supply meals on a regular basis and cater for meetings and events. We’ll agree the quantities, delivery point and timing with you.','cta':'Ask about catering','more':'Catering options','alt':'Individual meal trays divided into compartments',
+ 'heading':'Catering and meal supply services','use':'See the meal, delivery and event options before preparing your enquiry.',
  'types':('Individual portions','Recurring supply','Event hospitality','Bakery and desserts'),
- 'prep':'What to include in your enquiry','prepcopy':'Share what you know about the following so we can discuss the appropriate service scope.',
+ 'prep':'What to include in your enquiry','prepcopy':'Share the details you have so we can discuss delivery.',
  'needs':(('Quantity','Estimated meal count'),('Schedule','Service dates and number of days'),('Location','City and delivery point')),
- 'email':'Prepare a catering request','call':'Call us','back':'Back to all sectors','subject':'Catering%20enquiry'}
+ 'email':'Prepare a catering request','call':'Call us','back':'View all sectors','subject':'Catering%20enquiry'}
 }
 
 def catering_document(lang,record,pictogram):
