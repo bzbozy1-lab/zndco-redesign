@@ -31,3 +31,17 @@ registration documents, restricted-site references and client logos are excluded
 Visible photo credit bars were removed. All meaningful images retain descriptive
 alternative text in Arabic and English. Images are optimised as WebP. Large
 images use responsive variants, and lower images load on demand.
+
+## Photo clarity refresh
+
+The two workshop photos that previously shared one strip are two independent
+images. The main frame is used on the home page; the second frame is used in
+Fleet > Workshop and fleet readiness. The workshop photos use their original
+framing, without cutting off the edges in cards. The unused third photograph
+from the source strip is not published.
+
+The other photographs were checked against their saved sources. Profile crops
+and generated editorial illustrations were re-exported from the best available
+sources, with light sharpening and WebP compression. Responsive variants are
+selected by viewport size; off-screen images continue to load lazily. Limited
+detail in source profile photographs is not replaced with synthetic details.

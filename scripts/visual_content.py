@@ -7,7 +7,8 @@ MEDIA={
  'warehouse-handling':(1200,800,True,'رافعة شوكية تنقل حمولة بين رفوف المستودع','Forklift handling a pallet in a warehouse aisle'),
  'cafe-interior':(1200,800,True,'مقهى بتشطيبات داخلية دافئة','Café interior with warm finishes'),
  'equipment-lineup':(900,390,False,'رافعات ومعدات ثقيلة مصطفّة في ساحة','Cranes and heavy machinery lined up in a yard'),
- 'workshop-bays':(900,310,False,'مقصورات ورشة صيانة ورافعات للمركبات','Maintenance bays with vehicle lifts'),
+ 'workshop-bays':(620,502,False,'رافعات المركبات وأرضية العمل داخل ورشة الصيانة','Vehicle lifts and work floor inside the maintenance workshop'),
+ 'workshop-equipment':(620,502,False,'معدات الصيانة والمركبات داخل الجهة الأخرى من الورشة','Service equipment and vehicles in another area of the workshop'),
  'operations-yard':(960,390,False,'معدات وشاحنات في ساحة عمليات','Equipment and trucks in an operations yard'),
  'fleet-panorama':(960,455,False,'صفوف من المركبات في ساحة الأسطول','Rows of vehicles in a fleet yard'),
  'oasis-frontage':(900,225,False,'واجهة مجمّع الواحة التجاري','Frontage of Oasis Plaza'),
@@ -22,14 +23,16 @@ MEDIA={
  'facility-team':(740,490,True,'فريق تشغيل يتفقد مرفقًا خدميًا','Facilities team inspecting a service corridor'),
  'site-renovation':(740,490,True,'تجهيز موقع إنشائي للأعمال المدنية','Site preparation for civil works'),
 }
-SMALL={'building-site','warehouse-handling','cafe-interior','brochure-kitchen','fleet-panorama','operations-yard'}
+from photo_sizes import PHOTO_SIZES, SMALL_WIDTHS
+
 LEAD={'construction':'building-site','logistics':'warehouse-handling','fleet':'fleet-panorama','hospitality':'cafe-interior'}
 
 def photo(name,lang,*,priority=False):
- width,height,_,ar,en=MEDIA[name]
+ _,_,_,ar,en=MEDIA[name]
+ width,height=PHOTO_SIZES[name]
  folder='assets/media' if lang=='ar' else '../assets/media'
- src=f'{folder}/{name}.webp'
- density=f' srcset="{folder}/{name}-640.webp 640w, {src} {width}w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 53vw, 46vw"' if name in SMALL else ''
+ src=f'{folder}/{name}.webp?v=3'
+ density=f' srcset="{folder}/{name}-640.webp?v=3 {SMALL_WIDTHS[name]}w, {src} {width}w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, 46vw"' if name in SMALL_WIDTHS else ''
  loading='fetchpriority="high"' if priority else 'loading="lazy" decoding="async"'
  return f'<img src="{src}"{density} width="{width}" height="{height}" {loading} alt="{escape(ar if lang=="ar" else en)}">'
 

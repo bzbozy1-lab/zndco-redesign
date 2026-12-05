@@ -33,7 +33,7 @@ GROUPS={
  ('equipment-lineup','الرفع والمناولة','رافعات ومعدات مناولة، بما فيها الرافعات الشوكية لتحريك المواد.',None,None),
  ('earthmoving','الحفر والتحميل والتسوية','حفارات ولوادر بعجلات ولوادر انزلاقية ومعدات تسوية للأعمال الأرضية.',None,None))),
  ('workshop','الورش وجاهزية الأسطول','ورشة مجهّزة وفنيون مختصون لدعم خدمات الصيانة والإصلاح.',(
- ('workshop-bays','الصيانة الوقائية والإصلاح','تشمل خدمات الورشة الفحص والصيانة الوقائية ومعالجة أعطال المركبات.',None,None),
+ ('workshop-equipment','الصيانة الوقائية والإصلاح','تشمل خدمات الورشة الفحص والصيانة الوقائية ومعالجة أعطال المركبات.',None,None),
  ('operations-yard','تجهيز الأسطول','تدعم ساحة العمليات تجهيز المركبات والمعدات وتخزينها.','logistics.html#yard','ساحة العمليات')))],
 'catering':[
  ('food-operations','من تجهيز الوجبات إلى تسليمها','التموين للجهات والشركات والفنادق والاجتماعات والفعاليات، بعقود دورية أو حسب المناسبة.',(
@@ -83,7 +83,7 @@ GROUPS={
  ('equipment-lineup','Lifting and handling','Cranes and material handling equipment, including forklifts.',None,None),
  ('earthmoving','Excavation, loading and grading','Excavators, wheel loaders, skid steer loaders and motor graders for earthworks.',None,None))),
  ('workshop','Workshop and fleet readiness','An equipped workshop with technicians for vehicle maintenance and repair.',(
- ('workshop-bays','Preventive maintenance and repairs','Workshop services cover inspections, preventive servicing and vehicle repairs.',None,None),
+ ('workshop-equipment','Preventive maintenance and repairs','Workshop services cover inspections, preventive servicing and vehicle repairs.',None,None),
  ('operations-yard','Fleet staging','The operations yard supports vehicle and equipment preparation and storage.','logistics.html#yard','About the yard')))],
 'catering':[
  ('food-operations','From preparation to delivery','Catering for companies, institutions, hotels, meetings and events on a recurring or event basis.',(

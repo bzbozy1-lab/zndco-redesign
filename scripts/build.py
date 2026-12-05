@@ -85,7 +85,7 @@ def row_html(rows):
  return ''.join(result)
 
 # Original 64-unit industrial pictograms, optical alignment for light/dark surfaces.
-CARD_ART={'catering': ('M12 11H52L59 18V44L52 51H12L5 44V18ZM13 20V40L17 44H34V20ZM40 20V30H51V20ZM40 35V44H48L51 41V35ZM14 55H50L47 59H17Z', 'M20 24H30V38H18V26ZM42 23H48V27H42ZM42 37H48V41H42Z'), 'construction': ('M5 14H55L59 18V24H5ZM9 28H19V51H25V55H5V51H9ZM45 28H55V51H59V55H39V51H45Z', 'M23 29H41V34H25ZM24 49L40 33V40L30 50ZM33 49H40V54H28Z'), 'logistics': ('M7 24L31 35V57L7 46ZM33 35L57 24V46L33 57ZM9 20L33 8L55 19L31 31Z', 'M21 14L25 12L47 23L43 25ZM41 42L52 37V42L41 47Z'), 'fleet': ('M6 23H32L39 27H46L56 37H59V49H51C50 45 47 42 42 42S34 45 33 49H25C24 45 21 42 16 42S8 45 7 49H5V26ZM11 49A5 5 0 1 1 21 49A5 5 0 0 1 11 49ZM37 49A5 5 0 1 1 47 49A5 5 0 0 1 37 49Z', 'M36 31H45L51 37H36ZM10 28H29V32H10Z'), 'hospitality': ('M11 12H53L59 24V30H5V24ZM10 34H54V54H37V42H28V54H10ZM16 39V46H24V39ZM41 39V46H48V39Z', 'M16 16H22L19 26H13ZM29 16H35V26H29ZM42 16H48L51 26H45Z')}
+CARD_ART={'catering': ('M7 40H10C11 27 20 18 32 18C44 18 53 27 54 40H57C58.7 40 60 41.3 60 43S58.7 46 57 46H7C5.3 46 4 44.7 4 43S5.3 40 7 40ZM16 40H33L43 30C44.4 28.6 44.4 26.4 43 25L41 23C40.2 26 38.8 28.2 36.5 30.5L27 40H23L28 35L26 33Z', 'M29 13C29 11.3 30.3 10 32 10S35 11.3 35 13V15H29ZM10 50H54L48 56H17C14.8 56 13.1 55.1 11.7 53.6L9 50.9Z'), 'construction': ('M5 14H55L59 18V24H5ZM9 28H19V51H25V55H5V51H9ZM45 28H55V51H59V55H39V51H45Z', 'M23 29H41V34H25ZM24 49L40 33V40L30 50ZM33 49H40V54H28Z'), 'logistics': ('M7 24L31 35V57L7 46ZM33 35L57 24V46L33 57ZM9 20L33 8L55 19L31 31Z', 'M21 14L25 12L47 23L43 25ZM41 42L52 37V42L41 47Z'), 'fleet': ('M6 23H32L39 27H46L56 37H59V49H51C50 45 47 42 42 42S34 45 33 49H25C24 45 21 42 16 42S8 45 7 49H5V26ZM11 49A5 5 0 1 1 21 49A5 5 0 0 1 11 49ZM37 49A5 5 0 1 1 47 49A5 5 0 0 1 37 49Z', 'M36 31H45L51 37H36ZM10 28H29V32H10Z'), 'hospitality': ('M11 12H53L59 24V30H5V24ZM10 34H54V54H37V42H28V54H10ZM16 39V46H24V39ZM41 39V46H48V39Z', 'M16 16H22L19 26H13ZM29 16H35V26H29ZM42 16H48L51 26H45Z')}
 CARD_COPY={
 'ar':{
  'catering':('وجبات فردية، وعقود إعاشة، وضيافة للجهات والفعاليات.','استكشف التموين'),
@@ -165,9 +165,9 @@ def render(lang,key,records):
 <link rel="icon" href="{asset}/mark.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="{altlang}" href="{other}">
 <script src="{asset}/appearance.js?v=route6"></script>
-<link rel="stylesheet" href="{asset}/site.css">{f'<link rel="stylesheet" href="{asset}/sector-details.css">' if sector else ""}{f'<link rel="stylesheet" href="{asset}/catering.css">' if key=="catering" else ""}
+<link rel="stylesheet" href="{asset}/site.css?v=brand3">{f'<link rel="stylesheet" href="{asset}/sector-details.css">' if sector else ""}{f'<link rel="stylesheet" href="{asset}/catering.css?v=brand3">' if key=="catering" else ""}
 <link rel="stylesheet" href="{asset}/experience.css?v=route6">
-<link rel="stylesheet" href="{asset}/visual-content.css?v=media2">
+<link rel="stylesheet" href="{asset}/visual-content.css?v=media3">
 <script src="{asset}/site.js?v=route4" defer></script>{f'<link rel="stylesheet" href="{asset}/about.css?v=story1"><script src="{asset}/about.js?v=story2" defer></script>' if key=='about' else ''}
 {f'<link rel="stylesheet" href="{asset}/requests.css?v=1"><script src="{asset}/requests.js?v=1" defer></script>' if key in ('contact','careers') else ''}
 </head>
