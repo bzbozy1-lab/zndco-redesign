@@ -6,6 +6,7 @@ import re
 from visual_content import editorial
 from about_page import about_document
 from request_pages import request_document
+from projects_page import projects_document
 
 ROOT=Path(__file__).resolve().parents[1]
 MARK=re.search(r' d="([^"]+)"',(ROOT/'assets/mark.svg').read_text())[1]
@@ -170,7 +171,7 @@ def render(lang,key,records):
 <link rel="stylesheet" href="{asset}/visual-content.css?v=media4">
 <script src="{asset}/site.js?v=route4" defer></script>{f'<link rel="stylesheet" href="{asset}/about.css?v=story1"><script src="{asset}/about.js?v=story2" defer></script>' if key=='about' else ''}
 {f'<link rel="stylesheet" href="{asset}/requests.css?v=1"><script src="{asset}/requests.js?v=1" defer></script>' if key in ('contact','careers') else ''}
-</head>
+{f'<link rel="stylesheet" href="{asset}/projects.css?v=1"><script src="{asset}/projects.js?v=1" defer></script>'+chr(10) if key=='projects' else ''}</head>
 <body>
 <div class="motion-screen" aria-hidden="true">
  <i class="motion-panel motion-panel--a"></i><i class="motion-panel motion-panel--b"></i>
@@ -194,10 +195,10 @@ def render(lang,key,records):
 </body></html>
 '''
 
- if sector or key in ('about','contact','careers'):
+ if sector or key in ('about','contact','careers','projects'):
   main_start=rendered.index('<main id="main" tabindex="-1">')+len('<main id="main" tabindex="-1">')
   main_end=rendered.index('</main>',main_start)
-  rendered=rendered[:main_start]+(about_document(lang) if key=='about' else sector_document(key,lang,record,CARD_ART[key]) if sector else request_document(key,lang,record))+rendered[main_end:]
+  rendered=rendered[:main_start]+(about_document(lang) if key=='about' else projects_document(lang,CARD_ART) if key=='projects' else sector_document(key,lang,record,CARD_ART[key]) if sector else request_document(key,lang,record))+rendered[main_end:]
  return rendered
 
 for lang in ('ar','en'):

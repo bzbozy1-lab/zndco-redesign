@@ -72,7 +72,7 @@ def principles(lang):
  cards=''.join(f'<article class="v-card"><div class="v-card__copy"><h3>{escape(title)}</h3><p>{escape(desc)}</p></div></article>' for title,desc in items)
  return f'<section id="catering-vision" class="v-editorial"><div class="wrap band"><header class="v-editorial__intro"><h2>{heading}</h2></header><div class="v-grid v-grid--3">{cards}</div></div></section>'
 
-def editorial(key,lang):
+def editorial(key,lang,*,include_history=True):
  def block(card):
   name,title,desc,href,cta=card
   link=f'<a href="{escape(href)}">{escape(cta)}</a>' if href else ''
@@ -81,4 +81,4 @@ def editorial(key,lang):
  def group(data):
   ident,heading,intro,cards=data
   return f'<section class="v-editorial" id="{ident}"><div class="wrap band"><header class="v-editorial__intro"><h2>{escape(heading)}</h2><p>{escape(intro)}</p></header><div class="v-grid v-grid--{len(cards)}">{"".join(map(block,cards))}</div></div></section>'
- return facts(key,lang)+(history(lang) if key=='projects' else '')+''.join(map(group,GROUPS[lang].get(key,())))+(principles(lang) if key=='about' else '')
+ return facts(key,lang)+(history(lang) if key=='projects' and include_history else '')+''.join(map(group,GROUPS[lang].get(key,())))+(principles(lang) if key=='about' else '')

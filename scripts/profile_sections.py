@@ -46,10 +46,9 @@ GROUPS={
  ('oasis-frontage','مجمّع الواحة التجاري','يجمع المشروع منافذ للأطعمة والمشروبات وأنشطة البيع بالتجزئة ضمن مرفق تجاري واحد.',None,None),
  ('cafe-interior','المقاهي ومنافذ التجزئة','يشمل نطاق التشغيل المقاهي وخدمات المطاعم والهدايا والأنشطة التجارية المرتبطة بها.',None,None)))],
 'projects':[
- ('work-visuals','المرافق والتشغيل','ثلاثة مرافق يبيّن فيها الملف كيف تدعم زند الهنا الإمداد والصيانة والضيافة.',(
+ ('work-visuals','المرافق والتشغيل','مرافق تدعم الإمداد والصيانة، وتشمل ورشة صيانة المركبات وساحة العمليات.',(
  ('workshop-bays','ورشة صيانة المركبات','مرفق للصيانة الوقائية والإصلاح ودعم جاهزية الأسطول.','fleet.html#workshop','الورش والصيانة'),
- ('operations-yard','ساحة اللوجستيات والعمليات','مرفق لتخزين المعدات وتجهيز الأسطول ودعم الصيانة والعمليات اللوجستية.','logistics.html#yard','عن الساحة'),
- ('oasis-frontage','مجمّع الواحة التجاري','مثال على تشغيل منافذ الضيافة والأطعمة والمشروبات والتجزئة.','hospitality.html#oasis','عن المجمّع')))]
+ ('operations-yard','ساحة اللوجستيات والعمليات','مرفق لتخزين المعدات وتجهيز الأسطول ودعم الصيانة والعمليات اللوجستية.','logistics.html#yard','عن الساحة')))]
 },
 'en':{
 'index':[
@@ -96,10 +95,9 @@ GROUPS={
  ('oasis-frontage','Oasis Plaza','A commercial facility that brings food and beverage outlets and retail activities together.',None,None),
  ('cafe-interior','Cafés and retail outlets','Operations span cafés, food service, gift shops and associated retail activities.',None,None)))],
 'projects':[
- ('work-visuals','Facilities and operations','Three facilities show how ZNDCO supports logistics, maintenance and hospitality.',(
+ ('work-visuals','Facilities and operations','The maintenance workshop and operations yard support fleet servicing and logistics.',(
  ('workshop-bays','Vehicle maintenance workshop','A facility for preventive servicing, repairs and fleet readiness.','fleet.html#workshop','About the workshop'),
- ('operations-yard','Logistics and operations yard','A facility for equipment storage, fleet staging, maintenance support and logistics.','logistics.html#yard','About the yard'),
- ('oasis-frontage','Oasis Plaza','An example of hospitality, food and beverage, and retail outlet operations.','hospitality.html#oasis','About Oasis Plaza')))]
+ ('operations-yard','Logistics and operations yard','A facility for equipment storage, fleet staging, maintenance support and logistics.','logistics.html#yard','About the yard')))]
 }}
 
 HISTORY={
