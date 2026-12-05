@@ -1,7 +1,7 @@
 """Public-facing bilingual copy for the static site. No private intake or client records."""
 NAV={
-'ar':dict(menu='القائمة',sectors='القطاعات',about='من نحن',projects='المشاريع',careers='التوظيف',contact='تواصل معنا',more='تفاصيل القطاع',all='جميع القطاعات',go='اطّلع على المجالات',enquire='ناقش احتياجك',status='نسخة تطويرية',areas='مجالات العمل',examples='أعمال الضيافة',talk='تواصل مع الشركة',career='استفسر عن التوظيف',project='اسأل عن خبرتنا',mail='البريد الإلكتروني',phone='الهاتف'),
-'en':dict(menu='Menu',sectors='Sectors',about='About',projects='Projects',careers='Careers',contact='Contact',more='Sector details',all='All sectors',go='Explore the services',enquire='Discuss your needs',status='Development preview',areas='Areas of work',examples='Hospitality work',talk='Contact the company',career='Ask about careers',project='Ask about our experience',mail='Email',phone='Phone')
+'ar':dict(menu='القائمة',sectors='القطاعات',about='من نحن',projects='المشاريع',careers='التوظيف',contact='تواصل معنا',more='تفاصيل القطاع',all='جميع القطاعات',go='اطّلع على المجالات',enquire='ناقش احتياجك',areas='مجالات العمل',examples='أعمال الضيافة',talk='تواصل مع الشركة',career='استفسر عن التوظيف',project='اسأل عن خبرتنا',mail='البريد الإلكتروني',phone='الهاتف'),
+'en':dict(menu='Menu',sectors='Sectors',about='About',projects='Projects',careers='Careers',contact='Contact',more='Sector details',all='All sectors',go='Explore the services',enquire='Discuss your needs',areas='Areas of work',examples='Hospitality work',talk='Contact the company',career='Ask about careers',project='Ask about our experience',mail='Email',phone='Phone')
 }
 SECTORS=('catering','construction','logistics','hospitality')
 def record(title,desc,section,intro,*rows):
@@ -24,10 +24,10 @@ AR={
  ('التموين والضيافة','وجبات فردية وعقود إعاشة وضيافة اجتماعات وفعاليات.','catering.html','استكشف التموين'),
  ('المقاولات والإمداد','أعمال المقاولات والبنية التحتية، إلى جانب التوريد والنقل والشحن.','sectors.html','جميع القطاعات')),
 'projects':record(('المشاريع',),'تعرّف على نماذج أعمال القطاعات، واستفسر عن الخبرات ذات الصلة بنطاق مشروعك.','أعمال ومجالات تنفيذ','نعرض الأعمال المسمّاة حيث تتوفر معلومات قابلة للنشر. وصف مجالات العمل أدناه لا يمثّل قائمة مشاريع منفذة.',
- ('مطعم الواحة','مثال منشور من أعمال الشركة في قطاع الضيافة.','hospitality.html#alwaha','عن مطعم الواحة'),
+ ('مطعم الواحة','من أعمال الشركة في قطاع الضيافة.','hospitality.html#alwaha','عن مطعم الواحة'),
  ('المقاولات والبنية التحتية','مجالات عمل تشمل المباني والمرافق والطرق وشبكات الخدمات.','construction.html','مجالات المقاولات'),
  ('الإمداد والتموين الغذائي','خدمات التوريد والنقل والوجبات المؤسسية.','catering.html','مجالات التموين')),
-'careers':record(('التوظيف',),'تواصل مع الشركة للاستفسار عن الفرص المتاحة.','الاستفسار عن الفرص','لا توجد شواغر منشورة في هذه النسخة.',
+'careers':record(('التوظيف',),'تواصل مع الشركة للاستفسار عن الفرص المتاحة.','الاستفسار عن الفرص','استفسر عن الفرص المتاحة.',
  ('للاستفسار عن وظيفة','اذكر التخصص والمدينة في رسالة إلى البريد العام للشركة. لا ترسل بيانات الهوية أو المستندات الحساسة دون طلب رسمي.',None,None)),
 'contact':record(('تواصل معنا',),'اختر وسيلة التواصل المناسبة للاستفسار عن التموين أو المقاولات أو الإمداد أو الضيافة.','قبل التواصل','إذا كان استفسارك عن مشروع، اذكر نوع الخدمة والمدينة والنطاق المطلوب.',
  ('استفسارات التموين','حدّد عدد الوجبات، وتواريخ الخدمة، وطبيعة الطلب.',None,None),
@@ -50,11 +50,11 @@ EN={
 'about':record(('About ZNDCO',),'ZND Alhana Trading Company works in catering and meal supply, construction, logistics, and hospitality and retail.','How our services are organised','Explore the relevant service and contact us about your scope before requesting a quote.',
  ('Catering and hospitality','Individual meals, recurring meal supply and event hospitality.','catering.html','Explore catering'),
  ('Construction and supply','General contracting and infrastructure, alongside supply, transport and shipping.','sectors.html','All sectors')),
-'projects':record(('Projects',),'Explore examples and service areas, or ask about relevant experience for your project.','Work and service areas','Named work is listed where public information is available. Service areas below are not a list of completed projects.',
- ('Al Waha Restaurant','A publicly listed example of the company’s hospitality work.','hospitality.html#alwaha','About Al Waha'),
+'projects':record(('Projects',),'Explore examples and service areas, or ask about relevant experience for your project.','Work and service areas','Browse hospitality, contracting, catering and fleet services.',
+ ('Al Waha Restaurant','Part of the company’s hospitality operations.','hospitality.html#alwaha','About Al Waha'),
  ('Construction & infrastructure','Buildings, facilities, roads and utility networks.','construction.html','Construction services'),
  ('Supply and catering','Supply, logistics and institutional meal services.','catering.html','Catering services')),
-'careers':record(('Careers',),'Contact the company to ask about available opportunities.','Career enquiries','No vacancies are listed in this preview.',
+'careers':record(('Careers',),'Contact the company to ask about available opportunities.','Career enquiries','Ask about available opportunities.',
  ('Making an enquiry','Include your field and city when emailing the company’s general address. Do not send identity documents or sensitive records unless formally requested.',None,None)),
 'contact':record(('Contact us',),'Contact us about catering, construction, supply and logistics, or hospitality.','Before getting in touch','For project enquiries, include the service, city and an outline of the work.',
  ('Catering enquiries','Include the estimated number of meals, service dates and type of request.',None,None),

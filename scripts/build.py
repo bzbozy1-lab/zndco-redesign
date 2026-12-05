@@ -155,7 +155,7 @@ def render(lang,key,records):
   actions=f'<a class="button" href="{primary_href}">{cta}{ARROW}</a><a class="text-link" href="#{secondary_target}">{subcta}</a>'
  section_list=sector_cards(lang,record['rows']) if key in ('index','sectors') else '<ul class="service-list">'+row_html(record['rows'])+'</ul>'
  section_style=' sector-directory' if key in ('index','sectors') else ''
- footer=f'<a href="index.html">{escape(l["brand"])}</a><span>{n["status"]}</span>'
+ footer=f'<a href="index.html">{escape(l["brand"])}</a>'
  rendered=f'''<!doctype html>
 <html lang="{lang}" dir="{direction}">
 <head>

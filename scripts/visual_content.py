@@ -47,17 +47,15 @@ def photo(name,lang,*,priority=False):
 
 def hero_photo(key,lang):
  name=LEAD[key]
- caption=f'<figcaption>{photo_note(lang)}</figcaption>' if name in NEW_ILLUSTRATIONS else ''
- return f'<figure class="sd-figure sd-figure--photo">{photo(name,lang,priority=True)}{caption}</figure>'
+ return f'<figure class="sd-figure sd-figure--photo">{photo(name,lang,priority=True)}</figure>'
 
 def facts(key,lang):
  if key not in ('about','fleet'):
   return ''
  ar=lang=='ar'
- label='أرقام من الملف التعريفي' if ar else 'Figures reported in the company profile'
- desc='هذه الأعداد تعكس ما ورد في الملف وقت إعداده.' if ar else 'Figures reflect the capability statement, not a live count.'
+ label='الأسطول بالأرقام' if ar else 'Fleet at a glance'
  figures=(('2019','سنة التأسيس' if ar else 'Founded'),('75+','موظفًا' if ar else 'Employees'),('650+','مركبة' if ar else 'Vehicles'))
- return f'<aside class="p-facts" aria-label="{label}"><div class="wrap"><h2>{label}</h2><dl>' + ''.join(f'<div><dt>{word}</dt><dd dir="ltr">{value}</dd></div>' for value,word in figures if key=='about' or value=='650+')+f'</dl><p>{desc}</p></div></aside>'
+ return f'<aside class="p-facts" aria-label="{label}"><div class="wrap"><h2>{label}</h2><dl>' + ''.join(f'<div><dt>{word}</dt><dd dir="ltr">{value}</dd></div>' for value,word in figures if key=='about' or value=='650+')+ '</dl></div></aside>'
 
 def history(lang):
  heading, intro, cards=HISTORY[lang]
@@ -76,9 +74,9 @@ def editorial(key,lang,*,include_history=True):
  def block(card):
   name,title,desc,href,cta=card
   link=f'<a href="{escape(href)}">{escape(cta)}</a>' if href else ''
-  note=f'<small class="v-photo-note">{photo_note(lang)}</small>' if name in NEW_ILLUSTRATIONS else ''
-  return f'<article class="v-card v-card--{name}"><figure>{photo(name,lang)}</figure><div class="v-card__copy">{note}<h3>{escape(title)}</h3><p>{escape(desc)}</p>{link}</div></article>'
+  return f'<article class="v-card v-card--{name}"><figure>{photo(name,lang)}</figure><div class="v-card__copy"><h3>{escape(title)}</h3><p>{escape(desc)}</p>{link}</div></article>'
  def group(data):
   ident,heading,intro,cards=data
-  return f'<section class="v-editorial" id="{ident}"><div class="wrap band"><header class="v-editorial__intro"><h2>{escape(heading)}</h2><p>{escape(intro)}</p></header><div class="v-grid v-grid--{len(cards)}">{"".join(map(block,cards))}</div></div></section>'
+  description=f'<p>{escape(intro)}</p>' if intro else ''
+  return f'<section class="v-editorial" id="{ident}"><div class="wrap band"><header class="v-editorial__intro"><h2>{escape(heading)}</h2>{description}</header><div class="v-grid v-grid--{len(cards)}">{"".join(map(block,cards))}</div></div></section>'
  return facts(key,lang)+(history(lang) if key=='projects' and include_history else '')+''.join(map(group,GROUPS[lang].get(key,())))+(principles(lang) if key=='about' else '')

@@ -4,7 +4,7 @@ The site separates a public featured example, summaries from the company
 profile, current service areas, and operational facilities. Work summaries
 show the type of organisation and scope before the link. No client, project
 status, date or result was inferred. The feature retains the same Oasis Plaza
-photo; the two operational illustrations keep their explicit labels.
+photo; the two operational illustrations are identified in their alternative text.
 
 References: [Bechtel Middle East projects](https://www.bechtel.com/regions/middle-east/)
 for grouping and plain-language market filters; [Skanska Global portfolio](https://www.skanska.com/group/en/about-us/around-our-world/our-projects)

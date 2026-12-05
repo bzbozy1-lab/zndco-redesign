@@ -50,8 +50,8 @@ detail in source profile photographs is not replaced with synthetic details.
 
 Five low-detail assets were replaced with newly generated editorial illustrations:
 the fleet overview, lifting and handling equipment, the logistics yard, vehicle
-lifts, and the separate repair bench view. Their presentation and alternative
-text identify them as illustrations; they are not depictions of actual company
+lifts, and the separate repair bench view. Their alternative text identifies them as illustrations, without a visible
+editorial caption; they are not depictions of actual company
 sites, vehicles, staff or projects. In past performance, no named client or
 completed project is illustrated with a generated image.
 

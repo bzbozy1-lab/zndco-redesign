@@ -8,7 +8,7 @@ GROUPS={
  ('workshop-bays','ورش صيانة المركبات','صيانة وقائية وإصلاحات لدعم جاهزية الأسطول.','fleet.html#workshop','الورش والصيانة'),
  ('operations-yard','ساحة العمليات','تخزين المعدات وتجهيز المركبات وتنسيق مناولتها ونقلها.','logistics.html#yard','ساحة العمليات')))],
 'about':[
- ('principles','كيف نعمل','شركة سعودية تأسست عام 2019، وتخدم الجهات الحكومية والخاصة في المملكة.',(
+ ('principles','كيف نعمل','',(
  ('brochure-kitchen','الجودة وسلامة الغذاء','نركّز في التموين على جودة التحضير، وحفظ الأغذية أثناء النقل، والتسليم في الموعد المتفق عليه.','catering.html#food-operations','قدرات التموين'),
  ('facility-team','الفرق المتخصصة','نوفر كوادر فنية ومساندة وإدارية لخدمات المقاولات واللوجستيات وتشغيل المرافق.','logistics.html#site-support','دعم التشغيل'),
  ('operations-yard','الجاهزية التشغيلية','تساند ساحة العمليات والورش تجهيز المركبات والمعدات وصيانتها بحسب نطاق العمل.','projects.html#work-visuals','المرافق والتشغيل')))],
@@ -21,7 +21,7 @@ GROUPS={
  ('yard','ساحة اللوجستيات والعمليات','تساند الساحة أعمال التخزين وتجهيز الأسطول ودعم عمليات الصيانة والنقل.',(
  ('operations-yard','تجهيز المركبات والمعدات','تُستخدم الساحة لتخزين المعدات وتجهيز المركبات قبل توزيعها على المشاريع ودعم الصيانة.',None,None),
  ('warehouse-handling','التخزين ومناولة المواد','تنسيق التخزين وحركة المواد وربطها بمواعيد الاستلام والتسليم.',None,None))),
- ('site-support','دعم تشغيل المواقع','خدمات إضافية يوردها الملف التعريفي لتلبية احتياجات المشاريع والمرافق.',(
+ ('site-support','دعم تشغيل المواقع','',(
  ('facility-team','الكوادر الفنية والمساندة والإدارية','توفير الأيدي العاملة والفرق الإدارية بحسب المهارات المطلوبة ونطاق التشغيل.',None,None),
  ('workshop-bays','إسناد المرافق والمواقع','دعم تشغيل المرافق والمواقع، بما يشمل تنسيق المعدات والمركبات وخدمات الورش عند الحاجة.','fleet.html#workshop','خدمات الورش')))],
 'fleet':[
@@ -57,7 +57,7 @@ GROUPS={
  ('workshop-bays','Vehicle maintenance workshop','Preventive maintenance and repairs to keep vehicles available.','fleet.html#workshop','Workshop services'),
  ('operations-yard','Operations yard','Equipment storage, fleet staging, handling and transport coordination.','logistics.html#yard','Explore the operations yard')))],
 'about':[
- ('principles','How we work','Founded in 2019, ZNDCO is a Saudi company serving public and private organisations in the Kingdom.',(
+ ('principles','How we work','',(
  ('brochure-kitchen','Quality and food safety','Catering focuses on preparation quality, food preservation in transit and delivery at the agreed time.','catering.html#food-operations','Catering capabilities'),
  ('facility-team','Specialist teams','Technical, support and administrative staff for contracting, logistics and facilities operations.','logistics.html#site-support','Operations support'),
  ('operations-yard','Operational readiness','The yard and workshops support vehicle and equipment preparation and maintenance.','projects.html#work-visuals','Facilities and operations')))],
@@ -70,7 +70,7 @@ GROUPS={
  ('yard','Logistics and operations yard','The yard supports equipment storage, fleet staging, maintenance and logistics operations.',(
  ('operations-yard','Fleet and equipment staging','The yard holds equipment, stages vehicles before deployment to projects and supports maintenance.',None,None),
  ('warehouse-handling','Storage and material handling','Storage and material movements coordinated with collection and delivery schedules.',None,None))),
- ('site-support','Site operations support','Additional capabilities for projects and facilities described in the company profile.',(
+ ('site-support','Site operations support','',(
  ('facility-team','Technical, support and administrative staffing','Staffing for projects and operations based on required skills and scope.',None,None),
  ('workshop-bays','Facility and site support','Operational support for sites and facilities, including coordination of vehicles, equipment and workshop services where needed.','fleet.html#workshop','Workshop services')))],
 'fleet':[
@@ -101,13 +101,13 @@ GROUPS={
 }}
 
 HISTORY={
-'ar':('سجل الأعمال السابقة','نماذج للخبرات الواردة في الملف التعريفي، مرتبة بحسب نوع الجهة ونطاق الخدمة.',(
+'ar':('سجل الأعمال السابقة','نماذج أعمال بحسب نوع الجهة ونطاق الخدمة.',(
  ('جهات مؤسسية','تأجير المركبات ودعم النقل','توفير فانات ومركبات بيك أب ومركبات خدمية ومعدات دعم لوجستي.','fleet.html#fleet-capability'),
  ('مقاولو التشغيل','مساندة الأساطيل والورش','تأجير مركبات ودعم تشغيل الأسطول والصيانة والإمداد لمقاولي التشغيل.','fleet.html#workshop'),
  ('المرافق التجارية','تشغيل الضيافة والتجزئة','إدارة مرافق تجارية تشمل مقاهي ومنافذ تجزئة وهدايا.','hospitality.html#oasis'),
  ('الجهات الحكومية والتعليمية','المشاريع والخدمات المساندة','أعمال تنفيذ وخدمات دعم لجهات حكومية وتعليمية في المملكة.','logistics.html#site-support'),
  ('القطاع الخاص','المقاولات والإمداد والتشغيل','مقاولات وصيانة ولوجستيات ونقل ودعم تشغيل لقطاعات متنوعة في المملكة.','construction.html#site-delivery'))),
-'en':('Past performance','Examples from the company profile, organised by customer type and scope of work.',(
+'en':('Past performance','Work examples by customer type and scope.',(
  ('Institutions','Vehicle leasing and transport support','Passenger vans, pickup trucks, utility vehicles and logistics support equipment.','fleet.html#fleet-capability'),
  ('Operations contractors','Fleet and workshop support','Vehicle leasing, fleet support, maintenance and logistics for operations contractors.','fleet.html#workshop'),
  ('Commercial facilities','Hospitality and retail operations','Management of commercial facilities with cafés, retail outlets and gift shops.','hospitality.html#oasis'),
