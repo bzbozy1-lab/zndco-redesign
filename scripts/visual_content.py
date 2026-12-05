@@ -6,11 +6,11 @@ MEDIA={
  'building-site':(1200,800,True,'هيكل مبنى قيد الإنشاء ورافعة برجية','Building frame under construction with a tower crane'),
  'warehouse-handling':(1200,800,True,'رافعة شوكية تنقل حمولة بين رفوف المستودع','Forklift handling a pallet in a warehouse aisle'),
  'cafe-interior':(1200,800,True,'مقهى بتشطيبات داخلية دافئة','Café interior with warm finishes'),
- 'equipment-lineup':(900,390,False,'رافعات ومعدات ثقيلة مصطفّة في ساحة','Cranes and heavy machinery lined up in a yard'),
- 'workshop-bays':(620,502,False,'رافعات المركبات وأرضية العمل داخل ورشة الصيانة','Vehicle lifts and work floor inside the maintenance workshop'),
- 'workshop-equipment':(620,502,False,'معدات الصيانة والمركبات داخل الجهة الأخرى من الورشة','Service equipment and vehicles in another area of the workshop'),
- 'operations-yard':(960,390,False,'معدات وشاحنات في ساحة عمليات','Equipment and trucks in an operations yard'),
- 'fleet-panorama':(960,455,False,'صفوف من المركبات في ساحة الأسطول','Rows of vehicles in a fleet yard'),
+ 'equipment-lineup':(1016,760,True,'رافعة متنقلة ورافعات شوكية ومعدات مناولة في ساحة','Mobile crane, forklifts and handling equipment in a yard'),
+ 'workshop-bays':(1016,760,True,'رافعتان حمراوان ومركبة بيك أب في ورشة صيانة','Red vehicle lifts and a pickup in a maintenance workshop'),
+ 'workshop-equipment':(1016,760,True,'فني أمام محطة عمل زرقاء بجانب مركبة مفتوحة الغطاء','Technician at a blue workbench beside a vehicle with its hood open'),
+ 'operations-yard':(1016,760,True,'شاحنات مسطحة ومنصات تحميل أمام مستودع','Flatbed trucks and palletised goods outside a depot'),
+ 'fleet-panorama':(1320,880,True,'صفّان من الفانات ومركبات البيك أب البيضاء في ساحة أسطول','White vans and pickups parked in rows in a fleet yard'),
  'oasis-frontage':(900,225,False,'واجهة مجمّع الواحة التجاري','Frontage of Oasis Plaza'),
  'brochure-kitchen':(880,596,False,'تجهيز أطباق على طاولة عمل في مطبخ تجاري','Meals being plated on a commercial kitchen worktop'),
  'brochure-buffet':(753,1068,False,'مخبوزات وحلويات وأطباق مقدمة على طاولة بوفيه','Pastries, desserts and dishes on a buffet table'),
@@ -27,17 +27,28 @@ from photo_sizes import PHOTO_SIZES, SMALL_WIDTHS
 
 LEAD={'construction':'building-site','logistics':'warehouse-handling','fleet':'fleet-panorama','hospitality':'cafe-interior'}
 
+# These replacements are illustrations, never evidence of a ZNDCO location or vehicle.
+NEW_ILLUSTRATIONS={'equipment-lineup','workshop-bays','workshop-equipment','operations-yard','fleet-panorama'}
+
+def photo_note(lang):
+ return 'صورة توضيحية' if lang=='ar' else 'Illustrative image'
+
 def photo(name,lang,*,priority=False):
  _,_,_,ar,en=MEDIA[name]
+ version=4 if name in NEW_ILLUSTRATIONS else 3
+ alt=(ar if lang=='ar' else en)
+ if name in NEW_ILLUSTRATIONS: alt=f'{photo_note(lang)}: {alt}'
  width,height=PHOTO_SIZES[name]
  folder='assets/media' if lang=='ar' else '../assets/media'
- src=f'{folder}/{name}.webp?v=3'
- density=f' srcset="{folder}/{name}-640.webp?v=3 {SMALL_WIDTHS[name]}w, {src} {width}w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, 46vw"' if name in SMALL_WIDTHS else ''
+ src=f'{folder}/{name}.webp?v={version}'
+ density=f' srcset="{folder}/{name}-640.webp?v={version} {SMALL_WIDTHS[name]}w, {src} {width}w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, 46vw"' if name in SMALL_WIDTHS else ''
  loading='fetchpriority="high"' if priority else 'loading="lazy" decoding="async"'
- return f'<img src="{src}"{density} width="{width}" height="{height}" {loading} alt="{escape(ar if lang=="ar" else en)}">'
+ return f'<img src="{src}"{density} width="{width}" height="{height}" {loading} alt="{escape(alt)}">'
 
 def hero_photo(key,lang):
- return f'<figure class="sd-figure sd-figure--photo">{photo(LEAD[key],lang,priority=True)}</figure>'
+ name=LEAD[key]
+ caption=f'<figcaption>{photo_note(lang)}</figcaption>' if name in NEW_ILLUSTRATIONS else ''
+ return f'<figure class="sd-figure sd-figure--photo">{photo(name,lang,priority=True)}{caption}</figure>'
 
 def facts(key,lang):
  if key not in ('about','fleet'):
@@ -65,7 +76,8 @@ def editorial(key,lang):
  def block(card):
   name,title,desc,href,cta=card
   link=f'<a href="{escape(href)}">{escape(cta)}</a>' if href else ''
-  return f'<article class="v-card v-card--{name}"><figure>{photo(name,lang)}</figure><div class="v-card__copy"><h3>{escape(title)}</h3><p>{escape(desc)}</p>{link}</div></article>'
+  note=f'<small class="v-photo-note">{photo_note(lang)}</small>' if name in NEW_ILLUSTRATIONS else ''
+  return f'<article class="v-card v-card--{name}"><figure>{photo(name,lang)}</figure><div class="v-card__copy">{note}<h3>{escape(title)}</h3><p>{escape(desc)}</p>{link}</div></article>'
  def group(data):
   ident,heading,intro,cards=data
   return f'<section class="v-editorial" id="{ident}"><div class="wrap band"><header class="v-editorial__intro"><h2>{escape(heading)}</h2><p>{escape(intro)}</p></header><div class="v-grid v-grid--{len(cards)}">{"".join(map(block,cards))}</div></div></section>'

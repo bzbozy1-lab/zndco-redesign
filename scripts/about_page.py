@@ -1,6 +1,6 @@
 """Bilingual company story. The interactive layer only enhances static chapters."""
 from html import escape
-from visual_content import photo
+from visual_content import photo, photo_note, NEW_ILLUSTRATIONS
 from profile_sections import PRINCIPLES
 
 WORDS={
@@ -27,15 +27,16 @@ def about_document(lang):
  for i,(ident,phase,heading,body,asset,links) in enumerate(chapters,1):
   figure=f'<figure class="ab-chapter__image" data-ab-reveal="image">{photo(asset,lang)}</figure>'
   deck.append(f'<div class="ab-deck__frame" data-ab-frame="{i}"{" data-ab-current" if i==1 else ""}>{photo(asset,lang)}<span class="ab-photo-id"><bdi dir="ltr">{i:02}</bdi> <span>{escape(phase)}</span></span></div>')
+  note=f'<small class="v-photo-note">{photo_note(lang)}</small>' if asset in NEW_ILLUSTRATIONS else ''
   buttons=''.join(f'<a href="{escape(href)}">{escape(label)} <span aria-hidden="true">↗</span></a>' for href,label in links)
-  chapters_html.append(f'<article id="{ident}" class="ab-chapter" data-ab-chapter="{i}">{figure}<div class="ab-chapter__body" data-ab-reveal="body"><p class="ab-phase"><bdi dir="ltr">{i:02}</bdi><span>{escape(phase)}</span></p><h3>{escape(heading)}</h3><p>{escape(body)}</p><div class="ab-chapter__links">{buttons}</div></div></article>')
+  chapters_html.append(f'<article id="{ident}" class="ab-chapter" data-ab-chapter="{i}">{figure}<div class="ab-chapter__body" data-ab-reveal="body"><p class="ab-phase"><bdi dir="ltr">{i:02}</bdi><span>{escape(phase)}</span></p><h3>{escape(heading)}</h3><p>{escape(body)}</p>{note}<div class="ab-chapter__links">{buttons}</div></div></article>')
  vheading,values=PRINCIPLES[lang]
  value_html=''.join(f'<article class="ab-value" data-ab-reveal="body" style="--ab-delay:{i*75}ms"><bdi dir="ltr" aria-hidden="true">{i+1:02}</bdi><h3>{escape(t)}</h3><p>{escape(d)}</p></article>' for i,(t,d) in enumerate(values))
  return f'''<div class="ab">
 <header id="overview" class="ab-lead">
  <nav class="wrap ab-breadcrumb" aria-label="{w['nav']}"><a href="index.html">{home}</a><span aria-hidden="true">/</span><span aria-current="page">{w['title']}</span></nav>
  <div class="wrap ab-hero"><div class="ab-hero__body"><h1>{w['title']}</h1><p class="ab-headline">{w['headline']}</p><p class="ab-intro">{w['intro']}</p><a class="ab-hero__cta" href="#principles">{w['hero']} <span aria-hidden="true">↓</span></a></div>
- <figure class="ab-cover">{photo('operations-yard',lang,priority=True)}<figcaption>{seal}<span>{w['picture']}</span></figcaption></figure></div>
+ <figure class="ab-cover">{photo('operations-yard',lang,priority=True)}<figcaption>{seal}<span>{w['picture']} · {photo_note(lang)}</span></figcaption></figure></div>
 </header>
 <div class="ab-local"><nav class="wrap ab-toc" aria-label="{w['nav']}">{nav}</nav><i aria-hidden="true"></i></div>
 <section class="ab-facts" aria-labelledby="ab-facts-title"><div class="wrap"><h2 id="ab-facts-title">{w['facts']}</h2><dl>{facts}</dl><p>{w['note']}</p></div></section>

@@ -167,7 +167,7 @@ def render(lang,key,records):
 <script src="{asset}/appearance.js?v=route6"></script>
 <link rel="stylesheet" href="{asset}/site.css?v=brand3">{f'<link rel="stylesheet" href="{asset}/sector-details.css">' if sector else ""}{f'<link rel="stylesheet" href="{asset}/catering.css?v=brand3">' if key=="catering" else ""}
 <link rel="stylesheet" href="{asset}/experience.css?v=route6">
-<link rel="stylesheet" href="{asset}/visual-content.css?v=media3">
+<link rel="stylesheet" href="{asset}/visual-content.css?v=media4">
 <script src="{asset}/site.js?v=route4" defer></script>{f'<link rel="stylesheet" href="{asset}/about.css?v=story1"><script src="{asset}/about.js?v=story2" defer></script>' if key=='about' else ''}
 {f'<link rel="stylesheet" href="{asset}/requests.css?v=1"><script src="{asset}/requests.js?v=1" defer></script>' if key in ('contact','careers') else ''}
 </head>
