@@ -298,8 +298,8 @@
       if(detail) detail.dataset.routeCopy='';
       const extras=detail?.nextElementSibling ?? copy;
       if(extras?.matches('.actions,.sd-actions,.ct-actions')) extras.dataset.routeActions='';
-      const hero=heading.closest('.hero,.sd-hero,.ct-hero');
-      const media=hero?.querySelector('.stage,.sd-figure,.ct-photo');
+      const hero=heading.closest('.hero,.sd-hero,.ct-hero,.company-hero');
+      const media=hero?.querySelector('.stage,.sd-figure,.ct-photo,.company-hero__art');
       if(media) media.dataset.routeMedia='';
       return heading;
     };

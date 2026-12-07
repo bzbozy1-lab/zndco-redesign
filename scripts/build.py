@@ -7,6 +7,7 @@ from visual_content import editorial
 from about_page import about_document
 from request_pages import request_document
 from projects_page import projects_document
+from company_pages import COPY as COMPANY_COPY, KEYS as COMPANY_KEYS, company_document, home_company
 
 ROOT=Path(__file__).resolve().parents[1]
 MARK=re.search(r' d="([^"]+)"',(ROOT/'assets/mark.svg').read_text())[1]
@@ -51,7 +52,7 @@ EN={
 def mark(classes=''):
  return f'<svg class="{classes}" aria-hidden="true" viewBox="-8 -8 88 86"><g class="a"><path d="{MARK}" fill="#00d1ec"/></g><g class="b"><path d="{MARK}" fill="#f8faf9" transform="translate(72 70) rotate(180)"/></g></svg>'
 
-ORDER=('index','about','sectors',*SECTORS,'projects','careers','contact')
+ORDER=('index','about','sectors',*SECTORS,'projects','careers','contact',*COMPANY_KEYS)
 NAV_PAGES=('about','sectors','projects','careers','contact')
 ART={
 'construction':'M28 328h502M56 324l117-111 112 49 139-164 84 63M76 324l97-89 111 49 141-164 70 49m-329 66v90m119-40v40m140-203v202',
@@ -75,6 +76,9 @@ def get_records(lang):
  about_intro=('نُجهّز وجبات للجهات، وننفّذ أعمال المقاولات، ونتولى خدمات الإمداد وتأجير المركبات والمعدات وتشغيل منافذ الضيافة والتجزئة.' if lang=='ar' else 'We prepare meals for organisations, carry out construction work, handle logistics, rent out vehicles and equipment, and operate hospitality and retail outlets.')
  records['sectors']=dict(title=(n['sectors'],),desc=('اطّلع على خدمات كل قطاع، من عقود الإعاشة إلى تأجير معدات المشاريع.' if lang=='ar' else 'Browse each service area, from catering contracts to equipment hire.'),section=n['all'],intro=l['intro'],rows=sectorrows)
  records['index']=dict(title=l['heading'],desc=about_intro,section=l['about'],intro=l['intro'],rows=sectorrows)
+ for key in COMPANY_KEYS:
+  title,desc=COMPANY_COPY[lang][key]
+  records[key]=dict(title=(title,),desc=desc,section='',intro='',rows=())
  return records
 
 def row_html(rows):
@@ -129,7 +133,15 @@ def render(lang,key,records):
   here=' aria-current="page"' if key==k else ''
   sectorparent=' aria-current="location"' if k=='sectors' and sector else ''
   return f'<a href="{k}.html"{here}{sectorparent}>{n[k]}</a>'
- nav=''.join(map(link,NAV_PAGES))
+ company=COMPANY_COPY[lang]
+ def media_link(k):
+  here=' aria-current="page"' if key==k else ''
+  return f'<a href="{k}.html"{here}>{escape(company[k][0])}</a>'
+ media=''.join(map(media_link,COMPANY_KEYS))
+ media_flag=' class="media-menu media-menu--current"' if key in COMPANY_KEYS else ' class="media-menu"'
+ desktop_media=f'<details{media_flag}><summary>{company["label"]}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><div>{media}</div></details>'
+ nav=''.join(map(link,NAV_PAGES[:3]))+desktop_media+''.join(map(link,NAV_PAGES[3:]))
+ mobile_nav=''.join(map(link,NAV_PAGES[:3]))+f'<div class="mobile-media"><span>{company["label"]}</span>{media}</div>'+''.join(map(link,NAV_PAGES[3:]))
  langlink=f'<a class="lang lang-switch" href="{other}" lang="{altlang}" hreflang="{altlang}" aria-label="{l["other"]}"><span class="lang-switch__track" aria-hidden="true" dir="ltr"><span class="lang-switch__cursor"></span><span class="lang-switch__ar" lang="ar">ع</span><span class="lang-switch__en" lang="en">EN</span></span></a>'
  theme_label='الوضع الداكن' if rtl else 'Dark mode'
  theme=f'''<button class="theme-toggle" type="button" aria-label="{theme_label}" aria-pressed="false" title="{theme_label}" hidden>
@@ -155,7 +167,7 @@ def render(lang,key,records):
   actions=f'<a class="button" href="{primary_href}">{cta}{ARROW}</a><a class="text-link" href="#{secondary_target}">{subcta}</a>'
  section_list=sector_cards(lang,record['rows']) if key in ('index','sectors') else '<ul class="service-list">'+row_html(record['rows'])+'</ul>'
  section_style=' sector-directory' if key in ('index','sectors') else ''
- footer=f'<a href="index.html">{escape(l["brand"])}</a>'
+ footer=f'<a class="site-foot__name" href="index.html">{mark("foot-mark")}{escape(l["brand"])}</a><nav aria-label="{company["media_nav"]}">{media}</nav>'
  rendered=f'''<!doctype html>
 <html lang="{lang}" dir="{direction}">
 <head>
@@ -165,11 +177,12 @@ def render(lang,key,records):
 <title>{escape(title)}</title>
 <link rel="icon" href="{asset}/mark.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="{altlang}" href="{other}">
-<script src="{asset}/appearance.js?v=route6"></script>
+<script src="{asset}/appearance.js?v=media1"></script>
 <link rel="stylesheet" href="{asset}/site.css?v=brand3">{f'<link rel="stylesheet" href="{asset}/sector-details.css">' if sector else ""}{f'<link rel="stylesheet" href="{asset}/catering.css?v=brand3">' if key=="catering" else ""}
 <link rel="stylesheet" href="{asset}/experience.css?v=route6">
 <link rel="stylesheet" href="{asset}/visual-content.css?v=media4">
-<script src="{asset}/site.js?v=route4" defer></script>{f'<link rel="stylesheet" href="{asset}/about.css?v=story1"><script src="{asset}/about.js?v=story2" defer></script>' if key=='about' else ''}
+<link rel="stylesheet" href="{asset}/company.css?v=identity1">
+<script src="{asset}/site.js?v=media1" defer></script>{f'<link rel="stylesheet" href="{asset}/about.css?v=story1"><script src="{asset}/about.js?v=story2" defer></script>' if key=='about' else ''}
 {f'<link rel="stylesheet" href="{asset}/requests.css?v=1"><script src="{asset}/requests.js?v=1" defer></script>' if key in ('contact','careers') else ''}
 {f'<link rel="stylesheet" href="{asset}/projects.css?v=1"><script src="{asset}/projects.js?v=1" defer></script>'+chr(10) if key=='projects' else ''}</head>
 <body>
@@ -181,7 +194,7 @@ def render(lang,key,records):
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"{current}>{mark()}<span>{l['brand']}<small lang="en">{'ZNDCO' if rtl else 'ALHANA TRADING'}</small></span></a>
 <nav class="nav" aria-label="{l['nav']}">{nav}</nav>
-<div class="nav-controls">{langlink}{theme}<details class="mobile-menu"><summary>{n['menu']}</summary><nav aria-label="{l['nav']}">{nav}</nav></details></div>
+<div class="nav-controls">{langlink}{theme}<details class="mobile-menu"><summary>{n['menu']}</summary><nav aria-label="{l['nav']}">{mobile_nav}</nav></details></div>
 </div></header>
 <main id="main" tabindex="-1">
 <div class="dark">{crumb}<section class="wrap hero{' sub-hero' if sector else ''}{'' if stage else ' editorial-hero'}">
@@ -189,16 +202,17 @@ def render(lang,key,records):
 </section></div>
 <section class="wrap band{section_style}" id="{scope}"><h2>{record['section']}</h2><p class="section-intro">{record['intro']}</p>{section_list}</section>
 {editorial(key,lang)}
+{home_company(lang) if home else ""}
 {flow}
 </main>
 <footer class="dark site-foot"><div class="wrap">{footer}</div></footer>
 </body></html>
 '''
 
- if sector or key in ('about','contact','careers','projects'):
+ if sector or key in ('about','contact','careers','projects',*COMPANY_KEYS):
   main_start=rendered.index('<main id="main" tabindex="-1">')+len('<main id="main" tabindex="-1">')
   main_end=rendered.index('</main>',main_start)
-  rendered=rendered[:main_start]+(about_document(lang) if key=='about' else projects_document(lang,CARD_ART) if key=='projects' else sector_document(key,lang,record,CARD_ART[key]) if sector else request_document(key,lang,record))+rendered[main_end:]
+  rendered=rendered[:main_start]+(company_document(key,lang,mark,CARD_ART,{s:sectitle(records[s]) for s in SECTORS}) if key in COMPANY_KEYS else about_document(lang) if key=='about' else projects_document(lang,CARD_ART) if key=='projects' else sector_document(key,lang,record,CARD_ART[key]) if sector else request_document(key,lang,record))+rendered[main_end:]
  return rendered
 
 for lang in ('ar','en'):

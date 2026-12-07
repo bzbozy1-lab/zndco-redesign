@@ -18,7 +18,7 @@ class Page(HTMLParser):
    if key in d: self.refs.append(d[key])
   if tag=='link' and d.get('rel')=='alternate': self.alt=d['href']
 
-names=('index','about','sectors','catering','construction','logistics','fleet','hospitality','projects','careers','contact')
+names=('index','about','sectors','catering','construction','logistics','fleet','hospitality','projects','careers','contact','brand','news','achievements')
 urls=[f'{prefix}{name}.html' for prefix in ('','en/') for name in names]
 pages={root/url:Page(root/url) for url in urls}
 for path,page in pages.items():
