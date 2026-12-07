@@ -240,32 +240,59 @@
     travel.finished.then(dispose,dispose);
   };
 
-  // A compact wayfinding marker spans the document handoff, not the viewport.
-  const cue = (label, phase) => {
+  // Keep the two route stops in the same place across the document handoff.
+  const cleanLabel = value => String(value || '').replace(/\s+/g, ' ').trim();
+  const routeNames = {
+    'index': ['الرئيسية','Home'], 'about': ['من نحن','About'],
+    'sectors': ['القطاعات','Sectors'], 'projects': ['المشاريع','Projects'],
+    'catering': ['التموين الغذائي والإعاشة','Food catering'],
+    'construction': ['المقاولات والبنية التحتية','Construction & infrastructure'],
+    'logistics': ['الإمداد واللوجستيات','Supply & logistics'],
+    'fleet': ['المركبات والمعدات','Vehicles & equipment'],
+    'hospitality': ['الضيافة والتجزئة','Hospitality & retail'],
+    'careers': ['التوظيف','Careers'], 'contact': ['تواصل معنا','Contact'],
+    'brand': ['الهوية البصرية','Visual identity'], 'news': ['الأخبار','News'],
+    'achievements': ['الإنجازات','Achievements']
+  };
+  const routeLabel = value => {
+    const file = new URL(value).pathname.split('/').pop()?.replace(/\.html$/,'') || 'index';
+    return routeNames[file]?.[root.lang === 'ar' ? 0 : 1];
+  };
+  const cue = (from, to, phase) => {
+    const ar = root.lang === 'ar';
     const marker = document.createElement('div');
     marker.className = 'route-cue';
     marker.dataset.phase = phase;
-    marker.setAttribute('aria-hidden','true'); // The actual heading remains the accessible announcement.
-    const flag = document.createElement('span');
-    flag.className = 'route-cue__flag';
-    const copy = document.createElement('span');
-    copy.className = 'route-cue__copy';
-    const caption = document.createElement('span');
-    caption.className = 'route-cue__caption';
-    caption.textContent = root.lang === 'ar' ? 'الوجهة' : 'Destination';
-    const title = document.createElement('strong');
-    title.textContent = label;
-    copy.append(caption,title);
-    marker.append(flag,copy);
+    marker.setAttribute('aria-hidden','true'); // The document title remains the accessible announcement.
+    const stop = (role, caption, value) => {
+      const el = document.createElement('span');
+      el.className = 'route-stop route-stop--' + role;
+      const name = document.createElement('small');
+      name.textContent = caption;
+      const text = document.createElement('strong');
+      text.textContent = value;
+      el.append(name, text);
+      return el;
+    };
+    const glyph = svgNode('svg');
+    glyph.classList.add('route-cue__glyph');
+    glyph.setAttribute('viewBox','0 0 28 28');
+    glyph.setAttribute('focusable','false');
+    for (const [part,d] of [
+      ['frame','M3 10V5h6M19 23h6v-5'],
+      ['arrow','M8 14h12m-4-4 4 4-4 4'],
+      ['check','m8 14 4 4 8-9']
+    ]) {
+      const path=svgNode('path');
+      path.classList.add('route-cue__'+part);
+      path.setAttribute('d',d);
+      glyph.append(path);
+    }
+    const track = document.createElement('span');
+    track.className = 'route-cue__track';
+    marker.append(stop('from',ar?'من':'From',from), glyph, stop('to',ar?'إلى':'To',to), track);
     document.body.append(marker);
     return marker;
-  };
-  const cleanLabel = value => String(value || '').replace(/\s+/g, ' ').trim();
-  const destinationLabel = link => {
-    const text = cleanLabel(link.querySelector('h2,h3,.sector-card__title')?.textContent ||
-      link.getAttribute('aria-label') || link.textContent);
-    if (text && Array.from(text).length <= 68) return text;
-    return '';
   };
 
   const install = () => {
@@ -308,12 +335,13 @@
     addEventListener('hashchange',markTargets);
     if (arrival && heading) {
       if(arrival.kind==='page') {
-        const label = cleanLabel(heading.textContent);
-        if (label) arrivalCue = cue(label,'arrive');
+        const from = cleanLabel(arrival.fromLabel);
+        const label = routeLabel(current.href) || cleanLabel(heading.textContent);
+        if (from && label) arrivalCue = cue(from,label,'arrive');
         requestAnimationFrame(()=>{
           if(root.dataset.motionIn==='page') bridge(arrival.origin,heading);
         });
-        clearTimer = setTimeout(clearIn, 1180);
+        clearTimer = setTimeout(clearIn, 1420);
       } else clearTimer = setTimeout(clearIn, 1040);
     } else clearTimer = setTimeout(clearIn, 1550);
 
@@ -339,7 +367,8 @@
         origin={x:r.left+r.width/2,y:r.top+r.height/2,size:Math.min(r.width,r.height),
           w:innerWidth,h:innerHeight,sector:!!icon};
       }
-      try { sessionStorage.setItem(key, JSON.stringify({to:to.href,kind,time:Date.now(),origin})); }
+      const fromLabel = kind==='page' ? routeLabel(current.href) : undefined;
+      try { sessionStorage.setItem(key, JSON.stringify({to:to.href,kind,time:Date.now(),origin,fromLabel})); }
       catch { return; }
       event.preventDefault();
       clearIn();
@@ -351,10 +380,10 @@
       source=kind==='page' ? link : null;
       if(source) {
         source.dataset.motionSource='';
-        const label = destinationLabel(source);
-        if (label) departureCue = cue(label,'depart');
+        const label = routeLabel(to.href) || cleanLabel(source.getAttribute('aria-label') || source.textContent);
+        if (fromLabel && label) departureCue = cue(fromLabel,label,'depart');
       }
-      timer=setTimeout(go,kind==='page' ? 210 : 225);
+      timer=setTimeout(go,kind==='page' ? 220 : 225);
     }, {capture:true});
 
     reduce.addEventListener('change', event => {
