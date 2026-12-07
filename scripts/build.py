@@ -177,9 +177,9 @@ def render(lang,key,records):
 <title>{escape(title)}</title>
 <link rel="icon" href="{asset}/mark.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="{altlang}" href="{other}">
-<script src="{asset}/appearance.js?v=route7"></script>
+<script src="{asset}/appearance.js?v=cut8"></script>
 <link rel="stylesheet" href="{asset}/site.css?v=brand3">{f'<link rel="stylesheet" href="{asset}/sector-details.css">' if sector else ""}{f'<link rel="stylesheet" href="{asset}/catering.css?v=brand3">' if key=="catering" else ""}
-<link rel="stylesheet" href="{asset}/experience.css?v=route7">
+<link rel="stylesheet" href="{asset}/experience.css?v=cut8">
 <link rel="stylesheet" href="{asset}/visual-content.css?v=media4">
 <link rel="stylesheet" href="{asset}/company.css?v=identity1">
 <script src="{asset}/site.js?v=media1" defer></script>{f'<link rel="stylesheet" href="{asset}/about.css?v=story1"><script src="{asset}/about.js?v=story2" defer></script>' if key=='about' else ''}

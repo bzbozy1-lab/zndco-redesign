@@ -1,12 +1,7 @@
-# Page-to-page motion
+# Page-to-page motion: Diagonal Cut
 
-| Phase | Feedback |
-| --- | --- |
-| Select | The link marks the source and the route ribbon shows the current and next pages. |
-| Handoff | The same ribbon occupies the same corner in the next document. The rail completes and the arrow becomes a check. |
-| Arrival | The destination title opens in the reading direction, with the first paragraph and hero art following. |
-| Rest | The ribbon disappears; the page was usable throughout. |
+The opening section is the stage. Two counter-angled plates and a cyan seam move in on departure, then peel away from the destination hero in opposite directions. The destination title and hero art reveal with staggered, diagonal masks. A stationary header and the small route ribbon orient the reader. The plates never animate outside the hero; the lower page and navigation remain uncovered. Activity from below the fold does not scroll users back up before leaving.
 
-No navigation curtain or new animation library. Route names use the current Arabic or English locale. Internal anchors and downloads are native. Browser history and reduced-motion preferences leave the temporary elements clear. The existing entrance, language and theme sequences remain separate.
+References: [Federico Pian portfolio: diagonal type reveal](https://tympanus.net/codrops/2024/10/02/case-study-federico-pian-portfolio-2024/) and [layered clip-path page transitions](https://tympanus.net/codrops/2023/10/31/image-layer-animations-with-clip-path/). The geometry and palette come from the existing ZNDCO mark, not the reference artwork.
 
-Run `node scripts/check-motion.mjs` and `python scripts/check.py`.
+Reduced motion, downloads, links within a page and modified clicks remain native. The entrance, language and light/dark transitions use their existing separate sequences. Test with `node scripts/check-motion.mjs` and `python scripts/check.py`.

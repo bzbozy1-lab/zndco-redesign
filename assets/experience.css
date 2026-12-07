@@ -188,8 +188,8 @@ main>.dark a:focus-visible {outline-color:var(--hero-accent)}
   .route-cue[data-phase=arrive] .route-cue__arrow{animation:route-ribbon-arrow 120ms 470ms ease-out both}
   .route-cue[data-phase=arrive] .route-cue__check{animation:route-ribbon-check 240ms 510ms var(--ease-arrive) both}
   .route-cue[data-phase=arrive] .route-stop--to{animation:route-stop-land 630ms var(--ease-arrive) both}
-  [data-motion-in="page"]{--route-heading-crop:inset(-14% 38% -14% 0);--route-heading-x:-22px}
-  [dir=rtl][data-motion-in="page"]{--route-heading-crop:inset(-14% 0 -14% 38%);--route-heading-x:22px}
+  [data-motion-in="page"]{--route-heading-crop:polygon(0 -18%,44% -18%,26% 118%,0 118%);--route-heading-full:polygon(0 -18%,100% -18%,100% 118%,0 118%);--route-heading-x:clamp(-65px,-7vw,-27px)}
+  [dir=rtl][data-motion-in="page"]{--route-heading-crop:polygon(56% -18%,100% -18%,100% 118%,74% 118%);--route-heading-x:clamp(27px,7vw,65px)}
   [data-motion-out="page"] [data-route-heading]:not(:focus-within){animation:route-heading-depart 210ms ease-in both}
 }
 @keyframes route-ribbon-out{from{opacity:0;transform:translate(var(--cue-x),8px)}to{opacity:1;transform:none}}
@@ -218,17 +218,6 @@ html[lang=en] .lang-switch__track {--locale-position:100%;--locale-previous:0%;-
 }
 html[lang=ar] .lang-switch__ar,html[lang=en] .lang-switch__en {color:var(--mast-bg)}
 @media(max-width:420px){.nav-controls .lang-switch {width:64px}}
-.route-ink {position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:12;overflow:hidden}
-.route-ink path {fill:none;stroke:var(--signal);stroke-width:3.25;stroke-linecap:round;opacity:1}
-.route-badge {
-  position:fixed;display:grid;place-items:center;pointer-events:none;z-index:13;
-  border:1px solid var(--signal);box-shadow:0 4px 14px #0b101736;background:var(--mast-bg);color:var(--mast-accent);
-  transform-origin:center;will-change:transform
-}
-.route-badge svg {width:59%;height:59%;fill:currentColor}
-.route-target-hidden svg {opacity:0}
-
-.route-spark{fill:var(--signal);stroke:var(--surface);stroke-width:1.3}
 @media(prefers-reduced-motion:no-preference){
   [data-motion-source]{position:relative}
   [data-motion-source]::after{
@@ -238,7 +227,7 @@ html[lang=ar] .lang-switch__ar,html[lang=en] .lang-switch__en {color:var(--mast-
   [dir=rtl] [data-motion-source]::after{transform-origin:right}
   [data-motion-source] .sector-card__art svg{animation:route-depart-v5 150ms ease-out both}
   [data-motion-in="page"] [data-route-heading]{
-    position:relative;animation:route-title-v5 865ms cubic-bezier(.18,.72,.28,1) both
+    position:relative;animation:route-title-v5 860ms cubic-bezier(.16,.75,.22,1) both
   }
   [data-motion-in="page"] [data-route-heading]::after,
   [data-motion-in^="language-"] [data-route-heading]::after{
@@ -278,8 +267,8 @@ html[lang=ar] .lang-switch__ar,html[lang=en] .lang-switch__en {color:var(--mast-
 @keyframes route-depart-v5{to{transform:scale(1.18)}}
 @keyframes route-title-v5{
   0%{clip-path:var(--route-heading-crop);transform:translate(var(--route-heading-x),25px);opacity:.36}
-  64%{clip-path:inset(-14% 0);transform:translateY(-2px);opacity:1}
-  100%{clip-path:inset(-12% 0);transform:none;opacity:1}
+  64%{clip-path:var(--route-heading-full);transform:translateY(-2px);opacity:1}
+  100%{clip-path:var(--route-heading-full);transform:none;opacity:1}
 }
 @keyframes route-signature-v5{
   0%{transform:scaleX(0);opacity:0}
@@ -289,8 +278,8 @@ html[lang=ar] .lang-switch__ar,html[lang=en] .lang-switch__en {color:var(--mast-
 }
 @keyframes route-copy-v5{from{opacity:.06;transform:translateY(19px)}to{opacity:1;transform:none}}
 @keyframes route-media-v5{
-  from{clip-path:inset(0 0 24% 0 round 2px);transform:translateY(9px) scale(.98);opacity:.53}
-  to{clip-path:inset(0);transform:none;opacity:1}
+  from{clip-path:polygon(0 30%,100% 4%,100% 100%,0 100%);transform:translateY(23px) scale(.96);opacity:.44}
+  to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transform:none;opacity:1}
 }
 @keyframes locale-select-v5{
   0%{transform:translateX(var(--locale-position))}
@@ -314,4 +303,53 @@ html[lang=ar] .lang-switch__ar,html[lang=en] .lang-switch__en {color:var(--mast-
 @keyframes locale-detail-v5{
   from{opacity:.12;transform:translateX(var(--locale-copy))}
   to{opacity:1;transform:none}
+}
+
+
+/* The cut is drawn from the opposing angles in the ZNDCO mark.
+   Two planes peel away from a slit. Only the hero can contain their paint. */
+[data-route-cut]{position:relative}
+.route-cut{display:none;position:absolute;inset:0;z-index:8;overflow:hidden;contain:paint;pointer-events:none}
+.route-cut>span{position:absolute;inset:0;display:block;pointer-events:none}
+.route-cut__lead{
+  clip-path:polygon(0 0,56% 0,37% 100%,0 100%);
+  background:linear-gradient(105deg,#0b1c29 9%,#123848 43%,#00d1ec 68%);
+}
+.route-cut__trail{
+  clip-path:polygon(70% 0,100% 0,100% 100%,51% 100%);
+  background:linear-gradient(121deg,#0b1017 49%,#174454 57%,#0b202d 72%);
+}
+.route-cut__seam{
+  clip-path:polygon(57% 0,64% 0,45% 100%,38% 100%);
+  background:linear-gradient(101deg,#007987 33%,#00d1ec 53%,#a2eef4 58%,#147080 68%);
+}
+@media(prefers-reduced-motion:no-preference){
+  [data-route-cut] .route-cut{display:block}
+  [data-route-cut=arrive] .route-cut__lead{animation:cut-peel-lead 590ms cubic-bezier(.52,.08,.23,1) both}
+  [data-route-cut=arrive] .route-cut__trail{animation:cut-peel-trail 660ms 18ms cubic-bezier(.52,.08,.18,1) both}
+  [data-route-cut=arrive] .route-cut__seam{animation:cut-seam-arrive 650ms cubic-bezier(.5,.08,.2,1) both}
+  [data-route-cut=depart] .route-cut__lead{animation:cut-lead-depart 235ms cubic-bezier(.52,.07,.75,.31) both}
+  [data-route-cut=depart] .route-cut__trail{animation:cut-trail-depart 235ms cubic-bezier(.52,.07,.75,.31) both}
+  [data-route-cut=depart] .route-cut__seam{animation:cut-seam-depart 235ms ease-out both}
+  [dir=rtl] .route-cut{transform:scaleX(-1)}
+}
+@keyframes cut-peel-lead{
+  0%,14%{transform:translateX(0)}
+  100%{transform:translate(-102%,6%)}
+}
+@keyframes cut-peel-trail{
+  0%,19%{transform:translateX(0)}
+  100%{transform:translate(102%,-7%)}
+}
+@keyframes cut-seam-arrive{
+  0%{transform:translateX(0);opacity:.96}
+  27%{opacity:1}
+  68%{opacity:.8}
+  100%{transform:translate(87%,-17%);opacity:0}
+}
+@keyframes cut-lead-depart{from{transform:translate(-106%,6%)}to{transform:none}}
+@keyframes cut-trail-depart{from{transform:translate(106%,-7%)}to{transform:none}}
+@keyframes cut-seam-depart{from{transform:translateX(-70%);opacity:0}to{transform:none;opacity:.96}}
+@media(max-width:600px){
+ .route-cut__seam{clip-path:polygon(56% 0,66% 0,45% 100%,35% 100%)}
 }

@@ -12,23 +12,24 @@ class Element {
     this.style = {setProperty(){}, removeProperty(){}};
     this.classList = {add() {}};
   }
-  append(...children) { this.children.push(...children); }
+  append(...children) { this.children.push(...children); for(const child of children) child.parentElement = this; }
   remove() { this.removed = true; }
   querySelector() { return null; }
   closest() { return null; }
   addEventListener() {}
   setAttribute() {}
-  removeAttribute() {}
+  removeAttribute(name) { if (name === "data-route-cut") delete this.dataset.routeCut; }
   getAttribute() { return null; }
   hasAttribute() { return false; }
   matches() { return false; }
-  getBoundingClientRect() { return {left:8,top:10,width:80,height:40}; }
+  getBoundingClientRect() { return {left:8,top:10,width:80,height:40,bottom:50}; }
 }
 function browser(file,{reduced=false,storage=new Map()}={}) {
   const lang = file.startsWith('en/') ? 'en' : 'ar';
   const root = Object.assign(new Element('html'),{lang,dir:lang==='ar'?'rtl':'ltr'});
   const body = new Element('body');
   const heading = new Element('h1'); heading.textContent = 'Heading';
+  const stage = new Element('section'); heading.closest = q => q.includes('.company-top') ? stage : null;
   const handlers = {}, events = {}, timers = new Map(), assigned=[];
   let id=0;
   const location={href:base+file,pathname:'/zndco-redesign/'+file,hash:'',assign:url=>assigned.push(url)};
@@ -48,7 +49,7 @@ function browser(file,{reduced=false,storage=new Map()}={}) {
     requestAnimationFrame:fn=>fn(),innerWidth:1280,innerHeight:900
   });
   handlers.DOMContentLoaded();
-  return {root,body,storage,timers,events,assigned,click:(file,props={})=>{
+  return {root,body,stage,storage,timers,events,assigned,click:(file,props={})=>{
     const anchor = new Element('a');
     anchor.href=base+file;
     let prevented=false;
@@ -63,17 +64,22 @@ assert.equal(b.click('brand.html'),true);
 assert.equal(b.root.dataset.motionOut,'page');
 assert.deepEqual(labels(b.body.children[0]),['الرئيسية','الهوية البصرية']);
 assert.equal(b.body.children[0].dataset.phase,'depart');
+assert.equal(b.stage.dataset.routeCut,'depart');
+assert.equal(b.stage.children[0].children.length,3);
 assert.equal(b.assigned.length,0);
-[...b.timers.values()].find(x=>x.ms===220).fn();
+[...b.timers.values()].find(x=>x.ms===235).fn();
 assert.deepEqual(b.assigned,[base+'brand.html']);
 const landing=browser('brand.html',{storage:b.storage});
 assert.equal(landing.root.dataset.motionIn,'page');
 assert.equal(landing.body.children[0].dataset.phase,'arrive');
+assert.equal(landing.stage.dataset.routeCut,'arrive');
 assert.deepEqual(labels(landing.body.children[0]),labels(b.body.children[0]));
 assert.equal(b.storage.has(key),false);
 landing.events.pageshow({persisted:true});
 assert.equal(landing.root.dataset.motionIn,undefined);
 assert.equal(landing.body.children[0].removed,true);
+assert.equal(landing.stage.dataset.routeCut,undefined);
+assert.equal(landing.stage.children[0].removed,true);
 
 const english=browser('en/news.html');
 assert(english.click('en/achievements.html'));
@@ -82,6 +88,7 @@ const language=browser('brand.html');
 assert(language.click('en/brand.html'));
 assert.equal(language.root.dataset.motionOut,'language-en');
 assert.equal(language.body.children.length,0);
+assert.equal(language.stage.children.length,0);
 assert.equal(browser('news.html',{reduced:true}).click('brand.html'),false);
 assert.equal(browser('news.html').click('brand.html',{ctrlKey:true}),false);
 assert.equal(browser('news.html').click('news.html#contact'),false);

@@ -125,7 +125,7 @@
   const pathLang = url => /\/en\/[^/]*$/.test(url.pathname) ? 'en' : 'ar';
   const current = new URL(location.href);
   const kinds = new Set(['page','language-ar','language-en']);
-  let ready = false, destination, timer, arrival, cleanupBridge, source, departureCue, arrivalCue;
+  let ready = false, destination, timer, arrival, cutLayer, source, departureCue, arrivalCue;
   try {
     const pending = JSON.parse(sessionStorage.getItem(key));
     sessionStorage.removeItem(key);
@@ -148,7 +148,14 @@
     ready = true;
   } catch {}
 
+  const clearCut = () => {
+    if (!cutLayer) return;
+    cutLayer.parentElement?.removeAttribute('data-route-cut');
+    cutLayer.remove();
+    cutLayer = undefined;
+  };
   const clearOut = () => {
+    clearCut();
     source?.removeAttribute('data-motion-source');
     departureCue?.remove();
     departureCue = undefined;
@@ -165,79 +172,25 @@
   };
 
   const svgNode = name => document.createElementNS('http://www.w3.org/2000/svg', name);
-  const bridge = (origin, heading) => {
-    if (!origin || current.hash || !heading?.animate || reduce.matches) return;
-    const {x,y,size,w,h,sector} = origin;
-    if (![x,y,size,w,h].every(Number.isFinite) || x<0 || y<0 || x>w || y>h ||
-        Math.abs(innerWidth-w)>56 || Math.abs(innerHeight-h)>110) return;
-    const seal = sector ? document.querySelector('.sd-seal,.ct-seal') : null;
-    const target = (seal ?? heading).getBoundingClientRect();
-    const finalX = seal ? target.left + target.width / 2
-      : root.dir === 'rtl' ? target.right - 8 : target.left + 8;
-    const finalY = seal ? target.top + target.height / 2 : target.bottom + 3;
-    if (finalY<0 || finalY>innerHeight-6) return;
-    const bend = Math.round(x + (finalX-x)*.67);
-    const ink = svgNode('svg');
-    ink.classList.add('route-ink');
-    ink.setAttribute('aria-hidden','true');
-    ink.setAttribute('focusable','false');
-    const path = svgNode('path');
-    path.setAttribute('d','M'+x+','+y+' C'+bend+','+y+' '+bend+','+finalY+' '+finalX+','+finalY);
-    path.setAttribute('pathLength','100');
-    ink.append(path);
-    document.body.append(ink);
-    const travel = path.animate([
-      {strokeDasharray:'1 100',strokeDashoffset:'0',opacity:.36},
-      {strokeDasharray:'56 100',strokeDashoffset:'0',opacity:1,offset:.35},
-      {strokeDasharray:'42 100',strokeDashoffset:'-54',opacity:.88,offset:.72},
-      {strokeDasharray:'2 100',strokeDashoffset:'-98',opacity:0}
-    ], {duration:785,easing:'cubic-bezier(.22,.62,.31,1)',fill:'both'});
-    const spark=svgNode('circle');
-    spark.setAttribute('r','4.5');
-    spark.classList.add('route-spark');
-    ink.append(spark);
-    const length=path.getTotalLength();
-    const trace=Array.from({length:19},(_,i)=>{
-      const t=i/18, point=path.getPointAtLength(length*t);
-      return {transform:'translate('+point.x+'px,'+point.y+'px)',opacity:i===18?0:1};
-    });
-    const sweep=spark.animate(trace,{duration:660,easing:'cubic-bezier(.22,.62,.31,1)',fill:'both'});
-    let badge, flight;
-    if (seal) {
-      const mark = seal.querySelector('svg');
-      if(mark) {
-        const square = Math.max(25, Math.min(target.width, target.height));
-        const scale = Math.max(.88,Math.min(1.42,size/square));
-        const start = 'translate('+ (x-finalX)+'px,'+(y-finalY)+'px) scale('+scale+')';
-        const mid = 'translate('+ ((x-finalX)*.24)+'px,'+((y-finalY)*.27-13)+'px) scale(1.03)';
-        badge = document.createElement('span');
-        badge.className='route-badge';
-        badge.setAttribute('aria-hidden','true');
-        Object.assign(badge.style,{left:(finalX-square/2)+'px',top:(finalY-square/2)+'px',width:square+'px',height:square+'px',
-          background:getComputedStyle(seal).backgroundColor,color:getComputedStyle(seal).color});
-        const icon = mark.cloneNode(true);
-        const originalPaths = mark.querySelectorAll('path');
-        icon.querySelectorAll('path').forEach((p,i)=>{p.style.fill=getComputedStyle(originalPaths[i]).fill});
-        badge.append(icon);
-        document.body.append(badge);
-        seal.classList.add('route-target-hidden');
-        flight=badge.animate([{transform:start,opacity:.94},{transform:mid,opacity:1,offset:.62},
-          {transform:'translate(0,0) scale(1)',opacity:1,offset:.88},{transform:'none',opacity:0}],
-          {duration:720,easing:'cubic-bezier(.22,.7,.3,1)',fill:'both'});
-        flight.finished.then(()=>seal.classList.remove('route-target-hidden'),()=>{});
-      }
+  // The angled planes are clipped by the opening section, never by the viewport.
+  const stageCut = phase => {
+    if (reduce.matches || (phase === 'arrive' && current.hash)) return;
+    const h1 = document.querySelector('main h1');
+    const stage = h1?.closest('.company-top,.sd-mast,.ct-opening,.ab-lead,.rq-head,.proj-lead,main > .dark');
+    if (!stage) return;
+    const bounds = stage.getBoundingClientRect();
+    if (bounds.bottom < 32 || bounds.top >= innerHeight) return;
+    clearCut();
+    stage.dataset.routeCut = phase;
+    cutLayer = document.createElement('div');
+    cutLayer.className = 'route-cut';
+    cutLayer.setAttribute('aria-hidden','true');
+    for (const part of ['lead','trail','seam']) {
+      const pane = document.createElement('span');
+      pane.className = 'route-cut__' + part;
+      cutLayer.append(pane);
     }
-    const dispose = () => {
-      seal?.classList.remove('route-target-hidden');
-      flight?.cancel();
-      travel.cancel();
-      sweep.cancel();
-      badge?.remove();
-      ink.remove();
-      cleanupBridge=undefined;
-    };
-    cleanupBridge=dispose;
-    travel.finished.then(dispose,dispose);
+    stage.append(cutLayer);
   };
 
   // Keep the two route stops in the same place across the document handoff.
@@ -302,7 +255,7 @@
     const clearIn = () => {
       clearTimeout(clearTimer);
       delete root.dataset.motionIn;
-      cleanupBridge?.();
+      clearCut();
       arrivalCue?.remove();
       arrivalCue = undefined;
     };
@@ -325,8 +278,8 @@
       if(detail) detail.dataset.routeCopy='';
       const extras=detail?.nextElementSibling ?? copy;
       if(extras?.matches('.actions,.sd-actions,.ct-actions')) extras.dataset.routeActions='';
-      const hero=heading.closest('.hero,.sd-hero,.ct-hero,.company-hero');
-      const media=hero?.querySelector('.stage,.sd-figure,.ct-photo,.company-hero__art');
+      const hero=heading.closest('.hero,.sd-hero,.ct-hero,.company-hero,.rq-hero,.ab-hero');
+      const media=hero?.querySelector('.stage,.sd-figure,.ct-photo,.company-hero__art,.ab-cover,aside,.proj-jump');
       if(media) media.dataset.routeMedia='';
       return heading;
     };
@@ -338,9 +291,7 @@
         const from = cleanLabel(arrival.fromLabel);
         const label = routeLabel(current.href) || cleanLabel(heading.textContent);
         if (from && label) arrivalCue = cue(from,label,'arrive');
-        requestAnimationFrame(()=>{
-          if(root.dataset.motionIn==='page') bridge(arrival.origin,heading);
-        });
+        stageCut('arrive');
         clearTimer = setTimeout(clearIn, 1420);
       } else clearTimer = setTimeout(clearIn, 1040);
     } else clearTimer = setTimeout(clearIn, 1550);
@@ -348,7 +299,7 @@
     document.addEventListener('click', event => {
       if (event.target.closest?.('.theme-toggle')) {
         if (root.dataset.motionIn === 'page') clearIn();
-        else cleanupBridge?.();
+        else clearCut();
         return;
       }
       if (!ready || reduce.matches || event.defaultPrevented || event.button !== 0 ||
@@ -360,15 +311,8 @@
           to.pathname === location.pathname || !/\.html$/.test(to.pathname)) return;
       if (destination) { event.preventDefault(); return; }
       const kind = pathLang(current) === pathLang(to) ? 'page' : 'language-' + pathLang(to);
-      let origin;
-      if(kind==='page'){
-        const icon=link.querySelector('[data-pictogram]');
-        const r=(icon??link).getBoundingClientRect();
-        origin={x:r.left+r.width/2,y:r.top+r.height/2,size:Math.min(r.width,r.height),
-          w:innerWidth,h:innerHeight,sector:!!icon};
-      }
       const fromLabel = kind==='page' ? routeLabel(current.href) : undefined;
-      try { sessionStorage.setItem(key, JSON.stringify({to:to.href,kind,time:Date.now(),origin,fromLabel})); }
+      try { sessionStorage.setItem(key, JSON.stringify({to:to.href,kind,time:Date.now(),fromLabel})); }
       catch { return; }
       event.preventDefault();
       clearIn();
@@ -382,8 +326,9 @@
         source.dataset.motionSource='';
         const label = routeLabel(to.href) || cleanLabel(source.getAttribute('aria-label') || source.textContent);
         if (fromLabel && label) departureCue = cue(fromLabel,label,'depart');
+        stageCut('depart');
       }
-      timer=setTimeout(go,kind==='page' ? 220 : 225);
+      timer=setTimeout(go,kind==='page' ? 235 : 225);
     }, {capture:true});
 
     reduce.addEventListener('change', event => {
