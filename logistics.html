@@ -7,11 +7,53 @@
 <title>الإمداد واللوجستيات | زند الهنا</title>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="en" href="en/logistics.html">
-<script src="assets/appearance.js?v=cut8"></script>
-<link rel="stylesheet" href="assets/site.css?v=brand3"><link rel="stylesheet" href="assets/sector-details.css">
-<link rel="stylesheet" href="assets/experience.css?v=cut8">
-<link rel="stylesheet" href="assets/visual-content.css?v=media4">
-<link rel="stylesheet" href="assets/company.css?v=identity1">
+<link rel="preload" href="assets/kufi-800.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Inline first-paint settings. Interactive behavior is loaded with defer. */
+(() => {
+  const root = document.documentElement;
+  let theme;
+  try { theme = localStorage.getItem('zndco-theme'); } catch {}
+  root.dataset.theme = (theme === 'light' || theme === 'dark') ? theme :
+    matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.content = root.dataset.theme === 'dark' ? '#0b1017' : '#f8faf9';
+
+  const normalize = value => {
+    try {
+      const url = new URL(value);
+      return url.origin + url.pathname.replace(/\/index\.html$/, '/') + url.search + url.hash;
+    } catch { return null; }
+  };
+  const current = new URL(location.href);
+  const state = {ready:false, arrival:null};
+  try {
+    const pending = JSON.parse(sessionStorage.getItem('zndco-motion-v5'));
+    sessionStorage.removeItem('zndco-motion-v5');
+    const first = !sessionStorage.getItem('zndco-welcome-seen-v2');
+    sessionStorage.setItem('zndco-welcome-seen-v2','1');
+    let internal = false;
+    try { internal = new URL(document.referrer).origin === current.origin; } catch {}
+    const nav = performance.getEntriesByType('navigation')[0]?.type;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (normalize(pending?.to) === normalize(current.href) &&
+          Date.now() - pending.time < 45000 &&
+          ['page','language-ar','language-en'].includes(pending.kind)) {
+        state.arrival = pending;
+        root.dataset.motionIn = pending.kind;
+      } else if (nav !== 'back_forward' && !current.hash &&
+                 (first || !internal || nav === 'reload') && /\/(?:index\.html)?$/.test(current.pathname)) {
+        root.dataset.motionIn = 'entry';
+      }
+    }
+    state.ready = true;
+  } catch {}
+  window.zndcoFirstPaint = state;
+})();
+</script>
+<script src="assets/appearance.js?v=polish1" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=polish1"><link rel="stylesheet" href="assets/sector-details.css">
+<link rel="stylesheet" href="assets/runtime.css?v=6883961d83cd">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"selector_matches":".top a[href$='.html']:not([download]):not([target]), .sector-cards a[href$='.html']:not([download]):not([target]), .company-related a[href$='.html']:not([download]):not([target])"}]},"eagerness":"moderate"}]}</script>
 <script src="assets/site.js?v=media1" defer></script>
 
 </head>
@@ -34,14 +76,14 @@
    <p>نتولى توريد المواد وتخزينها ونقلها، وننسّق معكم مواعيد الاستلام والتسليم.</p>
    <div class="sd-actions"><a class="sd-button" href="#contact">استفسار توريد أو شحن</a><a class="sd-text-link" href="#scope">استكشف الخدمات</a></div>
   </div>
-  <figure class="sd-figure sd-figure--photo"><img src="assets/media/warehouse-handling.webp?v=3" srcset="assets/media/warehouse-handling-640.webp?v=3 640w, assets/media/warehouse-handling.webp?v=3 1536w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, 46vw" width="1536" height="1024" fetchpriority="high" alt="رافعة شوكية تنقل حمولة بين رفوف المستودع"></figure>
+  <figure class="sd-figure sd-figure--photo"><img src="assets/media/warehouse-handling.webp?v=3" srcset="assets/media/warehouse-handling-480.webp 480w, assets/media/warehouse-handling-640.webp?v=3 640w, assets/media/warehouse-handling-800.webp 800w, assets/media/warehouse-handling.webp?v=3 1536w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, (max-width: 1300px) 46vw, 590px" width="1536" height="1024" fetchpriority="high" decoding="async" alt="رافعة شوكية تنقل حمولة بين رفوف المستودع"></figure>
  </section>
 </div><section id="scope" class="wrap sd-scope">
  <header class="sd-scope__intro"><h2>خدمات سلسلة الإمداد</h2><p>أخبرنا بنوع المواد وأين نستلمها وأين نسلّمها.</p></header>
  <ul class="sd-list"><li class="sd-item"><span class="sd-item__tag">التوريد</span><div><h3>التوريد والإمداد</h3><p>ننسّق توريد المواد بالكميات والمواصفات المطلوبة.</p></div></li><li class="sd-item"><span class="sd-item__tag">النقل والتسليم</span><div><h3>النقل والشحن</h3><p>نرتّب استلام الشحنة ونقلها وتسليمها وفق المسار والموعد المتفق عليهما.</p></div></li><li class="sd-item"><span class="sd-item__tag">التنسيق</span><div><h3>إدارة سلسلة الإمداد</h3><p>ننسّق التوريد والتخزين والمناولة والنقل ضمن طلب واحد.</p></div></li><li class="sd-item"><span class="sd-item__tag">التخزين</span><div><h3>التخزين ومناولة المواد</h3><p>نساعد في تخزين المواد ومناولتها، ونرتّب النقل عند الحاجة.</p></div></li></ul>
-</section><section class="v-editorial" id="yard"><div class="wrap band"><header class="v-editorial__intro"><h2>ساحة اللوجستيات والعمليات</h2><p>نستخدم الساحة للتخزين وتجهيز المركبات، ولتنسيق أعمال الصيانة والنقل.</p></header><div class="v-grid v-grid--2"><article class="v-card v-card--operations-yard"><figure><img src="assets/media/operations-yard.webp?v=4" srcset="assets/media/operations-yard-640.webp?v=4 640w, assets/media/operations-yard.webp?v=4 1016w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, 46vw" width="1016" height="760" loading="lazy" decoding="async" alt="صورة توضيحية: شاحنات مسطحة ومنصات تحميل أمام مستودع"></figure><div class="v-card__copy"><h3>تجهيز المركبات والمعدات</h3><p>نخزّن المعدات في الساحة، ونجهّز المركبات فيها قبل إرسالها إلى المشاريع أو للصيانة.</p></div></article><article class="v-card v-card--warehouse-handling"><figure><img src="assets/media/warehouse-handling.webp?v=3" srcset="assets/media/warehouse-handling-640.webp?v=3 640w, assets/media/warehouse-handling.webp?v=3 1536w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, 46vw" width="1536" height="1024" loading="lazy" decoding="async" alt="رافعة شوكية تنقل حمولة بين رفوف المستودع"></figure><div class="v-card__copy"><h3>التخزين ومناولة المواد</h3><p>نرتّب تخزين المواد ومناولتها بحسب مواعيد الاستلام والتسليم.</p></div></article></div></div></section><section class="v-editorial" id="site-support"><div class="wrap band"><header class="v-editorial__intro"><h2>دعم تشغيل المواقع</h2></header><div class="v-grid v-grid--2"><article class="v-card v-card--facility-team"><figure><img src="assets/media/facility-team.webp?v=3" srcset="assets/media/facility-team-640.webp?v=3 640w, assets/media/facility-team.webp?v=3 760w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, 46vw" width="760" height="505" loading="lazy" decoding="async" alt="فريق تشغيل يتفقد مرفقًا خدميًا"></figure><div class="v-card__copy"><h3>فرق العمل للمواقع</h3><p>نوفر العاملين والفريق الإداري بحسب المهارات التي يحتاجها الموقع.</p></div></article><article class="v-card v-card--workshop-bays"><figure><img src="assets/media/workshop-bays.webp?v=4" srcset="assets/media/workshop-bays-640.webp?v=4 640w, assets/media/workshop-bays.webp?v=4 1016w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, 46vw" width="1016" height="760" loading="lazy" decoding="async" alt="صورة توضيحية: رافعتان حمراوان ومركبة بيك أب في ورشة صيانة"></figure><div class="v-card__copy"><h3>إسناد المرافق والمواقع</h3><p>نساعد في تشغيل المرافق وننسّق المعدات والمركبات وخدمات الورش عند الحاجة.</p><a href="fleet.html#workshop">خدمات الورش</a></div></article></div></div></section><section id="contact" class="sd-contact">
+</section><section class="v-editorial" id="yard"><div class="wrap band"><header class="v-editorial__intro"><h2>ساحة اللوجستيات والعمليات</h2><p>نستخدم الساحة للتخزين وتجهيز المركبات، ولتنسيق أعمال الصيانة والنقل.</p></header><div class="v-grid v-grid--2"><article class="v-card v-card--operations-yard"><figure><img src="assets/media/operations-yard.webp?v=4" srcset="assets/media/operations-yard-480.webp 480w, assets/media/operations-yard-640.webp?v=4 640w, assets/media/operations-yard.webp?v=4 1016w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, (max-width: 1300px) 46vw, 590px" width="1016" height="760" loading="lazy" decoding="async" fetchpriority="low" alt="صورة توضيحية: شاحنات مسطحة ومنصات تحميل أمام مستودع"></figure><div class="v-card__copy"><h3>تجهيز المركبات والمعدات</h3><p>نخزّن المعدات في الساحة، ونجهّز المركبات فيها قبل إرسالها إلى المشاريع أو للصيانة.</p></div></article><article class="v-card v-card--warehouse-handling"><figure><img src="assets/media/warehouse-handling.webp?v=3" srcset="assets/media/warehouse-handling-480.webp 480w, assets/media/warehouse-handling-640.webp?v=3 640w, assets/media/warehouse-handling-800.webp 800w, assets/media/warehouse-handling.webp?v=3 1536w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, (max-width: 1300px) 46vw, 590px" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="low" alt="رافعة شوكية تنقل حمولة بين رفوف المستودع"></figure><div class="v-card__copy"><h3>التخزين ومناولة المواد</h3><p>نرتّب تخزين المواد ومناولتها بحسب مواعيد الاستلام والتسليم.</p></div></article></div></div></section><section class="v-editorial" id="site-support"><div class="wrap band"><header class="v-editorial__intro"><h2>دعم تشغيل المواقع</h2></header><div class="v-grid v-grid--2"><article class="v-card v-card--facility-team"><figure><img src="assets/media/facility-team.webp?v=3" srcset="assets/media/facility-team-640.webp?v=3 640w, assets/media/facility-team.webp?v=3 760w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, (max-width: 1300px) 46vw, 590px" width="760" height="505" loading="lazy" decoding="async" fetchpriority="low" alt="فريق تشغيل يتفقد مرفقًا خدميًا"></figure><div class="v-card__copy"><h3>فرق العمل للمواقع</h3><p>نوفر العاملين والفريق الإداري بحسب المهارات التي يحتاجها الموقع.</p></div></article><article class="v-card v-card--workshop-bays"><figure><img src="assets/media/workshop-bays.webp?v=4" srcset="assets/media/workshop-bays-640.webp?v=4 640w, assets/media/workshop-bays.webp?v=4 1016w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, (max-width: 1300px) 46vw, 590px" width="1016" height="760" loading="lazy" decoding="async" fetchpriority="low" alt="صورة توضيحية: رافعتان حمراوان ومركبة بيك أب في ورشة صيانة"></figure><div class="v-card__copy"><h3>إسناد المرافق والمواقع</h3><p>نساعد في تشغيل المرافق وننسّق المعدات والمركبات وخدمات الورش عند الحاجة.</p><a href="fleet.html#workshop">خدمات الورش</a></div></article></div></div></section><section id="contact" class="sd-contact">
 <div class="wrap sd-contact__box"><div><h2>ما الذي تحتاج إلى توريده أو نقله؟</h2><p>أخبرنا بنوع المواد وكميتها ومكان الاستلام ووجهة التسليم.</p></div>
 <div class="sd-actions"><a class="sd-button" href="contact.html?service=logistics#scope">جهّز طلب مشروع</a><a class="sd-text-link" href="tel:+966534000400">اتصل بنا</a></div></div></section>
 <div class="wrap sd-return"><a href="sectors.html">جميع القطاعات</a></div></div></main>
-<footer class="dark site-foot"><div class="wrap"><a class="site-foot__name" href="index.html"><svg class="foot-mark" aria-hidden="true" viewBox="-8 -8 88 86"><g class="a"><path d="M32.8 2.6C36.3-.9 41.6-.8 45.1 2.7L51.3 8.9C44 8.7 38.3 11.5 33.4 16.4L13.6 36.2L21 43.6L32.8 31.8L29.7 45.7C28.1 53 21 56.2 15.7 51L3.5 38.8C.2 35.5.2 30.2 3.5 26.9Z" fill="#00d1ec"/></g><g class="b"><path d="M32.8 2.6C36.3-.9 41.6-.8 45.1 2.7L51.3 8.9C44 8.7 38.3 11.5 33.4 16.4L13.6 36.2L21 43.6L32.8 31.8L29.7 45.7C28.1 53 21 56.2 15.7 51L3.5 38.8C.2 35.5.2 30.2 3.5 26.9Z" fill="#f8faf9" transform="translate(72 70) rotate(180)"/></g></svg>زند الهنا</a><nav aria-label="أخبار الشركة وهويتها"><a href="brand.html">الهوية البصرية</a><a href="news.html">الأخبار</a><a href="achievements.html">الإنجازات</a></nav></div></footer>
+<footer class="dark site-foot"><div class="wrap"><a class="site-foot__name" href="index.html"><svg class="foot-mark" aria-hidden="true" viewBox="-8 -8 88 86"><g class="a"><path d="M32.8 2.6C36.3-.9 41.6-.8 45.1 2.7L51.3 8.9C44 8.7 38.3 11.5 33.4 16.4L13.6 36.2L21 43.6L32.8 31.8L29.7 45.7C28.1 53 21 56.2 15.7 51L3.5 38.8C.2 35.5.2 30.2 3.5 26.9Z" fill="currentColor"/></g><g class="b"><path d="M32.8 2.6C36.3-.9 41.6-.8 45.1 2.7L51.3 8.9C44 8.7 38.3 11.5 33.4 16.4L13.6 36.2L21 43.6L32.8 31.8L29.7 45.7C28.1 53 21 56.2 15.7 51L3.5 38.8C.2 35.5.2 30.2 3.5 26.9Z" fill="currentColor" transform="translate(72 70) rotate(180)"/></g></svg><span>زند الهنا<small>ZNDCO</small></span></a><nav aria-label="أخبار الشركة وهويتها"><a href="brand.html">الهوية البصرية</a><a href="news.html">الأخبار</a><a href="achievements.html">الإنجازات</a></nav></div></footer>
 </body></html>

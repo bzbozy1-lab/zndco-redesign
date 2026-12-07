@@ -104,6 +104,6 @@ def company_document(key,lang,mark,card_art,sector_labels):
   if listing: body=f'<div class="wrap band"><ul class="company-entries">{listing}</ul></div>'
   else:
    a,b,c,href=d[key+'_empty']
-   body=f'<section class="wrap company-empty company-empty--{key}"><div><h2>{a}</h2><p>{b}</p><a href="{href}" class="text-link">{c}{ARROW}</a></div></section>'
+   body=f'<section class="wrap company-empty company-empty--{key}"><div><div class="company-empty__signature">{mark("editorial-mark",mono=True)}<h2>{a}</h2></div><p>{b}</p><a href="{href}" class="text-link">{c}{ARROW}</a></div></section>'
  sib=''.join(arrow_link(k,lang) for k in KEYS if k!=key)
  return out+body+f'<nav class="mist company-related" aria-label="{d["related"]}" id="contact"><div class="wrap"><p>{d["related"]}</p>{sib}<a class="text-link" href="contact.html">{d["contact"]}{ARROW}</a></div></nav>'

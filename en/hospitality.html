@@ -7,11 +7,53 @@
 <title>Hospitality &amp; retail | ZNDCO</title>
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="ar" href="../hospitality.html">
-<script src="../assets/appearance.js?v=cut8"></script>
-<link rel="stylesheet" href="../assets/site.css?v=brand3"><link rel="stylesheet" href="../assets/sector-details.css">
-<link rel="stylesheet" href="../assets/experience.css?v=cut8">
-<link rel="stylesheet" href="../assets/visual-content.css?v=media4">
-<link rel="stylesheet" href="../assets/company.css?v=identity1">
+
+<script>/* Inline first-paint settings. Interactive behavior is loaded with defer. */
+(() => {
+  const root = document.documentElement;
+  let theme;
+  try { theme = localStorage.getItem('zndco-theme'); } catch {}
+  root.dataset.theme = (theme === 'light' || theme === 'dark') ? theme :
+    matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.content = root.dataset.theme === 'dark' ? '#0b1017' : '#f8faf9';
+
+  const normalize = value => {
+    try {
+      const url = new URL(value);
+      return url.origin + url.pathname.replace(/\/index\.html$/, '/') + url.search + url.hash;
+    } catch { return null; }
+  };
+  const current = new URL(location.href);
+  const state = {ready:false, arrival:null};
+  try {
+    const pending = JSON.parse(sessionStorage.getItem('zndco-motion-v5'));
+    sessionStorage.removeItem('zndco-motion-v5');
+    const first = !sessionStorage.getItem('zndco-welcome-seen-v2');
+    sessionStorage.setItem('zndco-welcome-seen-v2','1');
+    let internal = false;
+    try { internal = new URL(document.referrer).origin === current.origin; } catch {}
+    const nav = performance.getEntriesByType('navigation')[0]?.type;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (normalize(pending?.to) === normalize(current.href) &&
+          Date.now() - pending.time < 45000 &&
+          ['page','language-ar','language-en'].includes(pending.kind)) {
+        state.arrival = pending;
+        root.dataset.motionIn = pending.kind;
+      } else if (nav !== 'back_forward' && !current.hash &&
+                 (first || !internal || nav === 'reload') && /\/(?:index\.html)?$/.test(current.pathname)) {
+        root.dataset.motionIn = 'entry';
+      }
+    }
+    state.ready = true;
+  } catch {}
+  window.zndcoFirstPaint = state;
+})();
+</script>
+<script src="../assets/appearance.js?v=polish1" defer></script>
+<link rel="stylesheet" href="../assets/site.css?v=polish1"><link rel="stylesheet" href="../assets/sector-details.css">
+<link rel="stylesheet" href="../assets/runtime.css?v=6883961d83cd">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"selector_matches":".top a[href$='.html']:not([download]):not([target]), .sector-cards a[href$='.html']:not([download]):not([target]), .company-related a[href$='.html']:not([download]):not([target])"}]},"eagerness":"moderate"}]}</script>
 <script src="../assets/site.js?v=media1" defer></script>
 
 </head>
@@ -34,14 +76,14 @@
    <p>We run restaurants, cafés and retail outlets, and provide hospitality for organisations and events.</p>
    <div class="sd-actions"><a class="sd-button" href="#contact">Hospitality and retail enquiry</a><a class="sd-text-link" href="#scope">Explore the services</a></div>
   </div>
-  <figure class="sd-figure sd-figure--photo"><img src="../assets/media/cafe-interior.webp?v=3" srcset="../assets/media/cafe-interior-640.webp?v=3 640w, ../assets/media/cafe-interior.webp?v=3 1536w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, 46vw" width="1536" height="1024" fetchpriority="high" alt="Café interior with warm finishes"></figure>
+  <figure class="sd-figure sd-figure--photo"><img src="../assets/media/cafe-interior.webp?v=3" srcset="../assets/media/cafe-interior-480.webp 480w, ../assets/media/cafe-interior-640.webp?v=3 640w, ../assets/media/cafe-interior-800.webp 800w, ../assets/media/cafe-interior.webp?v=3 1536w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, (max-width: 1300px) 46vw, 590px" width="1536" height="1024" fetchpriority="high" decoding="async" alt="Café interior with warm finishes"></figure>
  </section>
 </div><section id="scope" class="wrap sd-scope">
  <header class="sd-scope__intro"><h2>Hospitality brands and activities</h2><p>From Al Waha Restaurant and Hana Café to gift and retail outlets.</p></header>
  <ul class="sd-list"><li id="alwaha" class="sd-item"><span class="sd-item__tag">Restaurant</span><div><h3>Al Waha Restaurant</h3><p>A restaurant operated by ZNDCO.</p></div></li><li id="hana" class="sd-item"><span class="sd-item__tag">Café</span><div><h3>Hana Café</h3><p>The ZNDCO café brand.</p></div></li><li id="bazaar" class="sd-item"><span class="sd-item__tag">Retail</span><div><h3>Bazaars and gifts</h3><p>Retail outlets for gifts and decorative items.</p></div></li><li class="sd-item"><span class="sd-item__tag">Catering</span><div><h3>Food catering</h3><p>We prepare meals for organisations, supply meals under contract and cater for events.</p><a class="sd-detail-link" href="catering.html">Catering services</a></div></li></ul>
-</section><section class="v-editorial" id="oasis"><div class="wrap band"><header class="v-editorial__intro"><h2>Oasis Plaza and commercial operations</h2><p>Oasis Plaza is home to food, beverage and retail operations run by ZNDCO.</p></header><div class="v-grid v-grid--2"><article class="v-card v-card--oasis-frontage"><figure><img src="../assets/media/oasis-frontage.webp?v=3" srcset="../assets/media/oasis-frontage-640.webp?v=3 640w, ../assets/media/oasis-frontage.webp?v=3 960w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, 46vw" width="960" height="237" loading="lazy" decoding="async" alt="Frontage of Oasis Plaza"></figure><div class="v-card__copy"><h3>Oasis Plaza</h3><p>The plaza brings food and drink outlets and retail shops together in one place.</p></div></article><article class="v-card v-card--cafe-interior"><figure><img src="../assets/media/cafe-interior.webp?v=3" srcset="../assets/media/cafe-interior-640.webp?v=3 640w, ../assets/media/cafe-interior.webp?v=3 1536w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, 46vw" width="1536" height="1024" loading="lazy" decoding="async" alt="Café interior with warm finishes"></figure><div class="v-card__copy"><h3>Cafés and retail outlets</h3><p>We operate cafés, food service outlets, gift shops and related retail businesses.</p></div></article></div></div></section><section id="contact" class="sd-contact">
+</section><section class="v-editorial" id="oasis"><div class="wrap band"><header class="v-editorial__intro"><h2>Oasis Plaza and commercial operations</h2><p>Oasis Plaza is home to food, beverage and retail operations run by ZNDCO.</p></header><div class="v-grid v-grid--2"><article class="v-card v-card--oasis-frontage"><figure><img src="../assets/media/oasis-frontage.webp?v=3" srcset="../assets/media/oasis-frontage-640.webp?v=3 640w, ../assets/media/oasis-frontage.webp?v=3 960w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, (max-width: 1300px) 46vw, 590px" width="960" height="237" loading="lazy" decoding="async" fetchpriority="low" alt="Frontage of Oasis Plaza"></figure><div class="v-card__copy"><h3>Oasis Plaza</h3><p>The plaza brings food and drink outlets and retail shops together in one place.</p></div></article><article class="v-card v-card--cafe-interior"><figure><img src="../assets/media/cafe-interior.webp?v=3" srcset="../assets/media/cafe-interior-480.webp 480w, ../assets/media/cafe-interior-640.webp?v=3 640w, ../assets/media/cafe-interior-800.webp 800w, ../assets/media/cafe-interior.webp?v=3 1536w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, (max-width: 1300px) 46vw, 590px" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="low" alt="Café interior with warm finishes"></figure><div class="v-card__copy"><h3>Cafés and retail outlets</h3><p>We operate cafés, food service outlets, gift shops and related retail businesses.</p></div></article></div></div></section><section id="contact" class="sd-contact">
 <div class="wrap sd-contact__box"><div><h2>How can we help with hospitality?</h2><p>Tell us the service and city. If it’s for an event, tell us what kind.</p></div>
 <div class="sd-actions"><a class="sd-button" href="contact.html?service=hospitality#scope">Prepare a project request</a><a class="sd-text-link" href="tel:+966534000400">Call us</a></div></div></section>
 <div class="wrap sd-return"><a href="sectors.html">All sectors</a></div></div></main>
-<footer class="dark site-foot"><div class="wrap"><a class="site-foot__name" href="index.html"><svg class="foot-mark" aria-hidden="true" viewBox="-8 -8 88 86"><g class="a"><path d="M32.8 2.6C36.3-.9 41.6-.8 45.1 2.7L51.3 8.9C44 8.7 38.3 11.5 33.4 16.4L13.6 36.2L21 43.6L32.8 31.8L29.7 45.7C28.1 53 21 56.2 15.7 51L3.5 38.8C.2 35.5.2 30.2 3.5 26.9Z" fill="#00d1ec"/></g><g class="b"><path d="M32.8 2.6C36.3-.9 41.6-.8 45.1 2.7L51.3 8.9C44 8.7 38.3 11.5 33.4 16.4L13.6 36.2L21 43.6L32.8 31.8L29.7 45.7C28.1 53 21 56.2 15.7 51L3.5 38.8C.2 35.5.2 30.2 3.5 26.9Z" fill="#f8faf9" transform="translate(72 70) rotate(180)"/></g></svg>ZNDCO</a><nav aria-label="Company news and identity"><a href="brand.html">Visual identity</a><a href="news.html">News</a><a href="achievements.html">Achievements</a></nav></div></footer>
+<footer class="dark site-foot"><div class="wrap"><a class="site-foot__name" href="index.html"><svg class="foot-mark" aria-hidden="true" viewBox="-8 -8 88 86"><g class="a"><path d="M32.8 2.6C36.3-.9 41.6-.8 45.1 2.7L51.3 8.9C44 8.7 38.3 11.5 33.4 16.4L13.6 36.2L21 43.6L32.8 31.8L29.7 45.7C28.1 53 21 56.2 15.7 51L3.5 38.8C.2 35.5.2 30.2 3.5 26.9Z" fill="currentColor"/></g><g class="b"><path d="M32.8 2.6C36.3-.9 41.6-.8 45.1 2.7L51.3 8.9C44 8.7 38.3 11.5 33.4 16.4L13.6 36.2L21 43.6L32.8 31.8L29.7 45.7C28.1 53 21 56.2 15.7 51L3.5 38.8C.2 35.5.2 30.2 3.5 26.9Z" fill="currentColor" transform="translate(72 70) rotate(180)"/></g></svg><span>ZNDCO<small>ALHANA TRADING</small></span></a><nav aria-label="Company news and identity"><a href="brand.html">Visual identity</a><a href="news.html">News</a><a href="achievements.html">Achievements</a></nav></div></footer>
 </body></html>

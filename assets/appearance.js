@@ -116,37 +116,11 @@
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const key = 'zndco-motion-v5';
-  const roundTrip = value => {
-    try {
-      const url=new URL(value);
-      return url.origin+url.pathname.replace(/\/index\.html$/, '/')+url.search+url.hash;
-    } catch { return null; }
-  };
   const pathLang = url => /\/en\/[^/]*$/.test(url.pathname) ? 'en' : 'ar';
   const current = new URL(location.href);
-  const kinds = new Set(['page','language-ar','language-en']);
-  let ready = false, destination, timer, arrival, cutLayer, source, departureCue, arrivalCue;
-  try {
-    const pending = JSON.parse(sessionStorage.getItem(key));
-    sessionStorage.removeItem(key);
-    const isArrival = roundTrip(pending?.to) === roundTrip(current.href) &&
-      Date.now() - pending.time < 45000 && kinds.has(pending.kind);
-    const nav = performance.getEntriesByType('navigation')[0];
-    const firstView = !sessionStorage.getItem('zndco-welcome-seen-v2');
-    sessionStorage.setItem('zndco-welcome-seen-v2', '1');
-    let referredFromSite = false;
-    try { referredFromSite = new URL(document.referrer).origin === current.origin; } catch {}
-    if (!reduce.matches) {
-      if (isArrival) {
-        arrival = pending;
-        root.dataset.motionIn = pending.kind;
-      } else if (nav?.type !== 'back_forward' && !current.hash &&
-        (firstView || !referredFromSite || nav?.type === 'reload') && /\/(?:index\.html)?$/.test(current.pathname)) {
-        root.dataset.motionIn = 'entry';
-      }
-    }
-    ready = true;
-  } catch {}
+  const {ready,arrival} = window.zndcoFirstPaint ?? {};
+  delete window.zndcoFirstPaint;
+  let destination, timer, cutLayer, source, departureCue, arrivalCue;
 
   const clearCut = () => {
     if (!cutLayer) return;
@@ -328,7 +302,7 @@
         if (fromLabel && label) departureCue = cue(fromLabel,label,'depart');
         stageCut('depart');
       }
-      timer=setTimeout(go,kind==='page' ? 235 : 225);
+      timer=setTimeout(go,kind==='page' ? 190 : 225);
     }, {capture:true});
 
     reduce.addEventListener('change', event => {

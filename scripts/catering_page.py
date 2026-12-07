@@ -32,7 +32,7 @@ def catering_document(lang,record,pictogram):
 <div class="ct-opening">{brandnav}<section class="wrap ct-hero">
 <div class="ct-copy">{seal}<h1><span>{title_main}</span> <span class="ct-title-tail">{title_tail}</span></h1><p>{q['desc']}</p>
 <div class="ct-actions"><a class="ct-button" href="#contact">{q['cta']}</a><a class="ct-link" href="#scope">{q['more']}</a></div></div>
-<figure class="ct-photo"><picture><source media="(max-width:640px)" srcset="{asset}/catering-meals-small.webp?v=3"><img src="{asset}/catering-meals.webp?v=3" width="1200" height="900" fetchpriority="high" alt="{q['alt']}"></picture></figure>
+<figure class="ct-photo"><img src="{asset}/catering-meals.webp?v=3" srcset="{asset}/catering-meals-480.webp 480w, {asset}/catering-meals-small.webp?v=3 720w, {asset}/catering-meals.webp?v=3 1200w" sizes="(max-width: 760px) 92vw, (max-width: 1300px) 52vw, 665px" width="1200" height="900" fetchpriority="high" decoding="async" alt="{q['alt']}"></figure>
 </section></div>
 <div class="wrap ct-service-area">
 <section id="scope" class="ct-service"><h2>{q['heading']}</h2><p>{q['use']}</p><ul class="ct-options">{rows}</ul></section>

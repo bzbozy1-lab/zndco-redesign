@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 const code = readFileSync(new URL('../assets/appearance.js', import.meta.url),'utf8');
+const boot = readFileSync(new URL('../assets/bootstrap.js', import.meta.url),'utf8');
 const motion = code.slice(code.indexOf('/* Hand a visitor'));
 const base = 'https://example.com/zndco-redesign/';
 const key = 'zndco-motion-v5';
@@ -41,7 +42,7 @@ function browser(file,{reduced=false,storage=new Map()}={}) {
     addEventListener:(k,fn)=>{handlers[k]=fn}
   };
   const media={matches:reduced,addEventListener(){}};
-  runInNewContext(motion,{document,location,URL,
+  runInNewContext(boot+'\n'+motion,{document,location,URL,window:{},localStorage:{getItem:()=>null},
     sessionStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
     performance:{getEntriesByType:()=>[{type:'navigate'}]},
     addEventListener:(k,fn)=>{events[k]=fn},matchMedia:()=>media,
@@ -67,7 +68,7 @@ assert.equal(b.body.children[0].dataset.phase,'depart');
 assert.equal(b.stage.dataset.routeCut,'depart');
 assert.equal(b.stage.children[0].children.length,3);
 assert.equal(b.assigned.length,0);
-[...b.timers.values()].find(x=>x.ms===235).fn();
+[...b.timers.values()].find(x=>x.ms===190).fn();
 assert.deepEqual(b.assigned,[base+'brand.html']);
 const landing=browser('brand.html',{storage:b.storage});
 assert.equal(landing.root.dataset.motionIn,'page');

@@ -1,5 +1,5 @@
-@font-face{font-family:Kufi;src:url(kufi-400.woff) format("woff");font-display:swap;font-weight:400}
-@font-face{font-family:Kufi;src:url(kufi-800.woff) format("woff");font-display:swap;font-weight:800}
+@font-face{font-family:Kufi;src:url(kufi-400.woff2) format("woff2");font-display:swap;font-weight:400}
+@font-face{font-family:Kufi;src:url(kufi-800.woff2) format("woff2");font-display:swap;font-weight:800}
 *{box-sizing:border-box}
 :root{--ink:#0b1017;--dark:#111e27;--cyan:#00d1ec;--signal:#006674;--white:#f8faf9;--mist:#edf3f4;--text:#14232d;--dark-muted:#b6c8ce;--muted:#40545c;--line:#c4d4d8;--dark-line:#2d4652;color-scheme:light}
 html{scroll-behavior:smooth}body{margin:0;background:var(--white);color:var(--text);font:400 1rem/1.85 Kufi,system-ui,sans-serif}

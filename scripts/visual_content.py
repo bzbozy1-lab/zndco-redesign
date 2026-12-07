@@ -41,8 +41,15 @@ def photo(name,lang,*,priority=False):
  width,height=PHOTO_SIZES[name]
  folder='assets/media' if lang=='ar' else '../assets/media'
  src=f'{folder}/{name}.webp?v={version}'
- density=f' srcset="{folder}/{name}-640.webp?v={version} {SMALL_WIDTHS[name]}w, {src} {width}w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, 46vw"' if name in SMALL_WIDTHS else ''
- loading='fetchpriority="high"' if priority else 'loading="lazy" decoding="async"'
+ variants=[(640, f'{folder}/{name}-640.webp?v={version}')] if name in SMALL_WIDTHS else []
+ if name in {'building-site','warehouse-handling','cafe-interior','operations-yard','fleet-panorama'}:
+  variants.append((480, f'{folder}/{name}-480.webp'))
+ if name in {'building-site','warehouse-handling','cafe-interior'}:
+  variants.append((800, f'{folder}/{name}-800.webp'))
+ variants.append((width,src))
+ sizes='(max-width: 700px) 92vw, (max-width: 1060px) 52vw, (max-width: 1300px) 46vw, 590px'
+ density=(' srcset="'+', '.join(f'{url} {w}w' for w,url in sorted(variants))+'" sizes="'+sizes+'"') if len(variants)>1 else ''
+ loading='fetchpriority="high" decoding="async"' if priority else 'loading="lazy" decoding="async" fetchpriority="low"'
  return f'<img src="{src}"{density} width="{width}" height="{height}" {loading} alt="{escape(alt)}">'
 
 def hero_photo(key,lang):

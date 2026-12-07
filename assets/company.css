@@ -119,3 +119,16 @@ main>.company-top a:focus-visible{outline-color:#80e3ed}
  .top .mobile-menu nav{position:absolute;z-index:20;top:100%;inset-inline-end:0;width:min(100%,300px);padding:6px;border:1px solid var(--mast-rule)}
  .top .mobile-menu nav a{display:flex;align-items:center;min-height:44px;padding-inline:10px;text-decoration:none}
 }
+
+/* A quiet, high-contrast signature closes every page. The masthead stays in colour. */
+.site-foot{border-block-start:1px solid #2f4853}
+.site-foot .wrap{gap:clamp(8px,2vw,24px);padding-block:clamp(4px,1.2vw,14px)}
+.site-foot__name{gap:11px;line-height:1.4;color:#f8faf9}
+.site-foot__name span{display:grid;gap:3px}
+.site-foot__name small{font-size:.64rem;line-height:1.35;color:#b8cbd0}
+.site-foot .foot-mark{width:36px;height:36px;flex:none;color:#f8faf9}
+.site-foot a:focus-visible{outline-color:#80e3ed;outline-offset:2px}
+.site-foot nav a[aria-current]{color:#f8faf9;text-decoration-color:#80e3ed}
+.company-empty__signature{display:flex;align-items:flex-start;gap:12px}
+.company-empty__signature svg{width:30px;height:30px;flex:none;margin-block-start:.7rem;color:var(--text)}
+@media(max-width:760px){.site-foot .wrap{row-gap:4px}.site-foot .foot-mark{width:32px;height:32px}}

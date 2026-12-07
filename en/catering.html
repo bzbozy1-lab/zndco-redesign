@@ -7,11 +7,53 @@
 <title>Food catering &amp; meal supply | ZNDCO</title>
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="ar" href="../catering.html">
-<script src="../assets/appearance.js?v=cut8"></script>
-<link rel="stylesheet" href="../assets/site.css?v=brand3"><link rel="stylesheet" href="../assets/sector-details.css"><link rel="stylesheet" href="../assets/catering.css?v=brand3">
-<link rel="stylesheet" href="../assets/experience.css?v=cut8">
-<link rel="stylesheet" href="../assets/visual-content.css?v=media4">
-<link rel="stylesheet" href="../assets/company.css?v=identity1">
+
+<script>/* Inline first-paint settings. Interactive behavior is loaded with defer. */
+(() => {
+  const root = document.documentElement;
+  let theme;
+  try { theme = localStorage.getItem('zndco-theme'); } catch {}
+  root.dataset.theme = (theme === 'light' || theme === 'dark') ? theme :
+    matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.content = root.dataset.theme === 'dark' ? '#0b1017' : '#f8faf9';
+
+  const normalize = value => {
+    try {
+      const url = new URL(value);
+      return url.origin + url.pathname.replace(/\/index\.html$/, '/') + url.search + url.hash;
+    } catch { return null; }
+  };
+  const current = new URL(location.href);
+  const state = {ready:false, arrival:null};
+  try {
+    const pending = JSON.parse(sessionStorage.getItem('zndco-motion-v5'));
+    sessionStorage.removeItem('zndco-motion-v5');
+    const first = !sessionStorage.getItem('zndco-welcome-seen-v2');
+    sessionStorage.setItem('zndco-welcome-seen-v2','1');
+    let internal = false;
+    try { internal = new URL(document.referrer).origin === current.origin; } catch {}
+    const nav = performance.getEntriesByType('navigation')[0]?.type;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (normalize(pending?.to) === normalize(current.href) &&
+          Date.now() - pending.time < 45000 &&
+          ['page','language-ar','language-en'].includes(pending.kind)) {
+        state.arrival = pending;
+        root.dataset.motionIn = pending.kind;
+      } else if (nav !== 'back_forward' && !current.hash &&
+                 (first || !internal || nav === 'reload') && /\/(?:index\.html)?$/.test(current.pathname)) {
+        root.dataset.motionIn = 'entry';
+      }
+    }
+    state.ready = true;
+  } catch {}
+  window.zndcoFirstPaint = state;
+})();
+</script>
+<script src="../assets/appearance.js?v=polish1" defer></script>
+<link rel="stylesheet" href="../assets/site.css?v=polish1"><link rel="stylesheet" href="../assets/sector-details.css"><link rel="stylesheet" href="../assets/catering.css?v=brand3">
+<link rel="stylesheet" href="../assets/runtime.css?v=6883961d83cd">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"selector_matches":".top a[href$='.html']:not([download]):not([target]), .sector-cards a[href$='.html']:not([download]):not([target]), .company-related a[href$='.html']:not([download]):not([target])"}]},"eagerness":"moderate"}]}</script>
 <script src="../assets/site.js?v=media1" defer></script>
 
 </head>
@@ -31,15 +73,15 @@
 <div class="ct-opening"><nav class="wrap ct-breadcrumb" aria-label="Sectors"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="sectors.html">Sectors</a></nav><section class="wrap ct-hero">
 <div class="ct-copy"><span class="ct-seal" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path fill-rule="evenodd" d="M7 40H10C11 27 20 18 32 18C44 18 53 27 54 40H57C58.7 40 60 41.3 60 43S58.7 46 57 46H7C5.3 46 4 44.7 4 43S5.3 40 7 40ZM16 40H33L43 30C44.4 28.6 44.4 26.4 43 25L41 23C40.2 26 38.8 28.2 36.5 30.5L27 40H23L28 35L26 33Z"/><path class="ct-seal__accent" d="M29 13C29 11.3 30.3 10 32 10S35 11.3 35 13V15H29ZM10 50H54L48 56H17C14.8 56 13.1 55.1 11.7 53.6L9 50.9Z"/></svg></span><h1><span>Food catering</span> <span class="ct-title-tail">& meal supply</span></h1><p>We prepare individual meals, supply meals on a regular basis and cater for meetings and events. We’ll agree the quantities, delivery point and timing with you.</p>
 <div class="ct-actions"><a class="ct-button" href="#contact">Ask about catering</a><a class="ct-link" href="#scope">Catering options</a></div></div>
-<figure class="ct-photo"><picture><source media="(max-width:640px)" srcset="../assets/catering-meals-small.webp?v=3"><img src="../assets/catering-meals.webp?v=3" width="1200" height="900" fetchpriority="high" alt="Individual meal trays divided into compartments"></picture></figure>
+<figure class="ct-photo"><img src="../assets/catering-meals.webp?v=3" srcset="../assets/catering-meals-480.webp 480w, ../assets/catering-meals-small.webp?v=3 720w, ../assets/catering-meals.webp?v=3 1200w" sizes="(max-width: 760px) 92vw, (max-width: 1300px) 52vw, 665px" width="1200" height="900" fetchpriority="high" decoding="async" alt="Individual meal trays divided into compartments"></figure>
 </section></div>
 <div class="wrap ct-service-area">
 <section id="scope" class="ct-service"><h2>Catering and meal supply services</h2><p>See the meal, delivery and event options before preparing your enquiry.</p><ul class="ct-options"><li class="ct-option"><span class="ct-option__type">Individual portions</span><div><h3>Individual meals</h3><p>We pack breakfast and lunch in individual portions and deliver the agreed quantities on schedule.</p></div></li><li class="ct-option"><span class="ct-option__type">Recurring supply</span><div><h3>Recurring meal supply</h3><p>Companies, institutions and public or private organisations can arrange regular meal deliveries under monthly or annual contracts.</p></div></li><li class="ct-option"><span class="ct-option__type">Event hospitality</span><div><h3>Meeting and event hospitality</h3><p>We cater for meetings, conferences and events, and can arrange a buffet.</p></div></li><li class="ct-option"><span class="ct-option__type">Bakery and desserts</span><div><h3>Bakery and desserts</h3><p>Add baked goods and desserts to a hospitality or buffet order.</p></div></li></ul></section>
 <aside id="contact" class="ct-request"><h2>What to include in your enquiry</h2><p>Share the details you have so we can discuss delivery.</p><dl><div><dt>Quantity</dt><dd>Estimated meal count</dd></div><div><dt>Schedule</dt><dd>Service dates and number of days</dd></div><div><dt>Location</dt><dd>City and delivery point</dd></div></dl>
 <div class="ct-actions"><a class="ct-button" href="contact.html?service=catering#scope">Prepare a catering request</a><a class="ct-link" href="tel:+966534000400">Call us</a></div></aside>
 </div>
-<section class="v-editorial" id="food-operations"><div class="wrap band"><header class="v-editorial__intro"><h2>From preparation to delivery</h2><p>Companies, institutions and hotels can arrange regular meal deliveries or book catering for a meeting or event.</p></header><div class="v-grid v-grid--4"><article class="v-card v-card--boxed-meals"><figure><img src="../assets/media/boxed-meals.webp?v=3" srcset="../assets/media/boxed-meals-640.webp?v=3 640w, ../assets/media/boxed-meals.webp?v=3 760w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, 46vw" width="760" height="505" loading="lazy" decoding="async" alt="Individual meals in compartmented trays"></figure><div class="v-card__copy"><h3>Individually packed breakfast and lunch</h3><p>We pack breakfast and lunch in individual portions and agree the quantities and delivery times with you.</p></div></article><article class="v-card v-card--brochure-kitchen"><figure><img src="../assets/media/brochure-kitchen.webp?v=3" srcset="../assets/media/brochure-kitchen-640.webp?v=3 640w, ../assets/media/brochure-kitchen.webp?v=3 890w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, 46vw" width="890" height="600" loading="lazy" decoding="async" alt="Meals being plated on a commercial kitchen worktop"></figure><div class="v-card__copy"><h3>Equipped kitchens</h3><p>We prepare meals in equipped commercial kitchens, with attention to food quality and safety.</p></div></article><article class="v-card v-card--cold-chain"><figure><img src="../assets/media/cold-chain.webp?v=3" srcset="../assets/media/cold-chain-640.webp?v=3 640w, ../assets/media/cold-chain.webp?v=3 760w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, 46vw" width="760" height="505" loading="lazy" decoding="async" alt="Food transport boxes in a cold room"></figure><div class="v-card__copy"><h3>Cold chain and delivery</h3><p>We arrange chilled storage and transport when needed and deliver at the agreed time.</p></div></article><article class="v-card v-card--brochure-buffet"><figure><img src="../assets/media/brochure-buffet.webp?v=3" srcset="../assets/media/brochure-buffet-640.webp?v=3 640w, ../assets/media/brochure-buffet.webp?v=3 760w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, 46vw" width="760" height="1075" loading="lazy" decoding="async" alt="Pastries, desserts and dishes on a buffet table"></figure><div class="v-card__copy"><h3>Buffets, bakery and desserts</h3><p>We arrange buffets for meetings, conferences and public or private events, with baked goods and desserts available.</p></div></article></div></div></section>
+<section class="v-editorial" id="food-operations"><div class="wrap band"><header class="v-editorial__intro"><h2>From preparation to delivery</h2><p>Companies, institutions and hotels can arrange regular meal deliveries or book catering for a meeting or event.</p></header><div class="v-grid v-grid--4"><article class="v-card v-card--boxed-meals"><figure><img src="../assets/media/boxed-meals.webp?v=3" srcset="../assets/media/boxed-meals-640.webp?v=3 640w, ../assets/media/boxed-meals.webp?v=3 760w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, (max-width: 1300px) 46vw, 590px" width="760" height="505" loading="lazy" decoding="async" fetchpriority="low" alt="Individual meals in compartmented trays"></figure><div class="v-card__copy"><h3>Individually packed breakfast and lunch</h3><p>We pack breakfast and lunch in individual portions and agree the quantities and delivery times with you.</p></div></article><article class="v-card v-card--brochure-kitchen"><figure><img src="../assets/media/brochure-kitchen.webp?v=3" srcset="../assets/media/brochure-kitchen-640.webp?v=3 640w, ../assets/media/brochure-kitchen.webp?v=3 890w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, (max-width: 1300px) 46vw, 590px" width="890" height="600" loading="lazy" decoding="async" fetchpriority="low" alt="Meals being plated on a commercial kitchen worktop"></figure><div class="v-card__copy"><h3>Equipped kitchens</h3><p>We prepare meals in equipped commercial kitchens, with attention to food quality and safety.</p></div></article><article class="v-card v-card--cold-chain"><figure><img src="../assets/media/cold-chain.webp?v=3" srcset="../assets/media/cold-chain-640.webp?v=3 640w, ../assets/media/cold-chain.webp?v=3 760w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, (max-width: 1300px) 46vw, 590px" width="760" height="505" loading="lazy" decoding="async" fetchpriority="low" alt="Food transport boxes in a cold room"></figure><div class="v-card__copy"><h3>Cold chain and delivery</h3><p>We arrange chilled storage and transport when needed and deliver at the agreed time.</p></div></article><article class="v-card v-card--brochure-buffet"><figure><img src="../assets/media/brochure-buffet.webp?v=3" srcset="../assets/media/brochure-buffet-640.webp?v=3 640w, ../assets/media/brochure-buffet.webp?v=3 760w" sizes="(max-width: 700px) 92vw, (max-width: 1060px) 52vw, (max-width: 1300px) 46vw, 590px" width="760" height="1075" loading="lazy" decoding="async" fetchpriority="low" alt="Pastries, desserts and dishes on a buffet table"></figure><div class="v-card__copy"><h3>Buffets, bakery and desserts</h3><p>We arrange buffets for meetings, conferences and public or private events, with baked goods and desserts available.</p></div></article></div></div></section>
 <div class="wrap ct-return"><a href="sectors.html">View all sectors</a></div>
 </div></main>
-<footer class="dark site-foot"><div class="wrap"><a class="site-foot__name" href="index.html"><svg class="foot-mark" aria-hidden="true" viewBox="-8 -8 88 86"><g class="a"><path d="M32.8 2.6C36.3-.9 41.6-.8 45.1 2.7L51.3 8.9C44 8.7 38.3 11.5 33.4 16.4L13.6 36.2L21 43.6L32.8 31.8L29.7 45.7C28.1 53 21 56.2 15.7 51L3.5 38.8C.2 35.5.2 30.2 3.5 26.9Z" fill="#00d1ec"/></g><g class="b"><path d="M32.8 2.6C36.3-.9 41.6-.8 45.1 2.7L51.3 8.9C44 8.7 38.3 11.5 33.4 16.4L13.6 36.2L21 43.6L32.8 31.8L29.7 45.7C28.1 53 21 56.2 15.7 51L3.5 38.8C.2 35.5.2 30.2 3.5 26.9Z" fill="#f8faf9" transform="translate(72 70) rotate(180)"/></g></svg>ZNDCO</a><nav aria-label="Company news and identity"><a href="brand.html">Visual identity</a><a href="news.html">News</a><a href="achievements.html">Achievements</a></nav></div></footer>
+<footer class="dark site-foot"><div class="wrap"><a class="site-foot__name" href="index.html"><svg class="foot-mark" aria-hidden="true" viewBox="-8 -8 88 86"><g class="a"><path d="M32.8 2.6C36.3-.9 41.6-.8 45.1 2.7L51.3 8.9C44 8.7 38.3 11.5 33.4 16.4L13.6 36.2L21 43.6L32.8 31.8L29.7 45.7C28.1 53 21 56.2 15.7 51L3.5 38.8C.2 35.5.2 30.2 3.5 26.9Z" fill="currentColor"/></g><g class="b"><path d="M32.8 2.6C36.3-.9 41.6-.8 45.1 2.7L51.3 8.9C44 8.7 38.3 11.5 33.4 16.4L13.6 36.2L21 43.6L32.8 31.8L29.7 45.7C28.1 53 21 56.2 15.7 51L3.5 38.8C.2 35.5.2 30.2 3.5 26.9Z" fill="currentColor" transform="translate(72 70) rotate(180)"/></g></svg><span>ZNDCO<small>ALHANA TRADING</small></span></a><nav aria-label="Company news and identity"><a href="brand.html">Visual identity</a><a href="news.html">News</a><a href="achievements.html">Achievements</a></nav></div></footer>
 </body></html>

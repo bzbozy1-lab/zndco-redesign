@@ -1,5 +1,7 @@
 from html import escape
 from pathlib import Path
+from hashlib import sha256
+from json import dumps
 from pages import NAV, SECTORS, DATA
 from sector_details import sector_document
 import re
@@ -10,6 +12,15 @@ from projects_page import projects_document
 from company_pages import COPY as COMPANY_COPY, KEYS as COMPANY_KEYS, company_document, home_company
 
 ROOT=Path(__file__).resolve().parents[1]
+BOOT=(ROOT/'assets/bootstrap.js').read_text(encoding='utf-8')
+SHARED='\n'.join((ROOT/'assets'/f).read_text(encoding='utf-8')
+                 for f in ('experience.css','visual-content.css','company.css'))
+SHARED_REV=sha256(SHARED.encode()).hexdigest()[:12]
+(ROOT/'assets/runtime.css').write_text(SHARED, encoding='utf-8')
+SPECULATION=dumps({"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"selector_matches":(
+ ".top a[href$='.html']:not([download]):not([target]), .sector-cards a[href$='.html']:not([download]):not([target]), "
+ ".company-related a[href$='.html']:not([download]):not([target])")}]},
+ "eagerness":"moderate"}]},separators=(',',':'))
 MARK=re.search(r' d="([^"]+)"',(ROOT/'assets/mark.svg').read_text())[1]
 ARROW='<svg class="glyph direction" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5"/></svg>'
 AR={
@@ -49,8 +60,9 @@ EN={
  'email':'Email us','call':'Call us','preview':'Development preview • Home and Construction','nav':'Main navigation'
 }
 
-def mark(classes=''):
- return f'<svg class="{classes}" aria-hidden="true" viewBox="-8 -8 88 86"><g class="a"><path d="{MARK}" fill="#00d1ec"/></g><g class="b"><path d="{MARK}" fill="#f8faf9" transform="translate(72 70) rotate(180)"/></g></svg>'
+def mark(classes='', *, mono=False):
+ a,b=('currentColor','currentColor') if mono else ('#00d1ec','#f8faf9')
+ return f'<svg class="{classes}" aria-hidden="true" viewBox="-8 -8 88 86"><g class="a"><path d="{MARK}" fill="{a}"/></g><g class="b"><path d="{MARK}" fill="{b}" transform="translate(72 70) rotate(180)"/></g></svg>'
 
 ORDER=('index','about','sectors',*SECTORS,'projects','careers','contact',*COMPANY_KEYS)
 NAV_PAGES=('about','sectors','projects','careers','contact')
@@ -167,7 +179,8 @@ def render(lang,key,records):
   actions=f'<a class="button" href="{primary_href}">{cta}{ARROW}</a><a class="text-link" href="#{secondary_target}">{subcta}</a>'
  section_list=sector_cards(lang,record['rows']) if key in ('index','sectors') else '<ul class="service-list">'+row_html(record['rows'])+'</ul>'
  section_style=' sector-directory' if key in ('index','sectors') else ''
- footer=f'<a class="site-foot__name" href="index.html">{mark("foot-mark")}{escape(l["brand"])}</a><nav aria-label="{company["media_nav"]}">{media}</nav>'
+ foot_copy = 'ZNDCO' if rtl else 'ALHANA TRADING'
+ footer=f'<a class="site-foot__name" href="index.html">{mark("foot-mark",mono=True)}<span>{escape(l["brand"])}<small>{foot_copy}</small></span></a><nav aria-label="{company["media_nav"]}">{media}</nav>'
  rendered=f'''<!doctype html>
 <html lang="{lang}" dir="{direction}">
 <head>
@@ -177,11 +190,12 @@ def render(lang,key,records):
 <title>{escape(title)}</title>
 <link rel="icon" href="{asset}/mark.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="{altlang}" href="{other}">
-<script src="{asset}/appearance.js?v=cut8"></script>
-<link rel="stylesheet" href="{asset}/site.css?v=brand3">{f'<link rel="stylesheet" href="{asset}/sector-details.css">' if sector else ""}{f'<link rel="stylesheet" href="{asset}/catering.css?v=brand3">' if key=="catering" else ""}
-<link rel="stylesheet" href="{asset}/experience.css?v=cut8">
-<link rel="stylesheet" href="{asset}/visual-content.css?v=media4">
-<link rel="stylesheet" href="{asset}/company.css?v=identity1">
+{f'<link rel="preload" href="{asset}/kufi-800.woff2" as="font" type="font/woff2" crossorigin>' if rtl else ''}
+<script>{BOOT}</script>
+<script src="{asset}/appearance.js?v=polish1" defer></script>
+<link rel="stylesheet" href="{asset}/site.css?v=polish1">{f'<link rel="stylesheet" href="{asset}/sector-details.css">' if sector else ""}{f'<link rel="stylesheet" href="{asset}/catering.css?v=brand3">' if key=="catering" else ""}
+<link rel="stylesheet" href="{asset}/runtime.css?v={SHARED_REV}">
+<script type="speculationrules">{SPECULATION}</script>
 <script src="{asset}/site.js?v=media1" defer></script>{f'<link rel="stylesheet" href="{asset}/about.css?v=story1"><script src="{asset}/about.js?v=story2" defer></script>' if key=='about' else ''}
 {f'<link rel="stylesheet" href="{asset}/requests.css?v=1"><script src="{asset}/requests.js?v=1" defer></script>' if key in ('contact','careers') else ''}
 {f'<link rel="stylesheet" href="{asset}/projects.css?v=1"><script src="{asset}/projects.js?v=1" defer></script>'+chr(10) if key=='projects' else ''}</head>
