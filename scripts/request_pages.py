@@ -103,7 +103,7 @@ def request_document(key,lang,record):
  return f'''<div class="rq" data-rq-mode="{key}" data-rq-config="{config}">
  <header class="rq-head"><div class="wrap rq-hero"><div>
   <h1>{e(title)}</h1><p class="rq-title">{e(tag)}</p><p>{e(intro)}</p>
- </div><aside><span aria-hidden="true">01 / 03</span><a href="#scope">{e("ابدأ الطلب" if lang=="ar" else "Start request")}</a><a href="{alternate}">{e(c["alternate"][1 if job else 0])}</a></aside></div></header>
+ </div><aside><span aria-hidden="true">01 / 03</span><a href="#scope">{e("ابدأ الطلب" if lang=="ar" else "Start request")}</a><a href="{alternate}">{e(c["alternate"][1 if job else 0])}</a>{f'<a href="#find-us">{("الموقع والقنوات" if lang == "ar" else "Location and channels")}</a>' if not job else ""}</aside></div></header>
  <section class="wrap rq-layout" id="scope" aria-label="{e(title)}">
   <div><form id="rq-form" hidden aria-label="{e(title)}"><p class="rq-mandatory">{e(c["mandatory"])}</p>{group_html}<datalist id="rq-cities">{cities}</datalist>
   <div class="rq-actions"><button class="rq-primary" type="submit">{e(c["review"])}</button></div></form>

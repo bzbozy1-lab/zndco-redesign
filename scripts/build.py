@@ -8,13 +8,14 @@ import re
 from visual_content import editorial
 from about_page import about_document
 from request_pages import request_document
+from find_us import reach_section
 from projects_page import projects_document
 from company_pages import COPY as COMPANY_COPY, KEYS as COMPANY_KEYS, company_document, home_company
 
 ROOT=Path(__file__).resolve().parents[1]
 BOOT=(ROOT/'assets/bootstrap.js').read_text(encoding='utf-8')
 SHARED='\n'.join((ROOT/'assets'/f).read_text(encoding='utf-8')
-                 for f in ('experience.css','visual-content.css','company.css'))
+                 for f in ('experience.css','visual-content.css','company.css','reach.css'))
 SHARED_REV=sha256(SHARED.encode()).hexdigest()[:12]
 (ROOT/'assets/runtime.css').write_text(SHARED, encoding='utf-8')
 SPECULATION=dumps({"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"selector_matches":(
@@ -180,7 +181,8 @@ def render(lang,key,records):
  section_list=sector_cards(lang,record['rows']) if key in ('index','sectors') else '<ul class="service-list">'+row_html(record['rows'])+'</ul>'
  section_style=' sector-directory' if key in ('index','sectors') else ''
  foot_copy = 'ZNDCO' if rtl else 'ALHANA TRADING'
- footer=f'<a class="site-foot__name" href="index.html">{mark("foot-mark",mono=True)}<span>{escape(l["brand"])}<small>{foot_copy}</small></span></a><nav aria-label="{company["media_nav"]}">{media}</nav>'
+ foot_find = "الموقع والقنوات" if rtl else "Location and channels"
+ footer=f'<a class="site-foot__name" href="index.html">{mark("foot-mark",mono=True)}<span>{escape(l["brand"])}<small>{foot_copy}</small></span></a><nav aria-label="{company["media_nav"]}">{media}<a href="contact.html#find-us">{foot_find}</a></nav>'
  rendered=f'''<!doctype html>
 <html lang="{lang}" dir="{direction}">
 <head>
@@ -198,6 +200,7 @@ def render(lang,key,records):
 <script type="speculationrules">{SPECULATION}</script>
 <script src="{asset}/site.js?v=media1" defer></script>{f'<link rel="stylesheet" href="{asset}/about.css?v=story1"><script src="{asset}/about.js?v=story2" defer></script>' if key=='about' else ''}
 {f'<link rel="stylesheet" href="{asset}/requests.css?v=1"><script src="{asset}/requests.js?v=1" defer></script>' if key in ('contact','careers') else ''}
+{f'<script src="{asset}/reach.js?v=1" defer></script>' if key=="contact" else ""}
 {f'<link rel="stylesheet" href="{asset}/projects.css?v=1"><script src="{asset}/projects.js?v=1" defer></script>'+chr(10) if key=='projects' else ''}</head>
 <body>
 <div class="motion-screen" aria-hidden="true">
@@ -226,7 +229,7 @@ def render(lang,key,records):
  if sector or key in ('about','contact','careers','projects',*COMPANY_KEYS):
   main_start=rendered.index('<main id="main" tabindex="-1">')+len('<main id="main" tabindex="-1">')
   main_end=rendered.index('</main>',main_start)
-  rendered=rendered[:main_start]+(company_document(key,lang,mark,CARD_ART,{s:sectitle(records[s]) for s in SECTORS}) if key in COMPANY_KEYS else about_document(lang) if key=='about' else projects_document(lang,CARD_ART) if key=='projects' else sector_document(key,lang,record,CARD_ART[key]) if sector else request_document(key,lang,record))+rendered[main_end:]
+  rendered=rendered[:main_start]+(company_document(key,lang,mark,CARD_ART,{s:sectitle(records[s]) for s in SECTORS}) if key in COMPANY_KEYS else about_document(lang) if key=='about' else projects_document(lang,CARD_ART) if key=='projects' else sector_document(key,lang,record,CARD_ART[key]) if sector else request_document(key,lang,record))+(reach_section(lang) if key=="contact" else "")+rendered[main_end:]
  return rendered
 
 for lang in ('ar','en'):

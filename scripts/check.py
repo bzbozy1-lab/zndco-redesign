@@ -1,6 +1,8 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
+from find_us import CITY_MAP, CHANNELS, official_url
+public_links={CITY_MAP,*[official_url(k,v) for k,v in CHANNELS.items() if v]}
 
 root=Path(__file__).resolve().parents[1]
 class Page(HTMLParser):
@@ -32,11 +34,15 @@ for path,page in pages.items():
  assert page.ids==pages[paired].ids,(path,'mismatched translation anchors')
  for ref in page.refs:
   u=urlsplit(ref)
-  if u.scheme in ('tel','mailto'): continue
+  if u.scheme in ('tel','mailto') or ref in public_links: continue
   assert not u.scheme and not u.netloc, f'Unexpected remote dependency: {ref}'
   target=(path.parent/u.path).resolve() if u.path else path
   assert root in target.parents and target.is_file(), (path,ref)
   if u.fragment: assert target in pages and u.fragment in pages[target].ids,(path,ref)
+for folder in (root,root/'en'):
+ contact=pages[folder/'contact.html']
+ assert {'find-us','reach-title','reach-map-view'} <= contact.ids
+ assert CITY_MAP in contact.refs
 print(f'Verified {len(pages)} pages, language/reading direction, reciprocal links, local assets and target anchors.')
 
 from csv import DictReader
