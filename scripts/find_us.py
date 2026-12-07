@@ -2,7 +2,7 @@
 from html import escape as esc
 from json import loads
 from pathlib import Path
-from urllib.parse import urlsplit, urlencode
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 CHANNELS = loads((ROOT/'content/contact-channels.json').read_text(encoding='utf-8'))
@@ -20,9 +20,6 @@ def official_url(key, value):
     return value
 
 CITY_MAP = 'https://www.openstreetmap.org/#map=12/24.1554/47.3346'
-CITY_EMBED = 'https://www.openstreetmap.org/export/embed.html?' + urlencode({
-    'bbox': '47.242,24.092,47.428,24.218', 'layer': 'mapnik'
-})
 OUT = '<svg viewBox="0 0 20 20" class="reach-arrow" aria-hidden="true"><path d="M6 14l8-8M7 6h7v7"/></svg>'
 PIN = '<svg viewBox="0 0 48 48" class="reach-pin" aria-hidden="true"><path d="M24 43 11 27a16 16 0 1 1 26 0L24 43Z"/><circle cx="24" cy="18" r="5"/><path d="M19 44h10"/></svg>'
 CUTS = '<path class="reach-icon-frame" d="M6 49V22L22 6h30l6 6v30L42 58H15Z"/><path class="reach-icon-cut" d="M6 25 25 6h-3L6 22Zm36 33 16-16v-5L37 58Z"/>'
@@ -66,10 +63,10 @@ def reach_section(lang):
   <div class="reach-grid">
    <div class="reach-directory"><h3>{t['channels']}</h3><ul>{''.join(channels)}</ul></div>
    <div class="reach-map">
-    <div class="reach-map-art" data-reach-map data-map-src="{esc(CITY_EMBED)}" data-map-title="{t['map_title']}">
+    <div class="reach-map-art" data-reach-map>
      <svg class="reach-bearing" viewBox="0 0 440 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 200 142 38H316L474 196M12 229 165 77H297L449 229M81 242 200 124h65l119 118M188 7v61m-30-31h60M397 27v69m-34-35h68M49 120v-62m-31 31h62"/></svg>
-     <div class="reach-map-placeholder">{PIN}<p>{t['city']}</p><button type="button" data-map-open aria-controls="reach-map-view" hidden>{t['map_button']}</button></div>
-     <div id="reach-map-view" data-map-view hidden></div>
+     <div class="reach-map-placeholder">{PIN}<p>{t['city']}</p><button type="button" data-map-open aria-controls="reach-map-view" hidden>{t['map_button']}</button><small data-map-status role="status"></small></div>
+     <div id="reach-map-view" data-map-view role="region" aria-label="{t['map_title']}" tabindex="0" hidden></div>
     </div>
     <div class="reach-map-info"><h3>{t['map_title']}</h3><p>{t['map_note']}</p>
       <div class="reach-map-links"><a class="reach-external" href="{CITY_MAP}" rel="external">{t['map_link']}{OUT}</a>

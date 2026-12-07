@@ -200,7 +200,7 @@ def render(lang,key,records):
 <script type="speculationrules">{SPECULATION}</script>
 <script src="{asset}/site.js?v=media1" defer></script>{f'<link rel="stylesheet" href="{asset}/about.css?v=story1"><script src="{asset}/about.js?v=story2" defer></script>' if key=='about' else ''}
 {f'<link rel="stylesheet" href="{asset}/requests.css?v=1"><script src="{asset}/requests.js?v=1" defer></script>' if key in ('contact','careers') else ''}
-{f'<script src="{asset}/reach.js?v=1" defer></script>' if key=="contact" else ""}
+{f'<script src="{asset}/reach.js?v=2" defer></script>' if key=="contact" else ""}
 {f'<link rel="stylesheet" href="{asset}/projects.css?v=1"><script src="{asset}/projects.js?v=1" defer></script>'+chr(10) if key=='projects' else ''}</head>
 <body>
 <div class="motion-screen" aria-hidden="true">

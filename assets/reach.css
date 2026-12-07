@@ -37,3 +37,7 @@
 .reach-arrow{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.55}
 @media(max-width:760px){.reach-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:359px){.reach-channel-copy small{font-size:.74rem}.reach-channel-status{font-size:.66rem}}
+.reach-map-placeholder [data-map-status]:empty{display:none}
+.reach-map-placeholder [data-map-status]{max-width:30ch;font-size:.8rem}
+.reach-map-placeholder button:disabled{cursor:wait;opacity:.8}
+.reach-map-art [data-map-view]{direction:ltr;z-index:1;isolation:isolate}
