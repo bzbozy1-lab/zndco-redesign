@@ -182,7 +182,11 @@ def render(lang,key,records):
  section_style=' sector-directory' if key in ('index','sectors') else ''
  foot_copy = 'ZNDCO' if rtl else 'ALHANA TRADING'
  foot_find = "الموقع والقنوات" if rtl else "Location and channels"
- footer=f'<a class="site-foot__name" href="index.html">{mark("foot-mark",mono=True)}<span>{escape(l["brand"])}<small>{foot_copy}</small></span></a><nav aria-label="{company["media_nav"]}">{media}<a href="contact.html#find-us">{foot_find}</a></nav>'
+ studio_label = "تصميم وتطوير الموقع:" if rtl else "Website design and development:"
+ studio_name = "آور استوديو" if rtl else "Awar Studio"
+ studio_arrow = '<svg class="site-credit__arrow" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M4 12 12 4M5 4h7v7"/></svg>'
+ studio_credit = f'<div class="site-credit"><a id="studio-credit" class="site-credit__link" href="https://awar-studio.usefulash2.chatgpt.site/"><img src="{asset}/awar-studio-mark.svg" width="32" height="20" alt="" decoding="async" loading="lazy"><span>{studio_label} <strong>{studio_name}</strong></span>{studio_arrow}</a></div>'
+ footer=f'<a class="site-foot__name" href="index.html">{mark("foot-mark",mono=True)}<span>{escape(l["brand"])}<small>{foot_copy}</small></span></a><nav aria-label="{company["media_nav"]}">{media}<a href="contact.html#find-us">{foot_find}</a></nav>{studio_credit}'
  rendered=f'''<!doctype html>
 <html lang="{lang}" dir="{direction}">
 <head>

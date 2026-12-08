@@ -354,3 +354,11 @@ html[lang=ar] .lang-switch__ar,html[lang=en] .lang-switch__en {color:var(--mast-
 @media(max-width:600px){
  .route-cut__seam{clip-path:polygon(56% 0,66% 0,45% 100%,35% 100%)}
 }
+
+/* Studio signature, visually secondary to the company footer. */
+.site-foot .site-credit{flex:1 0 100%;min-width:0;padding-block-start:12px;margin-block-start:2px;border-block-start:1px solid rgba(224,243,246,.21)}
+.site-foot .site-credit__link{display:inline-flex;align-items:center;gap:8px;min-height:44px;max-width:100%;padding:4px 5px;font-size:.78rem;line-height:1.55;color:var(--white);text-decoration:none}
+.site-credit__link img{display:block;width:32px;height:20px;flex:none;background:#1a122a;border-radius:3px;box-sizing:content-box;padding:4px}
+.site-credit__link strong{font-weight:800}
+.site-credit__link:is(:hover,:focus-visible) strong{text-decoration:underline;text-underline-offset:3px}
+.site-credit__arrow{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.4;flex:none}

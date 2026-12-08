@@ -7,7 +7,7 @@ public_links={CITY_MAP,*[official_url(k,v) for k,v in CHANNELS.items() if v]}
 root=Path(__file__).resolve().parents[1]
 class Page(HTMLParser):
  def __init__(self,path):
-  super().__init__(); self.ids=set(); self.refs=[]; self.h1=0; self.lang=None; self.dir=None; self.alt=None
+  super().__init__(); self.ids=set(); self.refs=[]; self.h1=0; self.lang=None; self.dir=None; self.alt=None; self.studio=None
   self.feed(path.read_text(encoding='utf-8'))
  def handle_starttag(self,tag,attrs):
   d=dict(attrs)
@@ -17,7 +17,8 @@ class Page(HTMLParser):
    assert d['id'] not in self.ids, d['id']
    self.ids.add(d['id'])
   for key in ('href','src'):
-   if key in d: self.refs.append(d[key])
+   if key=='href' and tag=='a' and d.get('id')=='studio-credit': self.studio=d[key]
+   elif key in d: self.refs.append(d[key])
   if tag=='link' and d.get('rel')=='alternate': self.alt=d['href']
 
 names=('index','about','sectors','catering','construction','logistics','fleet','hospitality','projects','careers','contact','brand','news','achievements')
@@ -26,7 +27,8 @@ pages={root/url:Page(root/url) for url in urls}
 for path,page in pages.items():
  assert page.h1==1
  assert (page.lang,page.dir)==(('en','ltr') if path.parent.name=='en' else ('ar','rtl'))
- assert {'main','contact'}<=page.ids
+ assert {'main','contact','studio-credit'}<=page.ids
+ assert page.studio=='https://awar-studio.usefulash2.chatgpt.site/'
  assert (path.parent/page.alt).resolve() in pages
  paired=(path.parent/page.alt).resolve()
  assert (paired.parent/pages[paired].alt).resolve()==path
